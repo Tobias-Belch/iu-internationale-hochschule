@@ -22,7 +22,9 @@ File issues only into the user's own repo. Never file into `mattpocock/skills` (
 
 Plan each implementation issue to produce one pull request (PR) with fewer than 10 changed files, including tests and documentation. If the work needs 10 or more changed files, split it into smaller issues before implementation. If the work grows during implementation, revise the issue scope before requesting review.
 
-Write the acceptance criteria and test plan in the issue so a reviewer can test the result with the PR and its base branch. Aim to test each issue without changes from other open PRs. If the work needs another implementation, record it as a blocking issue and plan to test after its changes merge into the base branch.
+Plan the issues so that most PRs can be developed, reviewed and tested in parallel. Agree on any shared interfaces before work starts so each part can be implemented and tested on its own. Where practical, use a final integration issue to connect the parts once their PRs merge. Link the component issues as blockers of the integration issue and test the combined behaviour there.
+
+Write the acceptance criteria and test plan in the issue so a reviewer can test the result with the PR and its base branch. Aim to test each issue without changes from other open PRs. If an issue still needs changes from another implementation before work can start, record the prerequisite as a blocking issue and plan to test after its changes merge into the base branch.
 
 Use the normal entry point and test through to the expected result as far as practical. If a full end-to-end test is impractical, record what prevents it, how to test the part that can run and what remains untested.
 
