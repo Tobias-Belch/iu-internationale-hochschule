@@ -5,20 +5,24 @@ switcher.setAttribute('aria-current', 'page');
 document.title += ' · ' + switcher.textContent;
 
 const order = layout === 'a'
-  ? ['ueberblick', 'karriere', 'modelle', 'inhalte']
-  : ['modelle', 'karriere', 'ueberblick', 'zulassung'];
+  ? ['karriere', 'inhalte', 'modelle']
+  : ['modelle', 'karriere', 'inhalte'];
 const main = document.querySelector('main');
 const links = document.querySelector('.links');
 
-// Keep the secondary topic in Details and preserve the same keyboard and reading order.
-document.querySelector('#more').append(document.getElementById(layout === 'a' ? 'zulassung' : 'inhalte'));
-for (const id of [...order, 'vergleich', 'broschuere', 'faq', 'kontakt', 'details']) {
-  const section = document.getElementById(id);
-  main.append(section);
+function addLink(id, label) {
   const link = document.createElement('a');
   link.href = '#' + id;
-  link.textContent = section.dataset.label;
+  link.textContent = label;
   links.append(link);
+}
+
+// Move the same sections so keyboard order follows the visible layout.
+for (const id of [...order, 'zulassung', 'vergleich', 'faq', 'kontakt']) {
+  const section = document.getElementById(id);
+  main.append(section);
+  addLink(id, section.dataset.label);
+  if (id === 'inhalte') addLink('broschuere', 'Broschüre');
 }
 for (const section of document.querySelectorAll('section')) section.tabIndex = -1;
 
