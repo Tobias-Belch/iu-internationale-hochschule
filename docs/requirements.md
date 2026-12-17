@@ -1,0 +1,60 @@
+# Programme Page Challenge requirements
+
+This draft separates [IU’s brief](assets/IU-Programme-Page-Challenge.pdf) from our choices. Keep required outcomes when time is short. Cut nice-to-have items first. Effort estimates compare work within this challenge. Set the time budget after design review.
+
+## Required by IU
+
+| Outcome | Acceptance evidence | Effort |
+| --- | --- | --- |
+| A reviewer can reproduce the pages. | Follow the short README locally. Compare the output with the five submitted pages. Each includes text and images. | High |
+| Prospects can trust the content. | Trace every factual claim in every variant to public evidence. Use the public iu.de programme pages as the source. Use no real personal data. | High |
+| Prospects understand what to do next. | Review each page for plain German, informal Du and one clear next step. Show entry paths and onward destinations in one diagram. | Medium |
+| Personalisation helps visitors decide. | Show different experiences on at least one programme. Explain why each change helps and how it avoids pressure or misleading claims. | Medium |
+| Reviewers can follow the work. | Submit agent transcripts or a session log. Report approximate time spent. | Low |
+| Reviewers can discuss the decisions. | In about 30 minutes, present the audience, success criteria, pipeline architecture and reasoning, journey, personalisation, tool and agent roles, how outputs were reviewed, omissions and next steps. Leave the rest of the hour for discussion. | Medium |
+
+## Required by our design decisions
+
+| Outcome | Acceptance evidence | Effort |
+| --- | --- | --- |
+| Support study choices without multiplying pages. | Generate one page each for Soziale Arbeit, Psychologie, Betriebswirtschaftslehre, Gesundheitsmanagement and Wirtschaftspsychologie. Model multiple formats per programme. Show at least one supported format on each page. Compare Fernstudium and Duales Studium directly on at least one page. Make partial coverage explicit. | Medium |
+| Give enough information to judge fit. | Each page names the programme and degree, gives an overview, shows format and duration, and explains career prospects and relevant limits. Preserve the Psychologie qualification warning. Avoid unverified campus promises. See [programme evidence](research/journey.md). | Medium |
+| Keep all pages recognisably aligned with IU. | Review all five outputs together. Use shared typography, colours, spacing and interaction patterns with an established accessible component library or equivalent. | Medium |
+| Fit phones, tablets and desktops. | Review mobile-first layouts at all three sizes. At 320 CSS pixels ordinary content fits without sideways scrolling. Images resize, controls work by touch and text is legible at default zoom. | Medium |
+| Target WCAG 2.2 AA from the first generation. | Inspect semantic HTML, heading order, image alternatives and contrast. Test keyboard operation, visible focus, text resizing and screen reader access, including preference changes. Record results. These [manual checks](research/design.md) alone cannot establish conformance. | Medium |
+| Keep layouts usable as data changes. | Try short and long titles, varying text lengths, one and two formats, different image shapes, missing optional sections and personalised states. No page needs a manual fix or programme-specific CSS. | Medium |
+| Keep the work reviewable. | Record time, delegation, reviews and corrections from preparation onward. Remove secrets and personal data before sharing. | Low |
+
+## Proposed required safeguards for review
+
+These are candidate choices pending confirmation. IU leaves the implementation open.
+
+| Outcome | Acceptance evidence | Effort |
+| --- | --- | --- |
+| Make regeneration predictable. | Acquire public sources on demand, save inputs, transform them into structured data and validate output. Rebuild from saved inputs without paid AI credentials. | High |
+| Explain publication decisions. | Retain source location, excerpt or equivalent evidence and retrieval date for each claim. Trace a claim live. Report conflicts, omit unsupported optional details and block affected pages when essential evidence is missing. | Medium |
+| Use images that can be shared. | Record origin, rights and attribution for each original or licensed image. | Low |
+| Demonstrate meaningful choices. | On the dual-format example, compare a neutral default with two fictional visitor scenarios. Use voluntary preferences, explain changes and allow reset. Verify the primary link reaches the intended IU destination without submitting forms. | Medium |
+| Show how agents contributed. | Identify an agent task and explain how a person evaluated its result. | Low |
+
+## Nice-to-have
+
+| Source | Extension and acceptance evidence | Effort |
+| --- | --- | --- |
+| Study format decision | Cover every verified combination. The research found nine across five programmes, including only Fernstudium for Psychologie. Recheck before publication. | Medium |
+| Content decision | Add sourced admissions, fees and financing, curriculum, FAQs or testimonials where useful. Apply the same evidence and privacy rules to each. | Medium |
+| Design decision | Compare against IU for exact visual fidelity or add custom illustrations, decoration and motion. Preserve accessible interaction. | Medium |
+| Quality decision | Run automated accessibility, responsive layout and screenshot regression tests across variants. Document a wider audit separately. | High |
+| Proposed pipeline options | Demonstrate scheduled refresh, selective regeneration or detection of changed source structures with controlled input changes. | High |
+| Proposed evidence options | Expose claim sources in a reviewer interface or directly on the page. | Medium |
+| Proposed personalisation options | Demonstrate more programmes or persistent preferences with a reset path. | Medium |
+| Proposed AI options | Evaluate AI extraction, transformation, image generation or runtime personalisation only if the resulting outputs remain traceable and reproducible. | High |
+
+The [five production proposals](research/role.md) are outside both the submission and presentation. The design prototype is a preparation activity. It adds no IU deliverable.
+
+## Questions for IU
+
+1. We plan one page per programme with both study formats compared on at least one page. Do you expect every available format on every page?
+2. Do you provide approved images or brand assets that candidates can redistribute in a public repository?
+
+Until IU clarifies, use the minimum format coverage above and original or appropriately licensed assets. Keep technology, layout and validation choices with the candidate.
