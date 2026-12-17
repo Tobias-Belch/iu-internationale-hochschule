@@ -24,7 +24,7 @@ Publish each issue result in a GitHub pull request for candidate review. Push th
 
 Complete the [independent review rounds](review.md#review-rounds) before requesting candidate acceptance. Read the candidate’s GitHub review, inline comments and PR discussion. Implement requested changes, run the relevant checks and push updates to the same PR. If feedback is unclear, ask the candidate before merging.
 
-After the candidate approves the result, resolve any outstanding requests and make sure that required checks pass. Merge the PR, confirm the merge and close the issue with a summary and a link to the merged PR. Use the issue and map conventions in this document.
+After the candidate approves the result, resolve any outstanding requests and make sure that required checks pass. Merge the PR if still open and confirm the merge on GitHub. The implementation agent must [clean up the local worktree and branch](git-commits.md#after-a-pr-merges), then close the issue with a summary and a link to the merged PR. Use the issue and map conventions in this document.
 
 Only bypass the PR when the candidate explicitly authorises a direct push for that change. Keep the checks and candidate approval. Verify the pushed commit and link it in place of the merged PR when closing the issue.
 
