@@ -1,65 +1,121 @@
 # Choosing a programme and starting an application
 
-These candidate decisions for [issue #7](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/7) supplement the [page requirements](requirements.md). The routes and expected benefits are hypotheses. The [journey research](research/journey.md) records the available evidence.
+[Decision #20](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/20) updates [the original journey](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/7). A visitor can know **how** they want to study while still deciding **what** to study. Intent sets the section order. Format adjusts the content. The expected benefits are hypotheses.
 
 ## Required journey design (medium effort)
 
-Help visitors start an application for a suitable programme, even if they choose a different programme from the one they first visit. Give career prospects, costs and study conditions enough prominence to support that choice. Link to authoritative pricing when a price depends on unresolved conditions.
+Help visitors start an application for a suitable programme, even if they choose a different programme from the one they first visit. The [journey research](research/journey.md) records the available evidence.
 
 ```mermaid
 flowchart TD
-  A[Search, catalogue or campaign] --> B[Programme overview]
-  A --> C[Relevant section via a direct link]
-  B --> C
-  C --> D[Compare careers, formats and costs]
-  D --> E[Explore a related programme]
-  E --> D
-  D --> F[Choose a supported format]
-  F --> G[Continue to IU]
-  G --> H[Start an application]
-  D --> I[Request a brochure or seek advice]
+  A[Search, catalogue or campaign] --> B{Explicit intent in link}
+  B -->|Absent or unknown| C[Balanced]
+  B -->|explore| D[Exploration]
+  B -->|apply| E[Conversion]
+  C --> F[Compare study formats]
+  D --> G[Explore curriculum and careers]
+  E -->|Format unclear| F
+  E -->|Known format and verified destination| H[Continue to IU application]
+  G --> F
+  G --> I[Related programme with compatible format]
+  I --> D
+  F --> H
+  F --> J[Request a brochure or seek advice]
+  H --> K[Confirmed application start]
 ```
 
-Use one primary action. If IU requires a format choice first, link to that section. Label the next link for its actual destination. A visit to a format page alone does not establish an application start. Keep the brochure request secondary.
+## Required hierarchies (high effort)
+
+Support these three orders on each of the [five programme pages](requirements.md#required-by-our-design-decisions). Use the same reading and keyboard order on mobile and desktop. Keep the programme name, degree and supported formats visible in the hero. Adapt its introduction and give it one primary action.
+
+| Position | Balanced | Conversion | Exploration |
+| --- | --- | --- | --- |
+| 1 | Hero | Hero | Hero |
+| 2 | Programme overview | Study formats and application | Programme overview |
+| 3 | Career prospects | Admission | Curriculum and brochure |
+| 4 | Study formats and application | Programme overview | Career prospects |
+| 5 | Curriculum and brochure | Curriculum and brochure | Related programmes |
+| 6 | Admission | Career prospects | Admission |
+| 7 | Related programmes | Related programmes | Study formats and application |
+| 8 | FAQ | FAQ | FAQ |
+| 9 | Contact | Contact | Contact |
+
+- **Balanced** introduces the subject and potential careers before the decision. “Studienmodelle vergleichen” jumps to the cards. With one format, name it directly.
+- **Conversion** brings the application forward. For a selected or sole format, use a verified application link such as “Jetzt fürs duale Studium bewerben”. With several formats and no selection, use “Studienmodell wählen”. If the destination cannot be verified for that programme and format, use “Zum Studienmodell” and show the available details. Label any onward link for its actual destination.
+- **Exploration** puts the subject first. “Studieninhalte entdecken” jumps to the curriculum. Give visitors a chance to explore careers and alternatives before the application links.
+
+Keep the brochure secondary, directly after the curriculum, with a shortcut from the hero. Build the single row of section links from the sections present, in reading order. Omit missing optional sections and their links together. Keep the [reviewed navigation and card styling](prototypes/bwl/README.md) across layouts. Use contextual shortcuts instead of a layout selector.
+
+### Information needed before applying
+
+Show critical qualification limits before the first application action, including in the hero when necessary. On [Psychologie](https://www.iu.de/bachelor/psychologie/), show the licensure restriction before any application or brochure request. Summarise essential admission conditions and link to authoritative details. Keep admission accessible from the section navigation.
+
+Preserve [IU’s BWL disclosure approach](https://www.iu.de/bachelor/betriebswirtschaftslehre/). Explain who pays and what affects fees in the format cards. Keep detailed pricing in the brochure or verified IU information. Do not introduce a price table or separate pricing navigation item. Ask IU about the rationale before changing this approach.
 
 ## Required personalisation (medium effort)
 
-Use ordinary section links and editable form defaults. Keep the same page structure and all supported alternatives available. A direct visit opens the neutral page. A link can carry an explicit choice to a related programme if it still applies. A later selection takes precedence. Ignore unsupported values. Do not store a global preference, infer a profile or add a notice, settings panel or reset control.
+Keep three inputs separate so a change in reading order cannot change a factual claim.
 
-Demonstrate a neutral [BWL](https://www.iu.de/bachelor/betriebswirtschaftslehre/) visit and two fictional routes. A visitor following a careers link lands on career examples. A visitor choosing Duales Studium in a simulated catalogue lands on study formats and sees that option preselected in the brochure form. Switching to Fernstudium must work immediately. Opening the plain URL again must show the neutral page.
-
-### Required written scenarios (low effort)
-
-Explain each adaptation here for reviewers. The entry channel alone does not tell us the visitor’s intent.
-
-| Intent and context | Page behaviour and rationale | Evidence of success |
-| --- | --- | --- |
-| Subject first, from a Wirtschaft campaign | Link to careers so visitors can assess jobs before choosing a degree. | Identify a relevant role and an alternative programme. |
-| Programme first, from a BWL search | Offer a direct link to format selection so applicants can skip introductory material. | Reach the correct IU destination without opening the brochure. |
-| Format first, from a catalogue filter | Carry the selected format into the brochure form to avoid asking twice. | Find the selected format and change it without leaving the form. |
-| Location first, from a city filter | Link to availability and show only verified local matches as such. Keep other options visible. | Distinguish a confirmed location from one that needs clarification. |
-| Comparison, from a related programme link | Link between generated pages and retain a compatible format in that link so visitors can compare like with like. | Compare costs, careers and duration, then continue with either programme. |
-
-Use fictional inputs only. Require no account, personal data or third-party tracking. Pass only the relevant public section or option in a link. Do not pass visitor identifiers or search history. Do not submit forms.
-
-## Required evaluation plan (medium effort)
-
-Walk through the five scenarios on mobile and with a keyboard. Record completion, time, errors and friction. Also test whether a visitor spots the [Psychologie qualification restriction](https://www.iu.de/bachelor/psychologie/) before proceeding. Correctly ruling out a programme counts as task success. Label simulated results separately from observations with real participants.
-
-For a future pilot, compare neutral and tailored entry links within each intent group. Randomly assign eligible sessions within each group. Compare application starts, task completion, time to find the right format and understanding of requirements. The prototype needs no live analytics.
-
-| Measure | Definition |
+| Input | Responsibility |
 | --- | --- |
-| Primary conversion | Anonymous sessions with at least one confirmed application start for any programme divided by all sessions that visited a programme page. Count each session once. |
-| Page contribution | For each page, divide sessions where it led directly to the first start or assisted a different programme’s first start by sessions visiting that page. Report direct and assisted rates separately. Never sum page credits to calculate journey conversion. |
-| Secondary outcomes | Report completed applications per start, enrolments per completed application and sessions with a brochure request per programme session. |
-| Diagnostics and safeguards | Track sessions exploring related programmes, incomplete applications at the end of the observation period and the share of participants who correctly explain programme requirements. |
+| Programme | Shared facts, curriculum, images, restrictions, supported formats, benefits, destinations and source references |
+| Hierarchy | Section order, hero emphasis and primary action using shared components |
+| Entry context | Validated intent, supported format and optional section target from the incoming link |
 
-For example, BWL → Wirtschaftspsychologie → application start counts as one converted journey, one assist for BWL and one direct conversion for Wirtschaftspsychologie. A brochure request alone is a secondary outcome. If IU cannot confirm a start, report outbound clicks separately. Mark unavailable outcomes as unknown. Do not join sessions to infer later enrolments.
+Resolve the current URL on entry. The latest explicit link supplies the context. A section fragment lands on the requested section without changing the hierarchy. A search, campaign or filter alone cannot establish readiness to apply.
+
+| Query | Omitted or invalid | Valid values |
+| --- | --- | --- |
+| `intent` | Balanced | `explore` selects exploration. `apply` selects conversion. |
+| `format` | No format-specific benefit or preselection | `virtual` selects Fernstudium. `dual` selects Duales Studium. |
+
+Validate each field independently against the destination programme. For example, `?intent=unknown&format=dual` on BWL retains the dual benefit in the balanced layout. On [Psychologie](https://www.iu.de/bachelor/psychologie/), `?intent=apply&format=dual` retains conversion and drops dual content. Flag unsupported combinations in generated links during validation.
+
+- For [BWL Fernstudium](https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/), highlight flexibility and location independence. For [dual BWL](https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/), use “Dein Praxispartner übernimmt Deine Studiengebühren.” Keep this fact in the dual card too. Verify benefits per programme before showing them in any hierarchy.
+- Prioritise the selected format, keep alternatives available and preselect editable form fields. With one supported format, show one card and omit comparison wording and redundant selectors.
+- A form edit affects only that form. Keep the page order and reading position stable. A fresh plain URL opens the neutral page. Require no account. Use no cookies, local storage, third-party tracking, visitor identifiers, search history, inferred profiles, global settings or reset controls.
+- Related programme links use `intent=explore` and carry the selected format only if supported at the destination. Use the same exploration view for browsing and comparison.
+
+### Required entry scenarios (low effort)
+
+| Visitor need from #7 | Link behaviour | Acceptance check |
+| --- | --- | --- |
+| Subject first | A Wirtschaft campaign inviting exploration uses `intent=explore`, optionally with a careers fragment. | Find a role and an alternative programme. |
+| Programme first | A plain BWL search link opens balanced. An explicit application link uses `intent=apply`. | Reach the correct destination without opening the brochure. |
+| Format first | A filter alone sets only `format`. A catalogue inviting visitors to explore dual programmes also sets `intent=explore`. | See the relevant benefit and change the brochure default. |
+| Location first | Link to availability in the balanced view unless the link specifies intent. Preserve any valid format independently. | Distinguish a verified location from one needing confirmation. Keep alternatives visible. |
+| Comparison | Open the related programme in exploration with a compatible format. | Compare costs, careers and duration before continuing. |
+
+## Required BWL walkthrough (medium effort)
+
+Use fictional entries and illustrative paths. Check the first screen, section order and destinations on desktop and mobile, including keyboard navigation. Apply the [quality checks](requirements.md#required-quality-checks-for-every-page-and-variant) to every generated variant. Record observed behaviour separately from expected results. Do not submit forms.
+
+| Entry | What the reviewer should see and do |
+| --- | --- |
+| `/bwl` | Balanced. Follow the hero shortcut to both cards. Confirm that the brochure has no format preselected. |
+| `/bwl?intent=apply&format=virtual` | Conversion. Verify the flexibility benefit, Fernstudium default and application destination or labelled fallback. |
+| `/bwl?intent=apply&format=dual` | Conversion. Verify the tuition benefit and dual destination. Change the brochure to Fernstudium. Confirm the hero and order stay unchanged. |
+| `/bwl?intent=explore` | Exploration. Jump to the curriculum, then find the brochure, career examples and alternatives before the format cards. |
+| `/bwl?intent=explore&format=dual` | Exploration with the dual benefit and default. Follow a compatible related programme link and verify both persist. Reopen plain BWL to check neutrality. |
+
+Compare the last entry with `/bwl?format=dual`. The latter keeps the same benefit and form default in the balanced order. Also verify the qualification warning and single-format behaviour on Psychologie. A visitor who correctly rules out a programme has made an informed decision.
+
+## Required evaluation plan (low effort)
+
+Use one success metric across all hierarchies. **Conversion rate** is the number of programme-page sessions with at least one confirmed application start for any programme divided by all sessions that visited a programme page. Count each session once. A visit to BWL followed by an application start for Wirtschaftspsychologie counts once, even if another start follows in that session.
+
+A brochure request, outbound click or visit to a format page cannot confirm a start. If confirmation is unavailable, report the rate as unknown. The challenge needs no live analytics. Understanding, accessibility and navigation are acceptance checks.
+
+## Future discussion outside the submission
+
+Compare each tailored hierarchy with balanced within comparable intent groups using the same conversion rate. Hold format constant. Test changes to pricing disclosure, copy or components separately. Discuss whether starts lead to completed applications and enrolments.
+
+Adapting during a visit might surface relevant information sooner as needs change. It could also disrupt keyboard focus, misinterpret browsing and make a result harder to reproduce. Keep the challenge URL-driven.
+
+Before implementation, verify which IU destinations preserve programme and format and which public sources support the benefits. Ask IU how a confirmed start could be observed in a future pilot.
 
 ## Nice-to-have extensions
 
-- Show a suitable next step when a visitor rules out a programme (low effort). Provide a written scenario or a visual concept. For example, after the [Psychologie qualification warning](https://www.iu.de/bachelor/psychologie/), offer to compare routes that lead to the visitor’s intended profession. Show which requirement each alternative meets and link to the evidence. If no verified match is available, offer study advice. Keep the warning visible. This concept needs no working comparison feature.
-- Add visual concepts for the written scenarios and programme comparison (medium effort).
+- Show a written or visual next step when a visitor rules out a programme (low effort). After the [Psychologie warning](https://www.iu.de/bachelor/psychologie/), offer verified alternatives or study advice.
+- Add visual concepts for the written scenarios (medium effort).
 - Compare two programmes side by side, then extend the comparison to more programmes (high effort).
-- Describe how a future pilot could attribute later outcomes across sessions, including privacy and consent questions (medium effort).

@@ -31,12 +31,14 @@ Use the most specific available URL, including a section anchor when available.
 
 ## Required by our design decisions
 
-Follow the [student journey and evaluation plan](student-journey.md) for section links, editable defaults, related programmes and conversion measures.
+Follow the [student journey and evaluation plan](student-journey.md) for section links, editable defaults, related programmes and the single conversion rate.
 
 | Outcome | Acceptance evidence | Effort |
 | --- | --- | --- |
-| Support study choices without multiplying pages. | Generate one page each for Soziale Arbeit, Psychologie, Betriebswirtschaftslehre, Gesundheitsmanagement and Wirtschaftspsychologie. Model multiple formats per programme. Show at least one supported format on each page. Compare Fernstudium and Duales Studium directly on at least one page. Make partial coverage explicit. | Medium |
-| Give enough information to judge fit. | Each page names the programme and degree, gives an overview, shows format and duration, and explains career prospects and relevant limits. Preserve the Psychologie qualification warning. Avoid unverified campus promises. See [programme evidence](research/journey.md). | Medium |
+| Support study choices without multiplying pages. | Generate one page each for Soziale Arbeit, Psychologie, Betriebswirtschaftslehre, Gesundheitsmanagement and Wirtschaftspsychologie. Model multiple formats per programme. Show at least one supported format on each page. Compare Fernstudium and Duales Studium directly on BWL. Make partial coverage explicit. | Medium |
+| Match the visitor’s intent without assuming readiness to apply. | Support balanced, conversion and exploration on all five pages. Run the [BWL walkthrough](student-journey.md#required-bwl-walkthrough-medium-effort) and verify that format changes benefits and defaults independently of intent. | High |
+| Evaluate the journey consistently. | Explain how [one conversion rate](student-journey.md#required-evaluation-plan-low-effort) counts a session once even when visitors change programmes. | Low |
+| Give enough information to judge fit. | Each page names the programme and degree, gives an overview and curriculum summary, shows format, duration, cost structure and essential admission conditions, and explains career prospects and relevant limits. Preserve the Psychologie qualification warning. Avoid unverified campus promises. See [programme evidence](research/journey.md). | Medium |
 | Keep all pages recognisably aligned with IU. | Review all five outputs together. Use shared typography, colours, spacing and interaction patterns with an established accessible component library or equivalent. | Medium |
 | Fit phones, tablets and desktops. | Review mobile-first layouts at all three sizes. At 320 CSS pixels ordinary content fits without sideways scrolling. Images resize, controls work by touch and text is legible at default zoom. | Medium |
 | Target WCAG 2.2 AA from the first generation. | Inspect semantic HTML, heading order, image alternatives and contrast. Test keyboard operation, visible focus, text resizing and screen reader access, including preference changes. Record results. These [manual checks](research/design.md) alone cannot establish conformance. | Medium |
@@ -75,12 +77,12 @@ These are candidate choices pending confirmation. IU leaves the implementation o
 | Source | Extension and acceptance evidence | Effort |
 | --- | --- | --- |
 | Study format decision | Cover every verified combination. The research found nine across five programmes, including only Fernstudium for Psychologie. Recheck before publication. | Medium |
-| Content decision | Add sourced admissions, fees and financing, curriculum, FAQs or testimonials where useful. Apply the same evidence and privacy rules to each. | Medium |
+| Content decision | Add sourced curriculum detail, financing guidance, FAQs or testimonials where useful. Apply the same evidence and privacy rules to each. | Medium |
 | Design decision | Compare against IU for exact visual fidelity or add custom illustrations, decoration and motion. Preserve accessible interaction. | Medium |
 | Quality decision | Automate keyboard navigation and screen reader integration tests for the interaction patterns reviewed manually. Compare screenshots across variants and viewport sizes to detect visual regressions. Document a wider audit separately. | High |
 | Proposed pipeline options | Demonstrate scheduled refresh, selective regeneration or detection of changed source structures with controlled input changes. | High |
 | Proposed evidence options | Add a dedicated reviewer interface for browsing the required source links. | Medium |
-| Proposed AI options | Evaluate AI extraction, transformation, image generation or runtime personalisation only if the resulting outputs remain traceable and reproducible. | High |
+| Proposed AI options | Evaluate AI extraction, transformation or image generation only if the resulting outputs remain traceable and reproducible. | High |
 
 The [five production proposals](research/role.md) are outside both the submission and presentation. The design prototype is a preparation activity. It adds no IU deliverable.
 
@@ -88,5 +90,7 @@ The [five production proposals](research/role.md) are outside both the submissio
 
 1. We plan one page per programme with both study formats compared on at least one page. Do you expect every available format on every page?
 2. Do you provide approved images or brand assets that candidates can redistribute in a public repository?
+3. Is separating detailed pricing and admission information from the programme overview a deliberate funnel decision? What evidence informs it?
+4. Which application links preserve programme and format, and how could IU confirm an application start for a future pilot?
 
 Until IU clarifies, use the minimum format coverage above and original or appropriately licensed assets. Keep technology, layout and validation choices with the candidate.
