@@ -24,13 +24,15 @@ The third session ran from 14:12:38 to 18:41:47 UTC, about 4 hours 29 minutes in
 | 12:15 | The candidate requested a combined programme section and direct application links. | [Prototype](prototypes/bwl/index.html) |
 | 12:58 | The candidate moved the combined section after the format cards in A. | [Walkthrough](prototypes/bwl/README.md) |
 | 13:53 | The candidate approved both prototypes and left the timing of the application prompt in A open for review. | [Layout comparison](prototypes/bwl/review.html) |
-| 14:31 | The candidate preferred C to A because it gave exploration more room while retaining an application shortcut. | [Design review](prototypes/bwl/README.md) · [#14, PR #19](#review-notes) |
+| 14:31 | The candidate preferred C to A because it gave exploration more room while retaining an application shortcut. | [Design review](prototypes/bwl/README.md) · #14, PR #19 |
 | 14:41 | Codex had changed the cards while revising section backgrounds. The candidate asked for the original cards back. | [Corrected mobile preview](prototypes/bwl/previews/c390.png) · `62bf588` |
 | 16:04 | The candidate chose one session conversion rate across programmes. | [Evaluation plan](student-journey.md#required-evaluation-plan-low-effort) |
-| 16:08 | Browsing dual programmes does not establish readiness to apply. Intent sets the hierarchy and format adjusts the content. | [BWL walkthrough](student-journey.md#required-bwl-walkthrough-medium-effort) · [#20, `2cdfbbf`](#review-notes) |
+| 16:08 | Browsing dual programmes does not establish readiness to apply. Intent sets the hierarchy and format adjusts the content. | [BWL walkthrough](student-journey.md#required-bwl-walkthrough-medium-effort) · #20, `2cdfbbf` |
 | 17:28 | The candidate chose British English and independent review for every PR. | [Glossary](../GLOSSARY.md) · [Review rounds](agents/review.md#review-rounds) |
 | 17:56 | The candidate explained that elapsed time includes breaks and requested manual log exports. | [Effort guidance](agents/session-logs.md#estimate-effort-honestly) |
-| 18:11 | The reviewer found that the acceptance checklist contradicted the direct-push exception. Codex clarified it and the reviewer verified the fix. | [Definition of done](agents/review.md#definition-of-done) · [#8, PR #21, `b3e6ddc`](#review-notes) |
+| 18:11 | The reviewer found that the acceptance checklist contradicted the direct-push exception. Codex clarified it and the reviewer verified the fix. | [Definition of done](agents/review.md#definition-of-done) · #8, PR #21, `b3e6ddc` |
+
+The [review notes](#review-notes) summarise the third session. To keep personal account URLs out of this export, the guide uses repository identifiers. From a checkout, use `gh issue view 14`, `gh pr view 19 --comments` or `git show 62bf588` with the corresponding number or hash.
 
 ## Conversation
 
@@ -2750,7 +2752,7 @@ Source refresh remains a separate, explicit operation.
 
 **Q17 — Should generated outputs be committed to the repository?**
 
-➡️ Yes, for this challenge. IU explicitly requests both the pipeline and its generated pages. Committing the outputs also makes changes reviewable through Git.
+➡️ Yes, for this challenge. [IU explicitly requests both the pipeline and its generated pages](assets/IU-Programme-Page-Challenge.pdf). Committing the outputs also makes changes reviewable through Git.
 
 Require generated files to be reproducible and prohibit manual edits to them.
 
