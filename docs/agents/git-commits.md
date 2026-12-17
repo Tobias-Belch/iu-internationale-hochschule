@@ -43,6 +43,21 @@ Enforce uniqueness in the database so all entry points share the rule.
 Refs: #42
 ```
 
+## Issue worktrees
+
+Keep the primary checkout on `main`. From the repository root, create each issue worktree under the ignored `.worktrees/` directory. For example, after fetching `origin/main`, use `git worktree add --no-track -b issue-42 .worktrees/issue-42 origin/main`. Reuse the existing worktree and branch when updating a PR. Check `git worktree list` first.
+
+The implementation and review agents may write files, run checks, commit and push ordinary updates to the issue branch without waiting for candidate approval between rounds. Coordinate writes so the reviewer checks a known commit and the implementer owns corrections. Keep the candidate’s final acceptance and merge decision separate.
+
+Run Git from the repository root with the worktree and destination branch named explicitly. For example, after inspecting the changes, use the following commands for issue 42.
+
+```sh
+git -C .worktrees/issue-42 add -- docs/student-journey.md
+git -C .worktrees/issue-42 diff --cached
+git -C .worktrees/issue-42 commit -m "docs: clarify the student journey" -m "Refs: #42"
+git -C .worktrees/issue-42 push -u origin issue-42
+```
+
 ## Workflow
 
 1. Inspect the working tree and staged changes before you start.
