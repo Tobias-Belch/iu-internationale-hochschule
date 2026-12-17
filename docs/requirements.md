@@ -6,12 +6,28 @@ This draft separates [IU’s brief](assets/IU-Programme-Page-Challenge.pdf) from
 
 | Outcome | Acceptance evidence | Effort |
 | --- | --- | --- |
-| A reviewer can reproduce the pages. | Follow the short README locally. Compare the output with the five submitted pages. Each includes text and images. | High |
-| Prospects can trust the content. | Trace every factual claim in every variant to public evidence. Use the public iu.de programme pages as the source. Use no real personal data. | High |
+| A reviewer can reproduce the pages. | Use the short README to locate prerequisites and script commands. Compare the generated output with the five submitted pages. Each includes text and images. | High |
+| Prospects can trust the content. | Trace every factual claim in every variant to public evidence through the source links described below. Use the public iu.de programme pages as the source. Use no real personal data. | High |
 | Prospects understand what to do next. | Review each page for plain German, informal Du and one clear next step. Show entry paths and onward destinations in one diagram. | Medium |
 | Personalisation helps visitors decide. | Show different experiences on at least one programme. Explain why each change helps and how it avoids pressure or misleading claims. | Medium |
 | Reviewers can follow the work. | Submit agent transcripts or a session log. Report approximate time spent. | Low |
 | Reviewers can discuss the decisions. | In about 30 minutes, present the audience, success criteria, pipeline architecture and reasoning, journey, personalisation, tool and agent roles, how outputs were reviewed, omissions and next steps. Leave the rest of the hour for discussion. | Medium |
+
+## Required by our review process
+
+These requirements define how we demonstrate reproducibility and traceability.
+
+| Outcome | Acceptance evidence | Effort |
+| --- | --- | --- |
+| Reviewers can reproduce the submission with scripts. | From a clean checkout with the documented prerequisites, run the supplied scripts for setup, generation and validation. They must produce and validate all five pages without manual data preparation, file edits or intermediate steps. Report failures with an actionable message and a nonzero exit code. | Medium |
+| Every factual reference has a source link. | Follow each link to the supporting public source. Apply the rules below to every artifact, including each personalised variant. A source list without a mapping to individual claims is insufficient. | Medium |
+
+Use the most specific available URL, including a section anchor when available.
+
+- In documents, README files and session logs, link each factual reference inline. Use Markdown links in Markdown files.
+- In code and tests, put the source URL in a comment beside the fact. In structured data and fixtures, store the URL with the value or map the field to a linked source record.
+- In generated pages, link each claim directly or use a reference marker that leads to a linked source entry. Preserve the mapping when the visitor changes preferences.
+- In diagrams, slides, screenshots, images and other exports, link factual labels or captions to their sources. If the format cannot carry links, include visible URLs or stable markers that match a linked source list delivered with the artifact.
 
 ## Required by our design decisions
 
@@ -46,7 +62,7 @@ These are candidate choices pending confirmation. IU leaves the implementation o
 | Design decision | Compare against IU for exact visual fidelity or add custom illustrations, decoration and motion. Preserve accessible interaction. | Medium |
 | Quality decision | Run automated accessibility, responsive layout and screenshot regression tests across variants. Document a wider audit separately. | High |
 | Proposed pipeline options | Demonstrate scheduled refresh, selective regeneration or detection of changed source structures with controlled input changes. | High |
-| Proposed evidence options | Expose claim sources in a reviewer interface or directly on the page. | Medium |
+| Proposed evidence options | Add a dedicated reviewer interface for browsing the required source links. | Medium |
 | Proposed personalisation options | Demonstrate more programmes or persistent preferences with a reset path. | Medium |
 | Proposed AI options | Evaluate AI extraction, transformation, image generation or runtime personalisation only if the resulting outputs remain traceable and reproducible. | High |
 
