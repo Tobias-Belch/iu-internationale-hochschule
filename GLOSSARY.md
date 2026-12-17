@@ -38,6 +38,10 @@ The order and prominence of sections on a **programme page**. The balanced, conv
 
 An adjustment to the **hierarchy** or **content** of a **programme page** based on **entry context**.
 
+**Destination** (Ziel)
+
+A place a visitor can reach from a **programme page** to continue their journey, such as another **programme page**, an application form or a study advice service.
+
 **Application start** (Bewerbungsbeginn)
 
 A confirmed beginning of an application for a **programme**. Following an application link alone does not confirm a start.
