@@ -23,6 +23,7 @@ Escalate persistent disagreements with the evidence from both sides. A review li
 
 Before asking the candidate to accept the work, verify the following.
 
+- For an implementation PR, make sure that the file count and test evidence follow the [planning convention](issue-tracker.md#planning-implementation-issues).
 - The change satisfies the issue’s acceptance criteria. Relevant automated and manual checks pass, with evidence available to the candidate.
 - The implementation, tests, documentation and glossary agree. Required architecture decisions have candidate approval and a record.
 - Changes are committed. For a PR, publish the changes and complete independent review. An [explicitly authorised direct push](issue-tracker.md#issue-review-and-delivery) skips PR publication and its review rounds. Record the checks and any limitations on the issue instead.
