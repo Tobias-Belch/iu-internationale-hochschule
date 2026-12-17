@@ -6,6 +6,7 @@ The candidate owns scope, architecture, trade-offs and final acceptance. Challen
 
 - Read the issue, [requirements](docs/requirements.md), [student journey](docs/student-journey.md), [glossary](GLOSSARY.md) and relevant architecture decisions. Follow the [language and decision rules](docs/agents/domain.md).
 - Track issues and specifications in [GitHub Issues](docs/agents/issue-tracker.md). Use the [triage labels](docs/agents/triage-labels.md).
+- Plan each implementation issue for [pull request review and independent testing](docs/agents/issue-tracker.md#planning-implementation-issues).
 
 ## Delivery
 
