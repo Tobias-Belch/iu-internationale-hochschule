@@ -41,6 +41,24 @@ Use the most specific available URL, including a section anchor when available.
 | Keep layouts usable as data changes. | Try short and long titles, varying text lengths, one and two formats, different image shapes, missing optional sections and personalised states. No page needs a manual fix or programme-specific CSS. | Medium |
 | Keep the work reviewable. | Record time, delegation, reviews and corrections from preparation onward. Remove secrets and personal data before sharing. | Low |
 
+## Required quality checks for every page and variant
+
+These [review decisions](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/6) apply from the first generation. Continue processing unaffected pages. The submission passes only when all five pages and their variants pass validation and manual review. For each failure, report the page, variant, affected field or element and reason.
+
+| Outcome | Acceptance evidence | Effort |
+| --- | --- | --- |
+| Prevent unsupported claims. | Retain the source location, excerpt or equivalent evidence and retrieval date for each claim. Trace one claim live. Report conflicts. Omit unsupported optional details and log why. Block the affected page if essential evidence is missing or contradictory. | Medium |
+| Catch incomplete output automatically. | Run the validation script on each variant. Require the content listed under design decisions, a source link for every claim, working links and image references, and exactly one primary next step. Test for horizontal overflow at phone (including 320 CSS pixels), tablet and desktop widths. | Medium |
+| Avoid misleading images. | Record origin, rights and attribution for each original or licensed image. Review relevance, responsive sizing and text alternatives. Reject images that imply an unverified campus or facility. | Low |
+| Catch accessibility failures before and after rendering. | Run the lint and browser checks below in the validation script. Report each failed rule and return a nonzero exit code for errors. | High |
+| Catch problems that automation misses. | Review each variant for accuracy, natural German with informal Du, visual consistency and one clear next step. Record the [manual accessibility checks](research/design.md) listed above for each distinct interaction pattern, including preference changes. | Medium |
+
+### Required accessibility validation
+
+1. Lint the source. Use native elements such as `<button>`, `<nav>`, `<main>` and `<label>` when they provide the required behaviour. Enforce `no-static-element-interactions` and `click-events-have-key-events` or equivalent rules. Adding a key handler to a clickable `<div>` or `<span>` does not replace a native button. Reject unapproved wrappers that replace available native semantics. Document why each custom interaction needs more than native controls provide.
+2. Validate the generated HTML. Treat missing `alt` attributes on images, form controls without accessible names, invalid ARIA roles or properties and a missing or empty `lang` on `<html>` as errors. Allow `alt=""` for decorative images. Require valid nesting, exactly one main landmark and no skipped heading levels when entering a subsection.
+3. Run [axe-core](https://github.com/dequelabs/axe-core) on the rendered page at initial load and after each supported state change, such as a study format switch or preference reset. Fail validation on detected WCAG 2.2 A or AA violations, including contrast failures. Record the state and affected element. Resolve inconclusive results through manual review.
+
 ## Proposed required safeguards for review
 
 These are candidate choices pending confirmation. IU leaves the implementation open.
@@ -48,8 +66,6 @@ These are candidate choices pending confirmation. IU leaves the implementation o
 | Outcome | Acceptance evidence | Effort |
 | --- | --- | --- |
 | Make regeneration predictable. | Acquire public sources on demand, save inputs, transform them into structured data and validate output. Rebuild from saved inputs without paid AI credentials. | High |
-| Explain publication decisions. | Retain source location, excerpt or equivalent evidence and retrieval date for each claim. Trace a claim live. Report conflicts, omit unsupported optional details and block affected pages when essential evidence is missing. | Medium |
-| Use images that can be shared. | Record origin, rights and attribution for each original or licensed image. | Low |
 | Demonstrate meaningful choices. | On the dual-format example, compare a neutral default with two fictional visitor scenarios. Use voluntary preferences, explain changes and allow reset. Verify the primary link reaches the intended IU destination without submitting forms. | Medium |
 | Show how agents contributed. | Identify an agent task and explain how a person evaluated its result. | Low |
 
@@ -60,7 +76,7 @@ These are candidate choices pending confirmation. IU leaves the implementation o
 | Study format decision | Cover every verified combination. The research found nine across five programmes, including only Fernstudium for Psychologie. Recheck before publication. | Medium |
 | Content decision | Add sourced admissions, fees and financing, curriculum, FAQs or testimonials where useful. Apply the same evidence and privacy rules to each. | Medium |
 | Design decision | Compare against IU for exact visual fidelity or add custom illustrations, decoration and motion. Preserve accessible interaction. | Medium |
-| Quality decision | Run automated accessibility, responsive layout and screenshot regression tests across variants. Document a wider audit separately. | High |
+| Quality decision | Automate keyboard navigation and screen reader integration tests for the interaction patterns reviewed manually. Compare screenshots across variants and viewport sizes to detect visual regressions. Document a wider audit separately. | High |
 | Proposed pipeline options | Demonstrate scheduled refresh, selective regeneration or detection of changed source structures with controlled input changes. | High |
 | Proposed evidence options | Add a dedicated reviewer interface for browsing the required source links. | Medium |
 | Proposed personalisation options | Demonstrate more programmes or persistent preferences with a reset path. | Medium |
