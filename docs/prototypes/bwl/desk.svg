@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 410">
+ <defs>
+  <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="#b3c2ce"/></pattern>
+  <pattern id="keys" width="26" height="23" patternUnits="userSpaceOnUse"><rect width="20" height="16" rx="3" fill="white" stroke="black" stroke-width="2"/></pattern>
+ </defs>
+ <circle cx="275" cy="204" r="189" fill="#00f9ff"/>
+ <g stroke="#111" stroke-width="3" stroke-linejoin="round">
+  <g transform="translate(126 28) rotate(12 120 160)">
+   <rect x="7" y="8" width="232" height="317" rx="5"/>
+   <rect width="232" height="317" rx="5" fill="#fff"/>
+   <rect x="16" y="31" width="201" height="264" fill="url(#grid)" stroke="none"/>
+   <path d="M20 17h192" stroke-dasharray="4 12" stroke-linecap="round" stroke-width="14"/>
+   <path d="M40 143V53m0 90h154M55 118l36-26 28 10 66-45m-26 0h26v23" stroke-width="5" fill="none"/>
+   <path d="M60 160h110m-110 14h80m-80 14h120"/>
+   <circle cx="94" cy="240" r="36" fill="#00f9ff"/>
+   <path d="M94 204v36l32 16a36 36 0 0 0-32-52" fill="#ff9068"/>
+  </g>
+  <g transform="translate(290 210) rotate(-13 70 88)">
+   <rect x="4" y="6" width="132" height="169" rx="12"/>
+   <rect width="132" height="169" rx="12" fill="#ff966f"/>
+   <rect x="14" y="16" width="104" height="34" rx="4" fill="white"/>
+   <path d="M70 38h38"/>
+   <rect x="13" y="66" width="105" height="90" fill="url(#keys)" stroke="none"/>
+  </g>
+  <path d="M36 193v-40l155-99 18 29-155 99z" fill="#ffe047" transform="translate(250 -32) rotate(-28 120 120) scale(.8)"/>
+ </g>
+</svg>
