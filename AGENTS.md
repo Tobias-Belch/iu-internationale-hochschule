@@ -1,17 +1,14 @@
-## Agent skills
+# Working on the Programme Page Challenge
 
-### Issue tracker
+The candidate owns scope, architecture, trade-offs and final acceptance. Challenge weak assumptions, contradictions and risks to accessibility, privacy or accuracy. Explain the evidence and propose alternatives. Resolve conflicts with accepted decisions before proceeding.
 
-Track issues and specs in GitHub Issues. See `docs/agents/issue-tracker.md`.
+## Before implementation
 
-### Triage labels
+- Read the issue, [requirements](docs/requirements.md), [student journey](docs/student-journey.md), [glossary](GLOSSARY.md) and relevant architecture decisions. Follow the [language and decision rules](docs/agents/domain.md).
+- Track issues and specifications in [GitHub Issues](docs/agents/issue-tracker.md). Use the [triage labels](docs/agents/triage-labels.md).
 
-Use the five default labels for issue triage. See `docs/agents/triage-labels.md`.
+## Delivery
 
-### Domain docs
-
-This project uses a single domain glossary and one directory for architecture decisions. See `docs/agents/domain.md`.
-
-### Git commits
-
-Make atomic local commits with Conventional Commit messages. See `docs/agents/git-commits.md`.
+- Keep code, tests, documentation and terminology consistent. Follow the [reproducibility rules](docs/agents/reproducibility.md) and make [atomic Conventional Commits](docs/agents/git-commits.md).
+- Apply [independent review and the definition of done](docs/agents/review.md) to every PR, including documentation. Follow the [delivery workflow](docs/agents/issue-tracker.md#issue-review-and-delivery).
+- Follow the [session log and effort guidance](docs/agents/session-logs.md). Update the log only on explicit request.

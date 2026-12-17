@@ -43,6 +43,30 @@ Enforce uniqueness in the database so all entry points share the rule.
 Refs: #42
 ```
 
+## Issue worktrees
+
+Keep the primary checkout on `main`. From the repository root, create each issue worktree under the ignored `.worktrees/` directory. For example, after fetching `origin/main`, use `git worktree add --no-track -b issue-42 .worktrees/issue-42 origin/main`. Reuse the existing worktree and branch when updating a PR. Check `git worktree list` first.
+
+The implementation and review agents may write files, run checks, commit and push ordinary updates to the issue branch without waiting for candidate approval between rounds. Coordinate writes so the reviewer checks a known commit and the implementer owns corrections. Keep the candidate’s final acceptance and merge decision separate.
+
+Run Git from the repository root with the worktree and destination branch named explicitly. For example, after inspecting the changes, use the following commands for issue 42.
+
+```sh
+git -C .worktrees/issue-42 add -- docs/student-journey.md
+git -C .worktrees/issue-42 diff --cached
+git -C .worktrees/issue-42 commit -m "docs: clarify the student journey" -m "Refs: #42"
+git -C .worktrees/issue-42 push -u origin issue-42
+```
+
+## After a PR merges
+
+The implementation agent has standing permission to remove the merged PR’s local worktree and delete its local issue branch without asking the candidate again. This applies whether the candidate or the agent merged the PR. Leave remote branches and the primary checkout intact.
+
+1. From the primary checkout, confirm GitHub reports the PR as merged. Match its repository, head branch and head commit to the local issue branch. Fetch the base branch and verify that it contains the PR’s merge commit. Check for another open PR using the same branch.
+2. Use `git worktree list --porcelain` to identify the matching worktree under `.worktrees/`. Check for staged, unstaged, untracked and ignored files with `git -C .worktrees/issue-42 status --porcelain --untracked-files=all --ignored`. Preserve the worktree and branch if there is local work, a lock, another active user or PR, a mismatched tip or any uncertainty.
+3. Remove only the verified worktree, then delete only the matching local branch. For example, run `git worktree remove .worktrees/issue-42` followed by `git branch -d -- issue-42`. If the worktree is already gone, check the branch independently. Treat an absent branch as already cleaned up.
+4. Verify the result with `git worktree list` and `git branch --list`. Report anything retained and why. If Git refuses removal or deletion, preserve the remaining state. Never force cleanup.
+
 ## Workflow
 
 1. Inspect the working tree and staged changes before you start.

@@ -1,9 +1,21 @@
-# Domain docs
+# Domain language and architecture decisions
 
-This repo uses one glossary and one directory for architecture decision records (ADRs).
+Use British English in project documentation, issue titles, proposals, code and tests. Preserve official names and quoted wording. Write visitor-facing copy in plain German with informal Du.
 
-Before exploring the codebase, read `GLOSSARY.md` at the repo root and the records in `docs/adr/` that relate to your work. If either path is missing, continue without flagging it. The `domain-modeling` skill creates these docs as the project settles terms and records decisions.
+## Shared vocabulary
 
-Use the glossary's terms in issue titles, proposals, hypotheses, and test names. If a term is missing, reconsider whether the project uses it. If the project needs the term, note it for `domain-modeling`.
+Read the [glossary](../../GLOSSARY.md) and relevant records in `docs/adr/` before exploring the codebase. Until the first record exists, continue without that directory.
 
-If a proposal conflicts with an ADR, name the record and explain why the team might revisit the decision.
+Use the glossary’s terms consistently. When a project-specific term is unclear, test its meaning against a concrete example and agree the distinction with the candidate. Update the glossary alongside the change. Keep definitions short and independent of implementation. Put routing rules, schemas and acceptance criteria in the relevant specification.
+
+## Architecture decision records
+
+Propose a record when all three conditions hold.
+
+- Reversing the decision would require significant effort.
+- A future engineer would struggle to infer the rationale.
+- The alternatives involve a real trade-off.
+
+Explain the options, consequences and recommendation. Obtain the candidate’s approval before implementing the decision. If a proposal conflicts with an accepted record, identify it and explain why it merits reconsideration.
+
+Create `docs/adr/` with the first record. Use sequential names such as `0001-short-title.md`. Describe the context, decision and rationale, including the alternatives that mattered. When a decision changes, add a new record that links to and supersedes the earlier one. Retain the original for historical context.

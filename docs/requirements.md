@@ -20,6 +20,7 @@ These requirements define how we demonstrate reproducibility and traceability.
 | Outcome | Acceptance evidence | Effort |
 | --- | --- | --- |
 | Reviewers can reproduce the submission with scripts. | From a clean checkout with the documented prerequisites, run the supplied scripts for setup, generation and validation. They must produce and validate all five pages without manual data preparation, file edits or intermediate steps. Report failures with an actionable message and a nonzero exit code. | Medium |
+| Make regeneration predictable. | Follow the [reproducibility rules](agents/reproducibility.md). After setup, regenerate all five pages from saved public inputs without live services or credentials. Compare against committed outputs and validate. Refresh sources separately and transform them into structured data. | High |
 | Every factual reference has a source link. | Follow each link to the supporting public source. Apply the rules below to every artifact, including each personalised variant. A source list without a mapping to individual claims is insufficient. | Medium |
 
 Use the most specific available URL, including a section anchor when available.
@@ -65,11 +66,10 @@ These [review decisions](https://github.com/Tobias-Belch/iu-internationale-hochs
 
 ## Proposed required safeguards for review
 
-These are candidate choices pending confirmation. IU leaves the implementation open.
+This remaining candidate choice awaits confirmation. IU leaves the implementation open.
 
 | Outcome | Acceptance evidence | Effort |
 | --- | --- | --- |
-| Make regeneration predictable. | Acquire public sources on demand, save inputs, transform them into structured data and validate output. Rebuild from saved inputs without paid AI credentials. | High |
 | Show how agents contributed. | Identify an agent task and explain how a person evaluated its result. | Low |
 
 ## Nice-to-have
