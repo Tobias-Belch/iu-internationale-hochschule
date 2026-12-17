@@ -1,0 +1,5 @@
+prefix_rule(
+    pattern = ["gh", "api", "--paginate", "repos/Tobias-Belch/iu-internationale-hochschule/issues/"],
+    decision = "allow",
+    justification = "Allow reading issues endpoint",
+)
