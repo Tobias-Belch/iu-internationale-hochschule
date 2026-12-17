@@ -1,17 +1,42 @@
-# Two BWL page layouts
+# Three BWL page layouts
 
-Open [review.html](review.html) from a local checkout in a browser with JavaScript enabled. No build or server is needed. The review page links to both layouts, a careers shortcut and fictional catalogue selections. Use the A/B links at the top of a prototype to open a neutral version. External links leave the prototype. The brochure preview sends no data.
+## Design review for issue #14
+
+**Try C for a first visit.** It keeps the [IU heading and format patterns](../../research/design.md) and A’s career examples. Readers who scroll see the curriculum and admission before the application links. They also wait longer to see costs. Compare that trade-off with A and B. The hero shortcut still reaches either application in two link activations. This is a proposal for review, with no evidence yet about student preferences.
+
+Open C in [review.html](review.html). Use the bottom arrows or Left and Right to cycle through `?variant=a`, `b` and `c`. Switching reloads the original catalogue choice and keeps the current fragment. The header opens neutral layouts without review controls.
+
+| [IU BWL](https://www.iu.de/bachelor/betriebswirtschaftslehre/) example | Desktop | Phone | What to check |
+| --- | --- | --- | --- |
+| Betriebswirtschaftslehre | [1280 px](previews/c1280.png) | [390 px](previews/c390.png) | Follow the wrapped heading, careers, curriculum and admission to both format cards. |
+| BWL, partial coverage | [1280 px](previews/c1280single.png) | [390 px](previews/c390single.png) | One full-width card, no redundant selector, comparison prompt, FAQ or related programme links. |
+
+Use the same hero, section navigation, career list, format cards and brochure block across layouts. Build links from the sections present, in reading order. Keep the contact link available when FAQ is absent. The compact example deliberately shows only Fernstudium and discloses the other offer.
+
+Try the dual catalogue link. On a phone the dual card comes first. Follow its brochure link, press Tab and type F to choose Fernstudium. Only the form changes. A fresh neutral entry leaves the field blank. No preference is stored.
+
+Headless Chrome at 320, 390, 768 and 1280 CSS pixels found no horizontal overflow or dangling internal links across the three layouts and four entries (neutral, dual, distance and compact). Enter on the hero shortcut then Tab reached the first application. Switching C to A preserved the dual entry and section. Axe-core reported no WCAG A or AA violations in C on these entries or after editing the dual default. Screen reader and physical device checks remain open.
+
+Open [review.html](review.html) from a local checkout in a browser with JavaScript enabled. No build or server is needed. The review page links to three layouts, a careers shortcut and fictional catalogue selections. Use the A/B/C links at the top of a prototype to open a neutral version. External links leave the prototype. The brochure preview sends no data.
 
 ## What changes
 
-The [IU BWL page](https://www.iu.de/bachelor/betriebswirtschaftslehre/) introduces the programme and brochure before careers and study formats. Both variants keep the black format label, cyan title, section links, career examples, format cards and FAQ. An illustration created for this prototype replaces IU’s photo. The prototypes condense the German copy and omit site-wide navigation.
+The [IU BWL page](https://www.iu.de/bachelor/betriebswirtschaftslehre/) introduces the programme and brochure before careers and study formats. All three variants keep the black format label, cyan title, section links, career examples, format cards and FAQ. An illustration created for this prototype replaces IU’s photo. The prototypes condense the German copy and omit site-wide navigation.
 
 - **A, career first.** A subject search leads to job examples and then the format comparison. The overview, curriculum and brochure form follow. Try A for visitors who want to connect BWL with a job.
 - **B, study choice first.** A campaign or catalogue leads to the formats, careers and the combined programme section. Programme content moves to Details. Try B for visitors who already know the subject. They can see practical constraints sooner when scrolling.
 
-Both finish with admission, related programmes, FAQ and contact. The brochure form closes the programme section in both versions. A catalogue link jumps to the formats and sets an editable brochure default. At widths up to 850 CSS pixels, the selected card comes first in both reading and keyboard order. Desktop keeps the cards side by side. The page keeps both formats in view. Neither version infers a preferred location or promises a local offer.
+A and B finish with admission, related programmes, FAQ and contact. The brochure form closes the programme section in both versions. A catalogue link jumps to the formats and sets an editable brochure default. At widths up to 850 CSS pixels, the selected card comes first in both reading and keyboard order. Desktop keeps the cards side by side. The page keeps both formats in view. Neither version infers a preferred location or promises a local offer.
 
-## Simulated walkthrough
+### Review updates
+
+All three layouts use tighter spacing and alternate full-width white and light grey sections in reading order. The study format cards, related programmes and brochure retain their pale cyan backgrounds. Career cards keep their cyan top border. Full-width blue highlight sections are deferred.
+
+Section links stay on one row. On narrow screens, swipe horizontally or use the chevrons to reveal more links. In C, Tab and Shift+Tab kept each focused link visible at 320, 390 and 768 CSS pixels. Enter on Kontakt reached the contact section. At 1280 pixels all links fit without chevrons.
+
+## Earlier A and B walkthrough (issue #16)
+
+The distances below describe the original #16 prototypes before the spacing and navigation changes. The previews show the revised layouts.
 
 Headless Chrome covered both layouts at 320, 390, 768 and 1280 CSS pixels. The detailed walkthrough below used 390 × 844 and 1280 × 900. Each journey used a neutral entry and both catalogue links. No application was submitted.
 
