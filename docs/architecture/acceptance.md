@@ -53,14 +53,26 @@ The generator owner (#59) defines `Selection` in `src/generation/index.ts` with 
 | #60 → #61, #63 | `src/validation/matrix.ts` `matrix(programmes: Programme[])` | `Variant[]`, each with `slug: Slug`, `hierarchy` (one of the three keys), `format: Format \| null`, `path: string` (relative URL with query) |
 | #60 → #63 | `src/validation/coverage.ts` `checkCoverage(expected: Slug[], programmes: Programme[], observed: Variant[])` | `Diagnostic[]` for omissions, duplicates and extras |
 | #60 → #63 | `src/validation/html.ts` `checkHtml(html: string, variant: Variant, bundle: Bundle)` | `Diagnostic[]` for documents and composed variants |
-| #61 → #63 | `src/validation/browser.ts` `checkBrowser(baseURL: URL, variants: Variant[])` | Promise of `Diagnostic[]` across widths and states |
-| #63 → check and validate | `src/validation/run.ts` `validate(selection: Selection)` | Promise of `{ variants: Variant[], diagnostics: Diagnostic[] }` with observed coverage |
+| #61 → #63 | `src/validation/browser.ts` `checkBrowser(baseURL: URL, variants: Variant[])` | Promise of `{ cases: BrowserCase[], diagnostics: Diagnostic[] }` |
+| #63 → check and validate | `src/validation/run.ts` `validate(selection: Selection)` | Promise of `{ variants: Variant[], cases: BrowserCase[], diagnostics: Diagnostic[] }` with observed coverage |
 
 The #59 command regenerates declarations first. Guard cleanup against unrelated paths, symlinks, manual edits and unrelated files. Clear safe owned output and build directly into `pages/` for integrated stages. The wrapper loads `src/generation/images.ts` by path for every integrated stage (fail if missing) and uses the disposable route until #72 supplies `src/pages/[programme].astro`. Generate only eligible routes. Record middleware exceptions, discard partial and stale files and compare actual routes with expected routes even on Astro exit zero. Continue on healthy pages. Compare clean rebuild bytes against Git including modified, missing and untracked files. Reject unexpected assets, snapshots, fixtures and reports.
 
 ## Coverage and failure evidence
 
 The matrix owner (#60) independently requires each selected programme, at least one offering each, both BWL formats, virtual only for Psychologie and all three [hierarchies](interfaces.md#presentation). For each hierarchy test no preference plus each supported format. The pair gives 9 + 6 = 15 entries and 60 initial scenarios. Nine synthetic offerings across five give 42 and 168. Count actual reviewed offerings for submission. Require one result per variant at each Chromium width (320, 390, 768, 1280 CSS pixels). Count missing, failed and blocked cases separately.
+
+### Browser case reconciliation
+
+#61 exports `BrowserCase` from `src/validation/browser.ts` with `variant: Variant`, `viewport: number` (CSS pixels), `state: string` and `outcome: 'passed' | 'failed' | 'blocked'`. Return one record per case, including successes without diagnostics. Use `initial` for first load and distinct stable names for each interaction and journey step. Preserve partial results on failure.
+
+#63 builds expected keys (slug, hierarchy, nullable format, viewport, state) before execution from #60's required matrix, the four widths and an explicit plan of applicable states. Keep initial and interaction totals separate. Record known prerequisite blocks against their keys. Reconcile returned records before aggregation. Emit an error for each missing, duplicate or unexpected key. Never fill gaps from planned runs or diagnostic counts.
+
+For each browser check, #63 supplies #43 with `expected` (planned keys), `observed` (distinct expected keys that ran, including failures) and separate numeric `failed`, `blocked` and `missing` counts. Count each key once. A failure takes precedence over a pass and either takes precedence over a block. Missing means neither run nor explicitly blocked. Print and persist these counts. Any discrepancy, failure or block forces exit 1.
+
+In `tests/integration/acceptance.test.ts`, start with 60 passing initial cases for the pair (exit 0). Drop the final 1280 px record, then separately replace it with a copy of the first record. Both runs must report 60 expected, 59 observed, one missing and exit 1. Only the substitution also reports a duplicate. Repeat with a failed or blocked final case. Expect respectively 60 observed with one failure or 59 observed with one block, neither missing, both exit 1.
+
+### Required checks
 
 - #60 uses HTML-validate and the [quality requirements](../requirements.md#required-quality-checks-for-every-page-and-variant). #51 audits links and evidence at root and under a project subdirectory. #61 checks order, content, action, benefit, warning, overflow, history, reload, fragments, invalid entries, keyboard behaviour and disabled scripts. Run axe-core initially and after each interaction. Fail WCAG 2.2 A and AA violations and send inconclusive results to review.
 - #56 and #61 check fictional editable defaults, native errors, safe Enter without scripts, repeated activation, disabled button, spinner, announced “Wird gesendet …” then “Anfrage erfolgreich simuliert.” after 2.5 seconds. Assert no data in requests, storage, logs or URLs. #62 records early frames on both reference pages under normal and throttled delivery, exceptions, delayed parsing and late timers. Reject flashes, shifts, broken focus and swaps after fallback. Include a deliberately visible wrong frame as a detector control.
