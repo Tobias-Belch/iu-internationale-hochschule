@@ -52,4 +52,4 @@ Refs: #42
 5. Commit locally before you start the next logical change.
 6. Report the commit hashes and subjects in your final response.
 
-You can create local feature branches without asking. Get explicit authorization before you amend a commit, rebase, otherwise rewrite history, push, or force-push.
+You can create local feature branches without asking. The [issue review workflow](issue-tracker.md#issue-review-and-delivery) authorizes normal pushes to the issue branch for a PR and its review updates. Get explicit authorization before any other push, force-push, commit amendment, rebase or other history rewrite.

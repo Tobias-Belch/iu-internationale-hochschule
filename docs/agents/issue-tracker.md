@@ -18,6 +18,14 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 
 File issues only into the user's own repo. Never file into `mattpocock/skills` (the repo these skills come from) unless the user owns it. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not their repo.
 
+## Issue review and delivery
+
+Publish every issue result in a GitHub pull request for owner review. Push the issue branch and link the issue with `Refs: #<number>`. Keep the issue open during review.
+
+Read the owner's GitHub review, inline comments and PR discussion. Implement requested changes, run the relevant checks and push updates to the same PR. If feedback is unclear, ask the owner before merging.
+
+After the owner approves the result, resolve any outstanding requests and make sure that required checks pass. Merge the PR, confirm the merge and close the issue with a summary and a link to the merged PR. Use the issue and map conventions in this document.
+
 ## Pull requests as a triage surface
 
 PRs as a request surface: no.
