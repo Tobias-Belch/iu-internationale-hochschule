@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { execute, observedFiles, registration, stageNumber } from '../scripts/check.mjs';
+import { execute, observedFiles, registration, registry, stageNumber, suiteResults } from '../scripts/check.mjs';
 
 test('registration uses exclusive files and keeps every suite for that owner', () => {
   const { active, suites } = registration(new Set(['src/generation/images.ts', 'tests/generation/images.test.ts', 'src/client/apply.ts']), 0);
@@ -21,8 +21,10 @@ test('coverage minima are independent of discovery', () => {
 
 test('empty or skipped reports cannot establish coverage', () => {
   expect(() => observedFiles({ testResults: [] }, false)).toThrow();
-  expect(() => observedFiles({ testResults: [{ assertionResults: [{ status: 'pending' }] }] }, false)).toThrow();
-  expect(() => observedFiles({ suites: [{ specs: [{ tests: [{ status: 'skipped' }] }] }] }, true)).toThrow();
+  const skipped = { name: 'tests/a.test.ts', assertionResults: [{ status: 'pending' }] };
+  expect(observedFiles({ testResults: [skipped] }, false).get(skipped.name)).toBe(false);
+  const browser = { config: { rootDir: '.' }, suites: [{ specs: [{ file: 'a.spec.ts', tests: [{ status: 'skipped' }] }] }] };
+  expect(observedFiles(browser, true).get('a.spec.ts')).toBe(false);
 });
 
 test('a failed command blocks only dependants', async () => {
@@ -35,4 +37,26 @@ test('a failed command blocks only dependants', async () => {
   await expect(execute([failed, failed])).rejects.toThrow();
   await expect(execute([dependent])).rejects.toThrow();
   await expect(execute([dependent, { ...failed, requires: ['b'] }])).rejects.toThrow();
+});
+
+test('mixed reports retain passing, failing and absent suites on process failure', async () => {
+  const reports = observedFiles({ testResults: ['passed', 'failed'].map(status => ({
+    name: status, status, assertionResults: [{ status }],
+  })) }, false);
+  const required = new Map([['passed', 38], ['missing', 41]]);
+  const results = await execute([{
+    id: 'vitest', owner: 41, inputs: [], requires: [], run: async () => 1,
+    suiteResults: () => suiteResults(required, reports),
+  }]);
+  expect(results.map(r => [r.id, r.status, r.observed])).toEqual([
+    ['failed', 'failed', 1], ['missing', 'failed', 0], ['passed', 'passed', 1], ['vitest', 'failed', 1],
+  ]);
+});
+
+test('fixture checks require the validation command', async () => {
+  const checks = registry({ paths: new Set(), stage: 0, errors: [] });
+  const commands = checks.filter(check => check.inputs.includes('scripts/validate.mjs'));
+  const [result] = await execute(commands, file => file !== 'scripts/validate.mjs');
+  expect(result.status).toBe('failed');
+  expect(result.diagnostics[0].reason).toContain('scripts/validate.mjs');
 });

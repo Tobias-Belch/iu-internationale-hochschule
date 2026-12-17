@@ -121,18 +121,21 @@ function command(program, ...args) {
 
 // Read fresh reports only. A successful process alone cannot establish coverage.
 export function observedFiles(report, browser) {
-  const files = new Set();
+  const files = new Map();
+  function record(file, passed) {
+    files.set(file, passed && files.get(file) !== false);
+  }
   if (!browser) {
     for (const result of report.testResults) {
-      if (!result.assertionResults.length || result.assertionResults.some(a => a.status !== 'passed')) throw Error('Empty, skipped or failed Vitest suite');
-      files.add(relative('.', result.name));
+      record(relative('.', result.name), result.status === 'passed' && result.assertionResults.length > 0 &&
+        result.assertionResults.every(a => a.status === 'passed'));
     }
   } else {
     function visit(suite) {
       for (const spec of suite.specs) {
-        if (!spec.tests.length || spec.tests.some(test => test.status !== 'expected' || !test.results.length ||
-          test.results.some(result => result.status !== 'passed'))) throw Error('Skipped or failed Chromium test');
-        files.add(relative('.', resolve(report.config.rootDir, spec.file)));
+        record(relative('.', resolve(report.config.rootDir, spec.file)), spec.tests.length > 0 &&
+          spec.tests.every(test => test.status === 'expected' && test.results.length > 0 &&
+            test.results.every(result => result.status === 'passed')));
       }
       suite.suites?.forEach(visit);
     }
@@ -142,12 +145,13 @@ export function observedFiles(report, browser) {
   return files;
 }
 
-function registry({ paths, stage, errors }) {
+export function registry({ paths, stage, errors }) {
   const { active, suites } = registration(paths, stage);
   const checks = [];
   function add(id, owner, inputs, run, requires = []) {
     checks.push({ id, owner, inputs, run, requires });
   }
+  add('validation command', 41, ['scripts/validate.mjs'], async () => 0);
   add('coverage', 41, [stageFile], async () => {
     if (errors.length) throw Error(errors.join(', '));
     return 0;
@@ -166,7 +170,8 @@ function registry({ paths, stage, errors }) {
     const expected = [...suites].filter(([file, owner]) => active.has(owner) && file.startsWith('tests/browser/') === browser);
     const extra = [...paths].some(file => file.startsWith('tests/browser/') && /\.(test|spec)\.[jt]s$/.test(file));
     if (browser && !expected.length && !extra) continue;
-    let observed = new Set();
+    const reports = new Map();
+    const required = new Map(expected);
     add(id, 41, browser ? ['playwright.config.ts'] : [], async () => {
       const output = resolve(mkdtempSync('test-results/run-'), 'results.json');
       if (browser) process.env.PLAYWRIGHT_JSON_OUTPUT_FILE = output;
@@ -174,11 +179,12 @@ function registry({ paths, stage, errors }) {
         ? command('node_modules/.bin/playwright', 'test', '--reporter=list,json')
         : command('node_modules/.bin/vitest', 'run', '--exclude', 'tests/browser/**', '--allowOnly=false', '--reporter=default', '--reporter=json', '--outputFile.json=' + output);
       const status = await run();
-      if (status) return status;
-      observed = observedFiles(JSON.parse(read(output)), browser);
-      return 0;
+      if (!existsSync(output)) throw Error('Missing report for ' + id);
+      for (const [file, passed] of observedFiles(JSON.parse(read(output)), browser)) reports.set(file, passed);
+      return status || Number([...reports.values()].includes(false));
     });
-    for (const [file, owner] of expected) add(file, owner, [file], async () => observed.has(file) ? 0 : 1, [id]);
+    // Reconcile after the process, including when a sibling suite failed.
+    checks.at(-1).suiteResults = () => suiteResults(required, reports);
   }
 
   // Until #63 the generator and validators are exercised by disposable suites.
@@ -205,7 +211,26 @@ function registry({ paths, stage, errors }) {
   return checks;
 }
 
-export async function execute(checks) {
+export function suiteResults(required, reports) {
+  const files = new Set([...required.keys(), ...reports.keys()]);
+  return [...files].map(file => {
+    const observed = reports.has(file);
+    const status = reports.get(file) ? 'passed' : 'failed';
+    const reason = observed ? 'Empty, skipped or failed suite' : 'Missing suite result. Restore or run ' + file;
+    return result(file, status, status === 'failed' ? reason : undefined, 1, Number(observed));
+  });
+}
+
+function result(id, status, reason, expected, observed) {
+  const diagnostics = reason ? [{
+    severity: 'error', stage: id, rule: 'check.' + status, reason,
+    programme: null, offering: null, hierarchy: null, viewport: null,
+    entry: null, state: null, field: null, element: null,
+  }] : [];
+  return { id, status, diagnostics, expected, observed };
+}
+
+export async function execute(checks, exists = existsSync) {
   const results = new Map();
   const waiting = new Map(checks.map(c => [c.id, c]));
   if (waiting.size !== checks.length) throw Error('Duplicate check ID');
@@ -217,7 +242,7 @@ export async function execute(checks) {
       let status = run ? 'passed' : 'pending';
       let reason;
       const blocked = requires.filter(key => results.get(key).status !== 'passed');
-      const missing = inputs.filter(file => !existsSync(file));
+      const missing = inputs.filter(file => !exists(file));
       if (missing.length) {
         status = 'failed';
         reason = 'Restore ' + missing.join(', ');
@@ -232,15 +257,16 @@ export async function execute(checks) {
           reason = error.message;
         }
       }
-      const diagnostics = reason ? [{
-        severity: 'error', stage: id, rule: 'check.' + status, reason,
-        programme: null, offering: null, hierarchy: null, viewport: null,
-        entry: null, state: null, field: null, element: null,
-      }] : [];
-      results.set(id, { id, status, diagnostics, expected: Number(Boolean(run)), observed: Number(Boolean(run) && !missing.length && !blocked.length) });
+      results.set(id, result(id, status, reason, Number(Boolean(run)), Number(Boolean(run) && !missing.length && !blocked.length)));
     }
   }
   if (!results.size || results.size !== checks.length) throw Error('Incomplete check registry');
+  for (const check of checks) {
+    for (const suite of check.suiteResults?.() ?? []) {
+      if (results.has(suite.id)) throw Error('Duplicate suite ID');
+      results.set(suite.id, suite);
+    }
+  }
   return [...results.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
