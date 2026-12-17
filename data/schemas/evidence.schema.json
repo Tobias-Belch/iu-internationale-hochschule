@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Tobias-Belch/iu-internationale-hochschule/data/schemas/evidence.schema.json",
+  "title": "EvidenceRecords",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Evidence"
+  },
+  "minItems": 0,
+  "definitions": {
+    "Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-evidence-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/?#@\\s]+(?:[/?#]|$)"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "snapshotPath": {
+          "type": "string",
+          "pattern": "^data/sources/snapshots/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*[.]json$"
+        },
+        "location": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "excerpt": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": ["id", "sourceId", "url", "retrievedAt", "snapshotPath", "location", "excerpt"]
+    }
+  }
+}
