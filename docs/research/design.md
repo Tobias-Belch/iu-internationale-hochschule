@@ -1,0 +1,21 @@
+# A shared programme page that works at narrow widths
+
+Use one reading order across [the five programmes](../3-challenge-focus-points.md). Start with study format, programme and degree. Follow with a short introduction, format-specific facts, one clear action and common questions. Let a visitor change their preference and return to the default without losing their place.
+
+## What IU publishes
+
+The public HTML of [Psychologie](https://www.iu.de/bachelor/psychologie/) and [Soziale Arbeit](https://www.iu.de/bachelor/soziale-arbeit/) shows the following shared patterns. These observations describe markup, not a rendered accessibility audit or an official design system. The adaptations are proposals.
+
+| Shared evidence on both pages | Adaptation for the five pages | WCAG 2.2 comparison |
+| --- | --- | --- |
+| A white-on-black format label precedes a bold uppercase H1 on an accent background. Psychologie shows one format and Soziale Arbeit shows two. | Generate the label from supported formats. Keep the title as live text on a solid fill so the photograph cannot change contrast. | [1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum) requires 4.5:1 for normal text and 3:1 for large text, subject to exceptions. |
+| The H1 has wrapping and hyphenation classes and a medium-width override of 65%. Hero picture sources include a 1024px minimum-width condition. | Set the page language to German. Stack title and image on small screens. Allow an overlay only where the longest title fits. Give informative photos equivalent alt text and decorative ones empty alt text. | [3.1.1](https://www.w3.org/TR/WCAG22/#language-of-page), [1.1.1](https://www.w3.org/TR/WCAG22/#non-text-content) and [1.4.10](https://www.w3.org/TR/WCAG22/#reflow) guide language, image alternatives and reflow. |
+| H2 sections cover career prospects, study options, a brochure request and common questions. | Keep section names predictable. Stack format comparisons in source order. Label the action with its actual destination. If answers collapse, expose each question as a button with its expanded state. | [1.3.2](https://www.w3.org/TR/WCAG22/#meaningful-sequence), [2.4.6](https://www.w3.org/TR/WCAG22/#headings-and-labels) and [4.1.2](https://www.w3.org/TR/WCAG22/#name-role-value) cover sequence, descriptive labels and control state. |
+
+## Minimum proposed checks
+
+- **Automated on every output and preference state.** Check German language metadata, distinct page titles, one programme H1 as a template rule, image alt attributes, named controls and detectable contrast failures. Flag horizontal overflow at 320 CSS pixels. Review findings in context. [W3C evaluation guidance](https://www.w3.org/WAI/test-evaluate/) explains why automated checks alone cannot determine accessibility.
+- **Manual on each page.** Read at phone and desktop widths. Check the image descriptions, heading order, contrast over images and action destination. Try Wirtschaftspsychologie at 320 CSS pixels and [200% text size](https://www.w3.org/TR/WCAG22/#resize-text) separately. Require no lost text or controls and no sideways scrolling for ordinary content. Check touch targets against [2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum), 24 by 24 CSS pixels or a valid exception such as sufficient spacing.
+- **Manual through each distinct interaction.** Tab forward and backward, activate controls, change and reset preferences and follow the action. Verify [keyboard access](https://www.w3.org/TR/WCAG22/#keyboard), [visible focus](https://www.w3.org/TR/WCAG22/#focus-visible) and [focus not entirely hidden](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum). With a screen reader, confirm headings, control names and selection states. Check that [status messages](https://www.w3.org/TR/WCAG22/#status-messages) can be announced without moving focus.
+
+Record the page, state, browser, viewport and result for each check. Optional wider coverage includes additional browser and screen reader combinations, physical devices, forced colours and screenshot comparisons around layout changes. This sample supports prototype review. [AA conformance](https://www.w3.org/TR/WCAG22/#conformance-reqs) requires all applicable A and AA criteria across full pages and complete processes.
