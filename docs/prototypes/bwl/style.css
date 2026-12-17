@@ -62,3 +62,9 @@ details[open] summary {margin-bottom:12px}
   .bar a,.links a {font-size:.8rem;padding:9px 6px}
 }
 article:has(h2) a:not(.action) {padding:10px 0;font-size:1rem}
+#modelle .grid:has(> :only-child) {grid-template-columns:1fr}
+#modelle article:only-child dl {max-width:62ch}
+.switcher {position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#29154b;color:white;border-radius:32px;white-space:nowrap;font-size:.85rem;box-shadow:0 2px 12px #0004}
+.switcher a {padding:8px 14px;font-size:1.2rem;text-decoration:none}
+html:has(.switcher) {overflow:hidden}
+body:has(.switcher) {height:calc(100dvh - 74px);overflow:auto;border-bottom:1px solid #bbb}
