@@ -35,7 +35,10 @@ export type CheckResult = {
 
 function clean(value: string) {
   const text = value.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ').trim()
-  if (/@|%40|\?.*?=|(?:\d[ ().+-]*){7}|\b(?:name|email|phone|address|token|password|value)\s*["']?\s*[:=]/i.test(text)) {
+  const inspected = text
+    .replace(/\?(?:intent=(?:explore|apply)|format=(?:dual|virtual))(?:&(?:intent=(?:explore|apply)|format=(?:dual|virtual)))*(?=$|[\s"'#<>\]])/g, '')
+    .replace(/\[name=(["']?)(?:email|name|phone|programme|format)\1\]/g, '')
+  if (/@|%40|\?.*?=|(?:\d[ ().+-]*){7}|\b(?:name|email|phone|address|token|password|value)\s*["']?\s*[:=]/i.test(inspected)) {
     return '[redacted]'
   }
   return text.replaceAll("::", ": :").replaceAll("##[", "# #[")

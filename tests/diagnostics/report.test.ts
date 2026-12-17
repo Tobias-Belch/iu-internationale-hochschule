@@ -100,3 +100,20 @@ it('rejects deployable paths and aliases before writing', async () => {
   }
   expect(await readdir(pages)).toEqual([])
 })
+
+it('retains reviewed entry links and selectors without revealing submitted values', async () => {
+  const reason = 'Target ../psychologie/?intent=explore&format=dual does not support dual.'
+  const selectors = ['a[href*="?intent=explore"]', 'input[name="email"]']
+  const diagnostics = [
+    ...selectors.map(element => ({ ...finding, reason, element })),
+    { ...finding, reason: '?intent=explore&format=private', element: 'input[name="email"][value="private"]' },
+    { ...finding, reason: '?intent=apply&other=private', element: 'input[name=private]' },
+  ]
+  const { summary } = await report([{ ...ok, diagnostics }], root)
+  const [json, md] = await outputs()
+  for (const text of [summary, md, json.replaceAll('\\"', '"')]) {
+    expect(text).toContain(reason)
+    for (const selector of selectors) expect(text).toContain(selector)
+    expect(text).not.toContain('private')
+  }
+})
