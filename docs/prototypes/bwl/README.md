@@ -30,7 +30,7 @@ A and B finish with admission, related programmes, FAQ and contact. The brochure
 
 ### Review updates
 
-All three layouts use tighter spacing and alternate full-width white and light grey sections in reading order. White cards keep a thin border on either background. The cyan title remains. Blue highlight sections are deferred.
+All three layouts use tighter spacing and alternate full-width white and light grey sections in reading order. The study format cards, related programmes and brochure retain their pale cyan backgrounds. Career cards keep their cyan top border. Full-width blue highlight sections are deferred.
 
 Section links stay on one row. On narrow screens, swipe horizontally or use the chevrons to reveal more links. In C, Tab and Shift+Tab kept each focused link visible at 320, 390 and 768 CSS pixels. Enter on Kontakt reached the contact section. At 1280 pixels all links fit without chevrons.
 
