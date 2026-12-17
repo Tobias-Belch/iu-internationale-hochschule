@@ -59,6 +59,7 @@ For example, BWL → Wirtschaftspsychologie → application start counts as one 
 
 ## Nice-to-have extensions
 
+- Show a suitable next step when a visitor rules out a programme (low effort). Provide a written scenario or a visual concept. For example, after the [Psychologie qualification warning](https://www.iu.de/bachelor/psychologie/), offer to compare routes that lead to the visitor’s intended profession. Show which requirement each alternative meets and link to the evidence. If no verified match is available, offer study advice. Keep the warning visible. This concept needs no working comparison feature.
 - Add visual concepts for the written scenarios and programme comparison (medium effort).
 - Compare two programmes side by side, then extend the comparison to more programmes (high effort).
 - Describe how a future pilot could attribute later outcomes across sessions, including privacy and consent questions (medium effort).
