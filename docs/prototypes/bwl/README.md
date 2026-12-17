@@ -6,23 +6,38 @@ Open [review.html](review.html) from a local checkout in a browser with JavaScri
 
 The [IU BWL page](https://www.iu.de/bachelor/betriebswirtschaftslehre/) introduces the programme and brochure before careers and study formats. Both variants keep the black format label, cyan title, section links, career examples, format cards and FAQ. An illustration created for this prototype replaces IU’s photo. The prototypes condense the German copy and omit site-wide navigation.
 
-- **A, career first.** A subject search leads to job examples, then the programme overview, curriculum and brochure form. The format comparison follows. Try A for visitors who want to connect BWL with a job.
+- **A, career first.** A subject search leads to job examples and then the format comparison. The overview, curriculum and brochure form follow. Try A for visitors who want to connect BWL with a job.
 - **B, study choice first.** A campaign or catalogue leads to the formats, careers and the combined programme section. Programme content moves to Details. Try B for visitors who already know the subject. They can see practical constraints sooner when scrolling.
 
-Both finish with admission, related programmes, FAQ and contact. The brochure form closes the programme section in both versions. A catalogue link jumps to the formats and sets an editable brochure default. The page keeps both formats in view. Neither version infers a preferred location or promises a local offer.
+Both finish with admission, related programmes, FAQ and contact. The brochure form closes the programme section in both versions. A catalogue link jumps to the formats and sets an editable brochure default. At widths up to 850 CSS pixels, the selected card comes first in both reading and keyboard order. Desktop keeps the cards side by side. The page keeps both formats in view. Neither version infers a preferred location or promises a local offer.
 
 ## Simulated walkthrough
 
-Headless Chrome at 320, 390, 768 and 1280 CSS pixels, with a 900 pixel viewport height. Counts start on the neutral page and end at the selected outbound link. They include its activation and exclude scrolling. These are route counts, not measured conversion rates.
+Headless Chrome covered both layouts at 320, 390, 768 and 1280 CSS pixels. The detailed walkthrough below used 390 × 844 and 1280 × 900. Each journey used a neutral entry and both catalogue links. No application was submitted.
 
-| Task | A | B | Friction and recommendation |
-| --- | --- | --- | --- |
-| Explore careers | Karriere → Projektmitarbeit → Studienmodelle vergleichen → IU application link. Three link activations. | Same three activations. | A puts job examples first. B puts both format cards before careers, so a mobile visitor can skip them via Karriere. |
-| Ready to apply | Studienmodell wählen → IU application link. Two activations. | Same two activations. | Prefer B for scrolling. With the shortcut neither layout saves a click. Both lead directly to an application form. Opening it does not prove that the visitor started filling it in. |
+### Scrolling from neutral entry
 
-In each layout, Tab reached the hero link after the two review controls. Enter jumped to the comparison. The next Tab reached Fernstudium. Two more reached Duales Studium. From Karriere, Enter and Tab reached the comparison shortcut. The intervening brochure link adds a Tab between format links. With a dual catalogue entry, the brochure field defaulted to Duales Studium and keyboard input changed it to Fernstudium.
+The table gives the minimum downward scroll in CSS pixels to reveal the entire first job title (Projektmitarbeit), format heading or application button. Each value is the bottom edge of that element minus the viewport height, with a minimum of zero. The heading marks the start of the comparison. On a phone, visitors must scroll further to read the second card.
 
-All eight entry links opened the expected state. No horizontal overflow appeared at the four widths. Automated axe-core scans reported no violations of the tested WCAG A and AA rules on neutral entry, dual entry or after a format change with an FAQ open. This was a browser simulation. Screen reader access, physical devices, actual student behaviour and application outcomes remain untested.
+| Width | Layout | First job title | Format heading | Fernstudium button | Duales Studium button |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 390 | A | 76 | 721 | 1183 | 1702 |
+| 390 | B | 1319 | 0 | 366 | 885 |
+| 1280 | A | 0 | 235 | 687 | 687 |
+| 1280 | B | 626 | 0 | 182 | 182 |
+
+A puts careers first and lets readers scroll straight into the comparison. In B, the comparison shortcut after the jobs saves scrolling back up. B shows the first application button 817 pixels earlier on mobile and 505 pixels earlier on desktop. These distances do not establish an effect on application rates.
+
+### Catalogue entry and keyboard routes
+
+Both catalogue links open at the format comparison. In both layouts the selected application button was fully visible without scrolling. On mobile its bottom edge was 571–572 pixels from the top for Fernstudium and 617–618 for Duales Studium. On desktop both buttons ended at 568 pixels. To explore careers from this entry, scroll up in A or down in B.
+
+- **Explore careers.** Activate Karriere, read the example, then activate Studienmodelle vergleichen and the intended application link. That takes three link activations.
+- **Ready to apply.** From the hero, activate Studienmodelle vergleichen and the application link. That takes two activations. A catalogue entry already at the cards needs only the application link.
+
+In all twelve combinations of layout, entry and viewport, Enter on either comparison shortcut followed by Tab reached the first application link. With a stacked dual entry this was Duales Studium. Otherwise it was Fernstudium. Two more Tabs reached the second application link via the first brochure link. The walkthrough stopped at the verified destination URL. The brochure selection remained editable.
+
+All eight review links opened the expected state. No horizontal overflow appeared at the four widths. Automated axe-core scans reported no violations of the tested WCAG A and AA rules on neutral entry, dual entry or after a format change with an FAQ open. Screen readers, physical devices and real student outcomes remain untested.
 
 ## Sources and boundaries
 
