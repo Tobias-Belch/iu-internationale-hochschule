@@ -1,0 +1,81 @@
+[
+  {
+    "id": "bwl-source-programme",
+    "programme": "bwl",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/"
+  },
+  {
+    "id": "bwl-source-virtual",
+    "programme": "bwl",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/",
+    "format": "virtual"
+  },
+  {
+    "id": "bwl-source-dual",
+    "programme": "bwl",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/",
+    "format": "dual"
+  },
+  {
+    "id": "psychologie-source-programme",
+    "programme": "psychologie",
+    "url": "https://www.iu.de/bachelor/psychologie/"
+  },
+  {
+    "id": "psychologie-source-virtual",
+    "programme": "psychologie",
+    "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+    "format": "virtual"
+  },
+  {
+    "id": "soziale-arbeit-source-programme",
+    "programme": "soziale-arbeit",
+    "url": "https://www.iu.de/bachelor/soziale-arbeit/"
+  },
+  {
+    "id": "soziale-arbeit-source-virtual",
+    "programme": "soziale-arbeit",
+    "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+    "format": "virtual"
+  },
+  {
+    "id": "soziale-arbeit-source-dual",
+    "programme": "soziale-arbeit",
+    "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/",
+    "format": "dual"
+  },
+  {
+    "id": "gesundheitsmanagement-source-programme",
+    "programme": "gesundheitsmanagement",
+    "url": "https://www.iu.de/bachelor/gesundheitsmanagement/"
+  },
+  {
+    "id": "gesundheitsmanagement-source-virtual",
+    "programme": "gesundheitsmanagement",
+    "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
+    "format": "virtual"
+  },
+  {
+    "id": "gesundheitsmanagement-source-dual",
+    "programme": "gesundheitsmanagement",
+    "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+    "format": "dual"
+  },
+  {
+    "id": "wirtschaftspsychologie-source-programme",
+    "programme": "wirtschaftspsychologie",
+    "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/"
+  },
+  {
+    "id": "wirtschaftspsychologie-source-virtual",
+    "programme": "wirtschaftspsychologie",
+    "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
+    "format": "virtual"
+  },
+  {
+    "id": "wirtschaftspsychologie-source-dual",
+    "programme": "wirtschaftspsychologie",
+    "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+    "format": "dual"
+  }
+]
