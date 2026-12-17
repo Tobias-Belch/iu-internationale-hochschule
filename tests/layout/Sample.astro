@@ -1,0 +1,8 @@
+---
+interface Props { heading: string }
+---
+<section>
+  <h1><span>{Astro.props.heading}</span></h1>
+  <slot />
+  <div class="grid"><slot name="cards" /></div>
+</section>
