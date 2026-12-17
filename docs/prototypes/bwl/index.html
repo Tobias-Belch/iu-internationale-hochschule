@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BWL (B.A.) · IU Seitenvergleich</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar">
+  <strong>IU <small>Prototyp</small></strong>
+  <nav aria-label="Seitenvergleich"><a href="?layout=a" id="a">A · Karriere</a><a href="?layout=b" id="b">B · Studienwahl</a></nav>
+</div></header>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <img src="desk.svg" alt="">
+      <div class="copy">
+        <b>Fernstudium / Duales Studium</b>
+        <h1><span>Bachelor (B.A.)</span><br><span>Betriebs&shy;wirtschafts&shy;lehre</span></h1>
+        <a class="action" href="#modelle">Studienmodell wählen ↓</a>
+        <a href="#broschuere">Zur Studienbroschüre</a>
+      </div>
+    </div>
+  </div>
+  <nav class="wrap links" aria-label="Auf dieser Seite"></nav>
+
+  <!-- IU BWL: introduction, career profiles, study models, FAQ and details.
+       https://www.iu.de/bachelor/betriebswirtschaftslehre/ -->
+  <section id="ueberblick" data-label="Überblick">
+    <h2>Was lernst Du in BWL?</h2>
+    <p>Du lernst, wie Unternehmen Entscheidungen treffen. In Projekten wendest Du betriebswirtschaftliches Wissen an und übst, Verantwortung im Team zu übernehmen.</p>
+    <a href="#inhalte">Zu den Studieninhalten ↓</a>
+  </section>
+  <section id="karriere" data-label="Karriere">
+    <h2>Was kannst Du mit BWL machen?</h2>
+    <p>Du kannst Projekte begleiten, selbst gründen oder die Geschäftsleitung unterstützen.</p>
+    <div class="grid jobs">
+      <article><h3>Projektmitarbeit</h3><p>Du planst Aufgaben und behältst Termine und Kosten im Blick.</p></article>
+      <article><h3>Gründung</h3><p>Du entwickelst aus Deiner Idee ein Geschäftsmodell und planst die Finanzierung.</p></article>
+      <article><h3>Assistenz der Geschäftsleitung</h3><p>Du wertest Zahlen aus und bereitest Entscheidungen vor.</p></article>
+    </div>
+    <a href="#modelle">Studienmodelle vergleichen →</a>
+  </section>
+  <section id="modelle" data-label="Studienmodelle">
+    <h2>Wie möchtest Du studieren?</h2>
+    <p>Vergleiche Dauer und Lernort. Auf der jeweiligen IU-Seite findest Du Kosten und den Weg zur Bewerbung.</p>
+    <div class="grid">
+      <article>
+        <h3>Fernstudium</h3>
+        <strong>36, 48 oder 72 Monate</strong>
+        <p>Du lernst online, teilst Dir Deine Zeit selbst ein und wählst Deinen Starttermin.</p>
+        <a class="action" href="https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/">Zum Fernstudium ↗</a>
+        <a href="#broschuere" data-format="fern">Broschüre zum Fernstudium</a>
+      </article>
+      <article>
+        <h3>Duales Studium</h3>
+        <strong>In der Regel 7 Semester</strong>
+        <p>Du kombinierst Theorie am Campus oder online mit Praxis im Unternehmen. Prüfe Deinen Wunschort bei der IU.</p>
+        <a class="action" href="https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/">Zum dualen Studium ↗</a>
+        <a href="#broschuere" data-format="dual">Broschüre zum dualen Studium</a>
+      </article>
+    </div>
+  </section>
+  <section id="inhalte" data-label="Inhalte">
+    <h2>Was steht auf dem Studienplan?</h2>
+    <p>Du beschäftigst Dich mit Unternehmensführung, internationaler Zusammenarbeit und ethischen Fragen. In Projektkursen im Fernstudium bearbeitest Du konkrete Fälle.</p>
+  </section>
+  <section id="zulassung" data-label="Zulassung">
+    <h2>Wie bewirbst Du Dich?</h2>
+    <p>Für BWL brauchst Du an der IU keinen bestimmten Notenschnitt. Wähle Dein Studienmodell und prüfe dort die Voraussetzungen für Deine Bewerbung.</p>
+    <a href="#modelle">Zu den Studienmodellen ↑</a>
+  </section>
+  <section id="vergleich" data-label="Vergleich">
+    <h2>Was passt noch zu Dir?</h2>
+    <p>Vergleiche BWL mit zwei verwandten Studiengängen an der IU.</p>
+    <div class="grid">
+      <a href="https://www.iu.de/bachelor/wirtschaftspsychologie/">Wirtschaftspsychologie ↗</a>
+      <a href="https://www.iu.de/bachelor/gesundheitsmanagement/">Gesundheitsmanagement ↗</a>
+    </div>
+  </section>
+  <section id="broschuere" data-label="Broschüre">
+    <h2>Deine Studienbroschüre</h2>
+    <p>Wähle das Modell für Deine kostenlose BWL-Broschüre. Diese Vorschau versendet keine Anfrage.</p>
+    <form>
+      <label for="format">Studienmodell</label>
+      <select id="format">
+        <option value="">Bitte wählen</option>
+        <option value="fern">Fernstudium</option>
+        <option value="dual">Duales Studium</option>
+      </select>
+    </form>
+  </section>
+  <section id="faq" data-label="FAQ">
+    <h2>Häufige Fragen</h2>
+    <p>Hier findest Du Antworten zu Zulassung und Studienort.</p>
+    <details><summary>Brauche ich einen NC?</summary>Nein. Die IU prüft aber die Zugangsvoraussetzungen für Dein Studienmodell.</details>
+    <details><summary>Kann ich ortsunabhängig studieren?</summary>Im Fernstudium lernst Du online. Beim dualen Studium zählt auch der Standort Deines Praxispartners.</details>
+  </section>
+  <section id="kontakt" data-label="Kontakt">
+    <h2>Noch unsicher?</h2>
+    <p>Besprich Deine Fragen zum Studium direkt mit der IU.</p>
+    <a href="https://www.iu.de/beratung/studienberatung/">Zur Studienberatung ↗</a>
+  </section>
+  <section id="details" data-label="Details">
+    <h2>Mehr zu Deinem Studium</h2>
+    <p>Vertiefe die Themen, die für Deine Entscheidung wichtig sind.</p>
+    <div id="more"></div>
+    <a href="https://www.iu.de/bachelor/betriebswirtschaftslehre/">Alle Angaben und Berufsprofile bei der IU ↗</a>
+  </section>
+</main>
+<script src="layout.js"></script>
+</html>
