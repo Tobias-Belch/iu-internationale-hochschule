@@ -1,0 +1,356 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Tobias-Belch/iu-internationale-hochschule/data/schemas/programme.schema.json",
+  "title": "Programme",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "$ref": "#/definitions/Statement"
+    },
+    "degree": {
+      "$ref": "#/definitions/Statement"
+    },
+    "intro": {
+      "$ref": "#/definitions/Statement"
+    },
+    "applyIntro": {
+      "$ref": "#/definitions/Statement"
+    },
+    "exploreIntro": {
+      "$ref": "#/definitions/Statement"
+    },
+    "warning": {
+      "$ref": "#/definitions/Statement"
+    },
+    "overview": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Statement"
+      },
+      "minItems": 1
+    },
+    "curriculum": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Statement"
+      },
+      "minItems": 1
+    },
+    "careers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Statement"
+      },
+      "minItems": 1
+    },
+    "admission": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Statement"
+      },
+      "minItems": 1
+    },
+    "faq": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Statement"
+      },
+      "minItems": 1
+    },
+    "contact": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Statement"
+      },
+      "minItems": 1
+    },
+    "partial": {
+      "type": "boolean"
+    },
+    "assetIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "$ref": "#/definitions/Statement"
+          },
+          "destinationId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-destination-[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "required": ["label", "destinationId"]
+      },
+      "minItems": 0
+    },
+    "offerings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Offering"
+      },
+      "minItems": 1,
+      "maxItems": 2
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Claim"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "slug",
+    "name",
+    "degree",
+    "intro",
+    "overview",
+    "curriculum",
+    "careers",
+    "admission",
+    "contact",
+    "partial",
+    "assetIds",
+    "offerings",
+    "claims"
+  ],
+  "definitions": {
+    "Offering": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-(dual|virtual)$"
+        },
+        "format": {
+          "enum": ["dual", "virtual"]
+        },
+        "duration": {
+          "$ref": "#/definitions/Statement"
+        },
+        "tuition": {
+          "$ref": "#/definitions/Statement"
+        },
+        "availability": {
+          "$ref": "#/definitions/Statement"
+        },
+        "admissionAdditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Statement"
+          },
+          "minItems": 0
+        },
+        "benefits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Statement"
+          },
+          "minItems": 0
+        },
+        "applicationDestinationId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-destination-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "informationDestinationId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-destination-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      },
+      "required": [
+        "id",
+        "format",
+        "duration",
+        "tuition",
+        "availability",
+        "admissionAdditions",
+        "benefits"
+      ]
+    },
+    "Statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "claimIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-claim-[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["text", "claimIds"]
+    },
+    "Claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-claim-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "field": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "offeringId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-(dual|virtual)$"
+        },
+        "fact": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shape": {
+                  "enum": ["text"]
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": ["shape", "value"]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shape": {
+                  "enum": ["single"]
+                },
+                "unit": {
+                  "$ref": "#/definitions/Unit"
+                },
+                "qualifier": {
+                  "enum": ["exact", "typical", "approximate", "minimum", "maximum"]
+                },
+                "value": {
+                  "$ref": "#/definitions/Amount"
+                }
+              },
+              "required": ["shape", "unit", "qualifier", "value"]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shape": {
+                  "enum": ["options"]
+                },
+                "unit": {
+                  "$ref": "#/definitions/Unit"
+                },
+                "qualifier": {
+                  "enum": ["exact"]
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/Amount"
+                  },
+                  "minItems": 2,
+                  "uniqueItems": true
+                }
+              },
+              "required": ["shape", "unit", "qualifier", "values"]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shape": {
+                  "enum": ["range"]
+                },
+                "unit": {
+                  "$ref": "#/definitions/Unit"
+                },
+                "qualifier": {
+                  "enum": ["exact", "approximate"]
+                },
+                "lower": {
+                  "$ref": "#/definitions/Amount"
+                },
+                "upper": {
+                  "$ref": "#/definitions/Amount"
+                }
+              },
+              "required": ["shape", "unit", "qualifier", "lower", "upper"]
+            }
+          ]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-evidence-[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["id", "field", "fact", "evidenceIds"],
+      "if": {
+        "properties": {
+          "field": {
+            "enum": ["duration"]
+          }
+        }
+      },
+      "then": {
+        "required": ["offeringId"],
+        "properties": {
+          "fact": {
+            "type": "object",
+            "required": ["unit"],
+            "properties": {
+              "unit": {
+                "enum": ["months", "semesters"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "Unit": {
+      "enum": [
+        "months",
+        "semesters",
+        "ects",
+        "eur",
+        "eur-per-month",
+        "percent",
+        "locations",
+        "hours-per-week"
+      ]
+    },
+    "Amount": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}
