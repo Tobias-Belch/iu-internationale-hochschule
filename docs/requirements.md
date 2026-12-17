@@ -31,6 +31,8 @@ Use the most specific available URL, including a section anchor when available.
 
 ## Required by our design decisions
 
+Follow the [student journey and evaluation plan](student-journey.md) for section links, editable defaults, related programmes and conversion measures.
+
 | Outcome | Acceptance evidence | Effort |
 | --- | --- | --- |
 | Support study choices without multiplying pages. | Generate one page each for Soziale Arbeit, Psychologie, Betriebswirtschaftslehre, Gesundheitsmanagement and Wirtschaftspsychologie. Model multiple formats per programme. Show at least one supported format on each page. Compare Fernstudium and Duales Studium directly on at least one page. Make partial coverage explicit. | Medium |
@@ -57,7 +59,7 @@ These [review decisions](https://github.com/Tobias-Belch/iu-internationale-hochs
 
 1. Lint the source. Use native elements such as `<button>`, `<nav>`, `<main>` and `<label>` when they provide the required behaviour. Enforce `no-static-element-interactions` and `click-events-have-key-events` or equivalent rules. Adding a key handler to a clickable `<div>` or `<span>` does not replace a native button. Reject unapproved wrappers that replace available native semantics. Document why each custom interaction needs more than native controls provide.
 2. Validate the generated HTML. Treat missing `alt` attributes on images, form controls without accessible names, invalid ARIA roles or properties and a missing or empty `lang` on `<html>` as errors. Allow `alt=""` for decorative images. Require valid nesting, exactly one main landmark and no skipped heading levels when entering a subsection.
-3. Run [axe-core](https://github.com/dequelabs/axe-core) on the rendered page at initial load and after each supported state change, such as a study format switch or preference reset. Fail validation on detected WCAG 2.2 A or AA violations, including contrast failures. Record the state and affected element. Resolve inconclusive results through manual review.
+3. Run [axe-core](https://github.com/dequelabs/axe-core) on the rendered page at initial load and after each supported state change, such as a study format switch or a change to a preselected form value. Fail validation on detected WCAG 2.2 A or AA violations, including contrast failures. Record the state and affected element. Resolve inconclusive results through manual review.
 
 ## Proposed required safeguards for review
 
@@ -66,7 +68,6 @@ These are candidate choices pending confirmation. IU leaves the implementation o
 | Outcome | Acceptance evidence | Effort |
 | --- | --- | --- |
 | Make regeneration predictable. | Acquire public sources on demand, save inputs, transform them into structured data and validate output. Rebuild from saved inputs without paid AI credentials. | High |
-| Demonstrate meaningful choices. | On the dual-format example, compare a neutral default with two fictional visitor scenarios. Use voluntary preferences, explain changes and allow reset. Verify the primary link reaches the intended IU destination without submitting forms. | Medium |
 | Show how agents contributed. | Identify an agent task and explain how a person evaluated its result. | Low |
 
 ## Nice-to-have
@@ -79,7 +80,6 @@ These are candidate choices pending confirmation. IU leaves the implementation o
 | Quality decision | Automate keyboard navigation and screen reader integration tests for the interaction patterns reviewed manually. Compare screenshots across variants and viewport sizes to detect visual regressions. Document a wider audit separately. | High |
 | Proposed pipeline options | Demonstrate scheduled refresh, selective regeneration or detection of changed source structures with controlled input changes. | High |
 | Proposed evidence options | Add a dedicated reviewer interface for browsing the required source links. | Medium |
-| Proposed personalisation options | Demonstrate more programmes or persistent preferences with a reset path. | Medium |
 | Proposed AI options | Evaluate AI extraction, transformation, image generation or runtime personalisation only if the resulting outputs remain traceable and reproducible. | High |
 
 The [five production proposals](research/role.md) are outside both the submission and presentation. The design prototype is a preparation activity. It adds no IU deliverable.
