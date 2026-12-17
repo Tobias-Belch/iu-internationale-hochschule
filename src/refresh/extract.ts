@@ -17,7 +17,7 @@ export function extract(html: string, url: string) {
   const root = main.length ? main : $('article').first()
   const passages: Passage[] = []
   let excludedLevel = 0
-  root.find('h1,h2,h3,h4,h5,h6,p,li,tr,a').each((index, node) => {
+  root.find('h1,h2,h3,h4,h5,h6,p,li,tr,a,button').each((index, node) => {
     const item = $(node)
     const tag = node.name
     const text = item.text().replace(/\s+/gu, ' ').trim()
@@ -27,7 +27,9 @@ export function extract(html: string, url: string) {
       if (excludedLevel && level <= excludedLevel) excludedLevel = 0
       if (!excludedLevel && personalSection.test(text)) excludedLevel = level
     }
-    if (!text || excludedLevel || privateText(text)) return
+    const question = tag === 'button'
+    const screened = question && text.endsWith('?') ? text.replace(/\bich\b/gi, '') : text
+    if (!text || excludedLevel || privateText(screened)) return
     if (tag === 'p' && item.parents('li,tr').length) return
     const location = root[0].name + '/passage[' + (index + 1) + ']/' + tag
     if (tag === 'a') {
@@ -40,7 +42,7 @@ export function extract(html: string, url: string) {
       if (cells.some(Boolean)) passages.push({ location, kind: 'table', text: cells.join(' | ') })
       return
     }
-    const kind = heading ? 'heading' : tag === 'li' ? 'list' : 'paragraph'
+    const kind = heading || question ? 'heading' : tag === 'li' ? 'list' : 'paragraph'
     passages.push({ location, kind, text })
   })
   return passages

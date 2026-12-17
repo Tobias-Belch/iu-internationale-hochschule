@@ -74,3 +74,35 @@ it('rejects substitutions, redirects and unsafe staging paths', async () => {
   expect(fetcher).toHaveBeenCalledWith(first.url, expect.objectContaining({ redirect: 'error', credentials: 'omit' }))
   expect(diagnostics.map(d => d.reason)).toEqual([expect.stringContaining('configured'), expect.stringContaining('302'), expect.stringContaining('proposal')])
 })
+
+it('suppresses a marked testimonial through its next peer heading', () => {
+  const page = `<main><h2 class="testimonial">Erfahrungsberichte</h2>
+    <p>Testa Beispielmann (BWL) empfiehlt die IU.</p><h3>Details</h3><p>Secret</p>
+    <h2>FAQ</h2><p>Weitere Informationen</p></main>`
+  expect(extract(page, first.url).map(p => p.text)).toEqual(['FAQ', 'Weitere Informationen'])
+})
+
+it('never makes an affirmative claim by removing inline negation', () => {
+  const page = `<main><p>Der Abschluss berechtigt <q>nicht</q> zur Zulassung.</p>
+    <ul><li>Ein <span class="author">nicht</span> möglicher Start</li></ul>
+    <table><tr><td>Ein <cite>nicht</cite> möglicher Start</td></tr></table></main>`
+  expect(extract(page, first.url)).toEqual([])
+})
+
+it('retains both format headings and the contradictory public FAQ without hidden metadata', () => {
+  // https://www.iu.de/bachelor/wirtschaftspsychologie/
+  const page = `<main><h3>Fernstudium</h3><p>Flexibel studieren</p>
+    <h3>Duales Studium</h3><p>20+ Studienorte oder virtuell</p>
+    <div data-slot="accordion-item">
+      <button id="q1">Wo kann ich studieren?</button>
+      <div role="region" aria-labelledby="q1" hidden>
+        <p>Studium am Virtuellen Campus</p><p hidden>Secret</p>
+      </div>
+      <div role="region" aria-labelledby="missing" hidden><p>Secret</p></div>
+    </div></main>`
+  expect(extract(page, first.url).map(p => [p.kind, p.text])).toEqual([
+    ['heading', 'Fernstudium'], ['paragraph', 'Flexibel studieren'],
+    ['heading', 'Duales Studium'], ['paragraph', '20+ Studienorte oder virtuell'],
+    ['heading', 'Wo kann ich studieren?'], ['paragraph', 'Studium am Virtuellen Campus'],
+  ])
+})
