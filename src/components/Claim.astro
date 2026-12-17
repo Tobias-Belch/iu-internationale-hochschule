@@ -1,0 +1,23 @@
+---
+import type { Statement } from '../data/schema.ts';
+import { references, type Citations } from '../client/navigation.ts';
+
+interface Props {
+  statement: Statement;
+  citations: Citations;
+}
+
+const { statement, citations } = Astro.props;
+const entries = references(citations);
+const [id, ...remaining] = statement.claimIds;
+const claim = citations.claims.find(item => item.id === id);
+if (!claim) throw new Error('Unresolved claim: ' + id);
+---
+<span data-claim={id}>{remaining.length
+  ? <Astro.self statement={{ text: statement.text, claimIds: remaining }} citations={citations} />
+  : statement.text}{entries.filter(entry => claim.evidenceIds.includes(entry.id)).map(entry => (
+    <a href={'#evidence-' + entry.id} aria-label={'Quelle ' + entry.number}>[{entry.number}]</a>
+  ))}</span>
+<style>
+  a { display: inline-block; min-width: 24px; text-align: center; margin-inline-start: .25em }
+</style>
