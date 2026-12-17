@@ -28,7 +28,15 @@ The [IU BWL page](https://www.iu.de/bachelor/betriebswirtschaftslehre/) introduc
 
 A and B finish with admission, related programmes, FAQ and contact. The brochure form closes the programme section in both versions. A catalogue link jumps to the formats and sets an editable brochure default. At widths up to 850 CSS pixels, the selected card comes first in both reading and keyboard order. Desktop keeps the cards side by side. The page keeps both formats in view. Neither version infers a preferred location or promises a local offer.
 
+### Review updates
+
+All three layouts use tighter spacing and alternate full-width white and light grey sections in reading order. White cards keep a thin border on either background. The cyan title remains. Blue highlight sections are deferred.
+
+Section links stay on one row. On narrow screens, swipe horizontally or use the chevrons to reveal more links. In C, Tab and Shift+Tab kept each focused link visible at 320, 390 and 768 CSS pixels. Enter on Kontakt reached the contact section. At 1280 pixels all links fit without chevrons.
+
 ## Earlier A and B walkthrough (issue #16)
+
+The distances below describe the original #16 prototypes before the spacing and navigation changes. The previews show the revised layouts.
 
 Headless Chrome covered both layouts at 320, 390, 768 and 1280 CSS pixels. The detailed walkthrough below used 390 × 844 and 1280 × 900. Each journey used a neutral entry and both catalogue links. No application was submitted.
 

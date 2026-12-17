@@ -53,6 +53,33 @@ for (const id of [...orders[layout], 'vergleich', 'faq', 'kontakt']) {
   links.append(link);
 }
 
+const [back, forward] = document.querySelectorAll('.sections button');
+function updateArrows() {
+  const end = links.scrollWidth - links.clientWidth;
+  back.hidden = forward.hidden = end <= 1;
+  back.setAttribute('aria-disabled', links.scrollLeft <= 1);
+  forward.setAttribute('aria-disabled', links.scrollLeft >= end - 1);
+  back.tabIndex = links.scrollLeft <= 1 ? -1 : 0;
+  forward.tabIndex = links.scrollLeft >= end - 1 ? -1 : 0;
+}
+for (const button of [back, forward]) {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    links.scrollBy({left: links.clientWidth * (button === back ? -0.75 : 0.75)});
+  });
+}
+links.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) {
+    event.target.scrollIntoView({block: 'nearest', inline: 'center'});
+  }
+});
+links.addEventListener('scroll', updateArrows);
+new ResizeObserver(() => {
+  // Measure the full row before reserving space for the arrows.
+  back.hidden = forward.hidden = true;
+  updateArrows();
+}).observe(links.parentElement);
+
 const entry = query.get('format');
 if (!single) {
   if (['dual', 'fern'].includes(entry)) format.value = entry;
