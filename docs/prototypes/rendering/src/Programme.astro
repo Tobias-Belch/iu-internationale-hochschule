@@ -1,0 +1,32 @@
+---
+import { asset, enterRender, headScript, stylesheet } from '../shared.ts'
+import type { ValidProgramme } from '../shared.ts'
+
+interface Props {
+  programme: ValidProgramme
+  throwOn: string[]
+}
+
+const { programme, throwOn } = Astro.props
+enterRender(programme, throwOn)
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>{programme.name}</title>
+    <link rel="stylesheet" href={stylesheet} />
+    <script is:inline set:html={headScript}></script>
+  </head>
+  <body>
+    <main>
+      <h1>{programme.name}</h1>
+      <p>{programme.summary}</p>
+      <section aria-labelledby="evidence">
+        <h2 id="evidence">Nachweis</h2>
+        <p>{programme.evidence}</p>
+      </section>
+      <p><a href={asset}>Lesehinweis (Textdatei)</a></p>
+    </main>
+  </body>
+</html>

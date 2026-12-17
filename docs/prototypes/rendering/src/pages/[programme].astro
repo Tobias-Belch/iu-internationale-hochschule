@@ -1,0 +1,18 @@
+---
+import Programme from '../Programme.astro'
+import { readBuildInput, type ValidProgramme } from '../../shared.ts'
+
+interface Props {
+  programme: ValidProgramme
+  throwOn: string[]
+}
+
+export function getStaticPaths() {
+  const { programmes, throwOn } = readBuildInput()
+  return programmes.map((programme) => ({
+    params: { programme: programme.slug },
+    props: { programme, throwOn },
+  }))
+}
+---
+<Programme {...Astro.props} />

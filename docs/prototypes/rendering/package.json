@@ -1,0 +1,22 @@
+{
+  "name": "programme-static-build-probe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "compare": "node probe.mjs",
+    "build": "node probe.mjs build"
+  },
+  "dependencies": {
+    "astro": "7.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "parse5": "8.1.1"
+  }
+}
