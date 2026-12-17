@@ -29,13 +29,21 @@ export async function inspect(browser: Browser, html: string, url: URL, source: 
       else if (/^(bachelor|studiengang|studienmodell|fernstudium|duales studium)\b/i.test(title)) observedPurpose = 'information'
 
       function selection(names: string[]) {
-        const choices = Array.from(form?.querySelectorAll('select,input[type=radio]:checked') ?? [])
-          .filter(el => names.includes(el.getAttribute('name')?.toLowerCase() ?? '') &&
-            visible(el) && el.getClientRects().length > 0 && !el.matches(':disabled'))
+        if (!form) return ''
+        // Count associated controls, including hidden duplicates, without reading unrelated values.
+        const choices = Array.from(form.elements).filter(el =>
+          names.includes(el.getAttribute('name')?.toLowerCase() ?? '') &&
+          !el.matches(':disabled, input[type=radio]:not(:checked), input[type=checkbox]:not(:checked)'))
         if (choices.length !== 1) return ''
         const field = choices[0]
-        if (field instanceof HTMLSelectElement && field.multiple) return ''
-        return (field as HTMLInputElement).value.toLowerCase()
+        if (!visible(field) || !field.getClientRects().length || field.closest('datalist')) return ''
+        if (field instanceof HTMLSelectElement) {
+          const selected = field.selectedOptions
+          if (field.multiple || selected.length !== 1 || selected[0].matches(':disabled')) return ''
+        } else if (!(field instanceof HTMLInputElement && field.type === 'radio' && field.checked)) {
+          return ''
+        }
+        return field.value.toLowerCase()
       }
       const programme = selection(['programme', 'program', 'studiengang'])
       const format = selection(['format', 'studienmodell'])
