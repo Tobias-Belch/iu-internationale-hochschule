@@ -1,0 +1,32 @@
+---
+import type { Destination, Statement } from '../data/schema.ts';
+import type { Citations } from '../client/navigation.ts';
+import Claim from './Claim.astro';
+
+interface Props {
+  statements: Statement[];
+  citations: Citations;
+  destinations: Destination[];
+}
+
+const { statements, citations } = Astro.props;
+
+// The composer supplies reviewed destinations. Keep advice separate from applications.
+const advice = Astro.props.destinations.flatMap(destination => {
+  if (destination.purpose !== 'advice') return [];
+  const check = destination.verification;
+  return check?.result === 'verified' && check.observedPurpose === 'advice'
+    && (!destination.expectedProgramme || destination.expectedProgramme === check.observedProgramme)
+    && (!destination.expectedFormat || destination.expectedFormat === check.observedFormat)
+    ? [destination] : [];
+});
+---
+{statements.length > 0 && (
+  <section id="contact" data-section="contact">
+    <h2>Kontakt</h2>
+    {statements.map(statement => <p><Claim {statement} {citations} /></p>)}
+    {advice.map(destination => (
+      <p><a href={destination.url} data-destination={destination.id}>Zur Studienberatung</a></p>
+    ))}
+  </section>
+)}
