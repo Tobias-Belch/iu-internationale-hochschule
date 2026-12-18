@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" lang="de">
+  <title>Ein Auge mit einem Labyrinth als Iris.</title>
+  <path fill="#d7ccff" d="M0 0h640v400H0z"/>
+  <circle fill="#fffaf0" cx="320" cy="200" r="180"/>
+  <g fill="#183352" stroke="#183352" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M85 128v40m-20-20h40m448 98v56m-28-28h56"/>
+    <circle cx="114" cy="294" r="6"/>
+    <circle cx="512" cy="91" r="8"/>
+    <path fill="white" d="M135 208Q320 1 505 208Q320 415 135 208Z"/>
+    <circle fill="#55ccb9" cx="320" cy="208" r="95"/>
+    <path fill="none" d="M320 113v61a34 34 0 1 1-34 34h-61m160 0a65 65 0 0 0-51-64m-41 5a65 65 0 0 0-34 37m2 49a65 65 0 0 0 120 0h30m-91 38v30"/>
+    <circle cx="320" cy="208" r="9"/>
+    <path d="M320 81V47m-74 48-17-31m165 31 17-31"/>
+  </g>
+</svg>

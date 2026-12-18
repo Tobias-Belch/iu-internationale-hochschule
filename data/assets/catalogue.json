@@ -1,0 +1,62 @@
+[
+  {
+    "id": "bwl-illustration",
+    "path": "data/assets/images/bwl.svg",
+    "origin": "Created for this programme page in this repository",
+    "creatorOrMethod": "OpenAI Codex, original SVG geometry authored in code",
+    "rights": "Original project artwork for inclusion in the repository and distribution with the static pages. No third-party material incorporated.",
+    "attribution": "No third-party credit required. Created with OpenAI Codex.",
+    "relevance": "Comparing business figures, with no actual data.",
+    "intendedUse": "Programme illustration for bwl",
+    "alt": "Eine Lupe vergrößert zwei Balken eines Diagramms.",
+    "claimIds": []
+  },
+  {
+    "id": "psychologie-illustration",
+    "path": "data/assets/images/psychologie.svg",
+    "origin": "Created for this programme page in this repository",
+    "creatorOrMethod": "OpenAI Codex, original SVG geometry authored in code",
+    "rights": "Original project artwork for inclusion in the repository and distribution with the static pages. No third-party material incorporated.",
+    "attribution": "No third-party credit required. Created with OpenAI Codex.",
+    "relevance": "A visual metaphor for perception and thought.",
+    "intendedUse": "Programme illustration for psychologie",
+    "alt": "Ein Auge mit einem Labyrinth als Iris.",
+    "claimIds": []
+  },
+  {
+    "id": "soziale-arbeit-illustration",
+    "path": "data/assets/images/soziale-arbeit.svg",
+    "origin": "Created for this programme page in this repository",
+    "creatorOrMethod": "OpenAI Codex, original SVG geometry authored in code",
+    "rights": "Original project artwork for inclusion in the repository and distribution with the static pages. No third-party material incorporated.",
+    "attribution": "No third-party credit required. Created with OpenAI Codex.",
+    "relevance": "Support through listening and dialogue.",
+    "intendedUse": "Programme illustration for soziale-arbeit",
+    "alt": "Zwei Sprechblasen überlappen sich. In der vorderen ist ein Herz.",
+    "claimIds": []
+  },
+  {
+    "id": "gesundheitsmanagement-illustration",
+    "path": "data/assets/images/gesundheitsmanagement.svg",
+    "origin": "Created for this programme page in this repository",
+    "creatorOrMethod": "OpenAI Codex, original SVG geometry authored in code",
+    "rights": "Original project artwork for inclusion in the repository and distribution with the static pages. No third-party material incorporated.",
+    "attribution": "No third-party credit required. Created with OpenAI Codex.",
+    "relevance": "Planning and coordination in healthcare.",
+    "intendedUse": "Programme illustration for gesundheitsmanagement",
+    "alt": "Ein Kalender mit einem Herz und zwei abgehakten Terminen.",
+    "claimIds": []
+  },
+  {
+    "id": "wirtschaftspsychologie-illustration",
+    "path": "data/assets/images/wirtschaftspsychologie.svg",
+    "origin": "Created for this programme page in this repository",
+    "creatorOrMethod": "OpenAI Codex, original SVG geometry authored in code",
+    "rights": "Original project artwork for inclusion in the repository and distribution with the static pages. No third-party material incorporated.",
+    "attribution": "No third-party credit required. Created with OpenAI Codex.",
+    "relevance": "Group thinking and interactions in organisations.",
+    "intendedUse": "Programme illustration for wirtschaftspsychologie",
+    "alt": "Drei Personen sind über Linien mit einer gemeinsamen Gedankenblase verbunden.",
+    "claimIds": []
+  }
+]
