@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" lang="de">
+  <title>Eine Lupe vergrößert zwei Balken eines Diagramms.</title>
+  <path fill="#ffdf94" d="M0 0h640v400H0z"/>
+  <circle fill="#fffaf0" cx="320" cy="200" r="180"/>
+  <g fill="#183352" stroke="#183352" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M85 128v40m-20-20h40m448 98v56m-28-28h56"/>
+    <circle cx="114" cy="294" r="6"/>
+    <circle cx="512" cy="91" r="8"/>
+    <path d="M174 313h296"/>
+    <path fill="#ff8868" d="M190 252h44v60h-44z"/>
+    <path fill="#55ccb9" d="M265 196h42v116h-42zm75-44h42v160h-42z"/>
+    <path d="M397 222l78 68q15 20-9 30l-91-82z"/>
+    <circle fill="#9ad7ff" cx="324" cy="155" r="113"/>
+    <circle fill="#fffaf0" cx="324" cy="155" r="93"/>
+    <path fill="#55ccb9" d="M251 212v-42h57v76q-35-7-57-34zm87 35V107h57v108q-22 26-57 32z"/>
+  </g>
+</svg>
