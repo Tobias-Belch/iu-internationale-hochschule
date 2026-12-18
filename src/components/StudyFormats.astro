@@ -1,0 +1,45 @@
+---
+import type { Offering } from '../data/schema.ts';
+import type { Citations } from '../client/navigation.ts';
+import Action, { type ActionRef } from './Action.astro';
+import Claim from './Claim.astro';
+
+interface Props {
+  cards: { offering: Offering; action: ActionRef }[];
+  citations: Citations;
+  partial: boolean;
+  fragment?: 'cards';
+}
+
+const { cards, citations, partial, fragment } = Astro.props;
+---
+{fragment === 'cards' ? cards.map(({ offering, action }) => (
+  <article id={'offering-' + offering.format}>
+    <h3>{offering.format === 'dual' ? 'Duales Studium' : 'Fernstudium'}</h3>
+    <dl>
+      <dt>Studiendauer</dt>
+      <dd><Claim statement={offering.duration} citations={citations} /></dd>
+      <dt>Studiengebühren</dt>
+      <dd><Claim statement={offering.tuition} citations={citations} /></dd>
+      <dt>Studienort</dt>
+      <dd><Claim statement={offering.availability} citations={citations} /></dd>
+      {offering.admissionAdditions.length > 0 && <dt>Zusätzliche Voraussetzungen</dt>}
+      {offering.admissionAdditions.map(statement => <dd><Claim statement={statement} citations={citations} /></dd>)}
+    </dl>
+    {offering.benefits.map(statement => <p><Claim statement={statement} citations={citations} /></p>)}
+    <Action action={action} />
+  </article>
+)) : (
+  <section id="study-formats" data-section="study-formats">
+    <h2>{cards.length === 1 ? 'Dein Studienmodell' : 'Studienmodelle im Vergleich'}</h2>
+    {partial && <p>Hier siehst Du nur einen Teil der Studienmodelle für diesen Studiengang.</p>}
+    <div class="grid" data-slot="cards"><Astro.self {...Astro.props} fragment="cards" /></div>
+  </section>
+)}
+<style>
+  .grid { margin-top: 1.25rem }
+  dt { font-weight: bold }
+  dd { margin: 0 0 .75rem }
+  dl, p { max-width: 100% }
+  article > :global(a) { margin-top: auto }
+</style>
