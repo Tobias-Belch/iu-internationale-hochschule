@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Tobias-Belch/iu-internationale-hochschule/data/schemas/source.schema.json",
+  "title": "SourceRecords",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Source"
+  },
+  "minItems": 0,
+  "definitions": {
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "programme": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "format": {
+          "enum": ["dual", "virtual"]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/?#@\\s]+(?:[/?#]|$)"
+        }
+      },
+      "required": ["id", "programme", "url"]
+    },
+    "Snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/?#@\\s]+(?:[/?#]|$)"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "snapshotPath": {
+          "type": "string",
+          "pattern": "^data/sources/snapshots/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*[.]json$"
+        },
+        "passages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "location": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "kind": {
+                "enum": ["heading", "paragraph", "list", "table", "link", "navigation", "image"]
+              },
+              "text": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "href": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://[^/?#@\\s]+(?:[/?#]|$)"
+              }
+            },
+            "required": ["location", "kind", "text"]
+          },
+          "minItems": 1
+        }
+      },
+      "required": ["sourceId", "url", "retrievedAt", "snapshotPath", "passages"]
+    }
+  }
+}
