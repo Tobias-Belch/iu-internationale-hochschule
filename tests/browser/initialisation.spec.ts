@@ -65,7 +65,7 @@ test('applies all fragments, defaults and native focus in final order', async ({
   ]).analyze()).violations).toEqual([])
 })
 
-for (const fault of ['missing', 'ambiguous', 'duplicate', 'section', 'exception', 'late', 'timer', 'disabled']) {
+for (const fault of ['missing', 'ambiguous', 'duplicate', 'head collision', 'section', 'exception', 'late', 'timer', 'disabled']) {
   test.describe(fault, () => {
     test.use({ javaScriptEnabled: fault !== 'disabled' })
     test('retains the original balanced page', async ({ page }) => {
@@ -74,6 +74,7 @@ for (const fault of ['missing', 'ambiguous', 'duplicate', 'section', 'exception'
       if (fault === 'ambiguous') body = body.replace('</main>', '<template data-slot="cards" data-variant="conversion-dual">X</template></main>')
       if (fault === 'section') body = body.replace('data-section="overview"', 'data-section="other"')
       if (fault === 'duplicate') body = body.replace('>primary</a>', ' id="sources">primary</a>')
+      if (fault === 'head collision') body = body.replace('>primary</a>', ' id="entry-rules">primary</a>')
       if (fault === 'exception') body = body.replace('</main>', '<script>throw Error("forced")</script></main>')
       if (fault === 'late') body = body.replace('window.original=', `
         const clone = Node.prototype.cloneNode
@@ -97,6 +98,7 @@ for (const fault of ['missing', 'ambiguous', 'duplicate', 'section', 'exception'
       await expect(page.locator('[data-warning]')).toBeVisible()
       await expect(page.locator('nav a')).toHaveText(sections.slice(1))
       await expect(page.locator('select')).toHaveValue('')
+      await expect(page.locator('#entry-rules')).toHaveCount(1)
       if (fault !== 'disabled') expect(await page.evaluate('window.original === document.querySelector("main")')).toBe(true)
     })
   })

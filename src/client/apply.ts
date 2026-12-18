@@ -6,7 +6,8 @@ function unique<T extends Element = HTMLElement>(root: ParentNode, selector: str
   return matches[0]
 }
 
-function prepare(document: Document, main: HTMLElement, rules: PageRules, key: string) {
+function prepare(original: HTMLElement, main: HTMLElement, rules: PageRules, key: string) {
+  const document = original.ownerDocument
   const { sections, defaults } = rules.variants[key]
   const ordered = [...main.querySelectorAll<HTMLElement>(':scope > [data-section]')]
   const nav = unique(main, ':scope > nav')
@@ -63,6 +64,13 @@ function prepare(document: Document, main: HTMLElement, rules: PageRules, key: s
   for (const anchor of main.querySelectorAll('a[href^="#evidence-"]')) {
     if (!ids.has(anchor.getAttribute('href')!.slice(1))) throw new Error('Missing evidence')
   }
+
+  // Only the original main will leave the document during the swap.
+  for (const node of document.querySelectorAll('[id]')) {
+    if (original.contains(node)) continue
+    if (ids.has(node.id)) throw new Error('Duplicate ID')
+    ids.add(node.id)
+  }
 }
 
 export function apply(document: EntryDocument): boolean {
@@ -72,7 +80,7 @@ export function apply(document: EntryDocument): boolean {
     if (entry.expired()) return false
     const original = unique(document, 'main#programme')
     const copy = original.cloneNode(true) as HTMLElement
-    prepare(document, copy, entry.rules, entry.key)
+    prepare(original, copy, entry.rules, entry.key)
     if (document.programmeEntry !== entry || entry.expired()) return false
     original.replaceWith(copy)
     return true
