@@ -1,0 +1,42 @@
+---
+import styles from '../styles/programme.css?raw';
+
+interface Props {
+  title: string;
+}
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{Astro.props.title}</title>
+    <style is:inline set:html={styles}></style>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#programme">Zum Hauptinhalt</a>
+    <main id="programme" tabindex="-1"><slot /></main>
+    <slot name="end" />
+  </body>
+</html>
+<style>
+  .skip {
+    position: fixed;
+    inset: .5rem auto auto .5rem;
+    z-index: 10;
+    background: white;
+    padding: .5rem;
+    max-width: calc(100% - 1rem);
+  }
+  .skip:not(:focus) { transform: translateY(calc(-100% - 1rem)) }
+
+  /* The shell spaces top-level sections, including plain HTML passed through the slot.
+     Component styles take precedence over these layout defaults. */
+  @layer programme-layout {
+    main > :global(section) {
+      padding: clamp(24px, 3vw, 40px) calc((100% - var(--width)) / 2);
+    }
+    main > :global(section:nth-of-type(even)) { background: var(--grey) }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+interface Props { heading: string }
+---
+<section>
+  <h1><span>{Astro.props.heading}</span></h1>
+  <slot />
+  <div class="grid"><slot name="cards" /></div>
+</section>
+<style>
+  h1 span {
+    padding: .14em .24em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    text-transform: uppercase;
+    background: var(--blue);
+  }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px }
+  @media (width > 850px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  }
+</style>
