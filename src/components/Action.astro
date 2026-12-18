@@ -1,0 +1,19 @@
+---
+import type { Destination } from '../data/schema.ts';
+
+export interface ActionRef {
+  label: string;
+  primary: boolean;
+  href: string;
+  destinationId: Destination['id'] | null;
+}
+
+interface Props { action: ActionRef }
+const { action } = Astro.props;
+---
+<a href={action.href} data-primary={action.primary ? '' : undefined}
+  data-destination={action.destinationId}>{action.label}</a>
+<style>
+  a { display: inline-block; padding-block: .6rem; max-width: 100% }
+  a[data-primary] { background: black; color: white; padding-inline: 1rem }
+</style>

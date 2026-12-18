@@ -1,0 +1,47 @@
+---
+import type { Programme, Statement } from '../data/schema.ts';
+import type { Citations } from '../client/navigation.ts';
+import Action, { type ActionRef } from './Action.astro';
+import Claim from './Claim.astro';
+import Warning from './Warning.astro';
+
+interface Props {
+  programme: Programme;
+  citations: Citations;
+  warning: Statement | null;
+  intro: Statement;
+  benefit: Statement | null;
+  primary: ActionRef;
+  fragment?: 'intro' | 'benefit' | 'primary';
+}
+
+const { programme, citations, warning, intro, benefit, primary, fragment } = Astro.props;
+---
+{fragment === 'intro' && <Claim statement={intro} citations={citations} />}
+{fragment === 'benefit' && benefit && <p><Claim statement={benefit} citations={citations} /></p>}
+{fragment === 'primary' && <Action action={primary} />}
+{!fragment && (
+  <section id="hero" data-section="hero">
+    <strong><Claim statement={programme.degree} citations={citations} /></strong>
+    <h1><span class="highlight"><Claim statement={programme.name} citations={citations} /></span></h1>
+    <strong>{programme.offerings.map(({ format }) =>
+      format === 'dual' ? 'Duales Studium' : 'Fernstudium').join(' · ')}</strong>
+    <p data-slot="intro"><Astro.self {...Astro.props} fragment="intro" /></p>
+    <div data-slot="benefit"><Astro.self {...Astro.props} fragment="benefit" /></div>
+    {warning && <Warning statement={warning} citations={citations} />}
+    <div class="actions">
+      <div data-slot="primary"><Astro.self {...Astro.props} fragment="primary" /></div>
+      <Action action={{ label: 'Zur Infobroschüre', href: '#brochure', primary: false, destinationId: null }} />
+    </div>
+  </section>
+)}
+<style>
+  .highlight {
+    padding: .14em .24em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    text-transform: uppercase;
+    background: var(--blue);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center }
+</style>

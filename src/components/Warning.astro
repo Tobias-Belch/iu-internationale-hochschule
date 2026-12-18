@@ -1,0 +1,11 @@
+---
+import type { Statement } from '../data/schema.ts';
+import type { Citations } from '../client/navigation.ts';
+import Claim from './Claim.astro';
+
+interface Props { statement: Statement; citations: Citations }
+---
+<p data-warning><strong>Wichtig für Deine Berufswahl:</strong> <Claim {...Astro.props} /></p>
+<style>
+  p { border-inline-start: .35rem solid currentColor; padding: 1rem; background: #fff2ce }
+</style>
