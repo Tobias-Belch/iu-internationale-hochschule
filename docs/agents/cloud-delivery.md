@@ -187,9 +187,13 @@ and repeat independent review of changed work before resuming. Merge parents
 first and move children to the remaining authorised base or main. Retain
 parent and integration branches until all descendants have moved safely.
 
-Keep the issue open through candidate approval, passing checks and confirmed
-merge. Follow [delivery](issue-tracker.md#issue-review-and-delivery) and
-[post-merge checks](git-commits.md#after-a-pr-merges) within the assignment’s
-authority. Remove only verified, clean, unused local issue worktrees and
-branches in Cloud. Preserve remote branches and uncertain state. Record
-retained work, the merge link and evidence before closure. Leave session logs alone unless explicitly requested.
+For example, if PR B targets PR A’s branch, even an approved B waits for A
+to merge into main. Keep A’s branch while moving B to main. Verify B remains
+open, its diff contains only B’s changes and no other descendant needs A.
+If the diff includes A’s work, pause and coordinate a correction. Recheck B
+and obtain fresh approval for changed work.
+
+Follow the [candidate label workflow](issue-tracker.md#issue-review-and-delivery)
+through merge. Keep the issue open until the coordinator confirms merge and
+completes [branch checks](git-commits.md#after-a-pr-merges). Preserve uncertain
+state and report retained work. Leave session logs alone unless explicitly requested.
