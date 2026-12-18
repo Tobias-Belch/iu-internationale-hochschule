@@ -1,0 +1,75 @@
+---
+import type { Format, Slug } from '../data/schema.ts';
+import simulation from '../client/brochure.ts?raw';
+
+interface Props {
+  defaults: { programme: Slug, format: Format | null };
+  formats: Format[];
+}
+
+const { defaults, formats } = Astro.props;
+const names: Record<string, string> = {
+  bwl: 'Betriebswirtschaftslehre',
+  psychologie: 'Psychologie',
+  'soziale-arbeit': 'Soziale Arbeit',
+  gesundheitsmanagement: 'Gesundheitsmanagement',
+  wirtschaftspsychologie: 'Wirtschaftspsychologie',
+};
+---
+<fieldset id="brochure" aria-describedby="brochure-note">
+  <legend>Broschüre – lokale Demo</legend>
+  <p id="brochure-note">Nutze bitte nur erfundene Angaben. Nichts wird verschickt oder gespeichert. Du erhältst keine Broschüre.</p>
+  <label>Vorname
+    <input required autocomplete="off" value="Mika" />
+  </label>
+  <label>Nachname
+    <input required autocomplete="off" value="Muster" />
+  </label>
+  <label>E-Mail-Adresse
+    <input required autocomplete="off" type="email" value="mika.muster@example.invalid" />
+  </label>
+  <label>Studiengang
+    <input required autocomplete="off" id="brochure-programme" data-programme={defaults.programme}
+      value={names[defaults.programme] ?? defaults.programme} />
+  </label>
+  {formats.length > 1 && (
+    <label>Studienmodell
+      <select required autocomplete="off" id="brochure-format" data-format>
+        <option value="" selected={!defaults.format}>Bitte wählen</option>
+        {formats.map(format => (
+          <option value={format} selected={format === defaults.format}>
+            {format === 'virtual' ? 'Fernstudium' : 'Duales Studium'}
+          </option>
+        ))}
+      </select>
+    </label>
+  )}
+  <noscript>Für die Simulation brauchst du JavaScript.</noscript>
+  <button type="button" disabled>Anfrage simulieren</button>
+  <span hidden aria-hidden="true" data-spinner></span>
+  <span role="status" aria-atomic="true" tabindex="-1"></span>
+</fieldset>
+<script is:inline set:html={simulation}></script>
+<style>
+  fieldset { min-width: 0; margin: 2rem 0 0; padding: 1rem; background: white; border: 1px solid }
+  legend { background: var(--blue); font-weight: bold; padding: .25rem .5rem }
+  label { display: block; margin-bottom: 1rem }
+  input, select { display: block; width: min(100%, 28rem); padding: .4rem }
+  button { display: block; margin-bottom: .75rem; background: black; color: white; padding: .6rem; border: none; cursor: pointer }
+  button:disabled { background: #555; cursor: default }
+  [role="status"] { display: inline-block; max-width: 100% }
+  [data-spinner] { margin-right: .4rem }
+  [data-spinner]:not([hidden]) {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border: .15em solid;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @media (prefers-reduced-motion: reduce) {
+    [data-spinner]:not([hidden]) { animation: none }
+  }
+</style>
