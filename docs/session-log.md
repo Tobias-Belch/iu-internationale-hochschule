@@ -8,6 +8,8 @@ The first two sessions span about six hours from the first request to the second
 
 The third session ran from 14:12:38 to 18:41:47 UTC, about 4 hours 29 minutes including breaks and waits. It covered preparation and review. Active candidate effort and autonomous agent execution time are unknown. The elapsed interval includes work by agents running concurrently.
 
+The [fourth session](#architecture-planning-and-cloud-delivery) covers the architecture, implementation plan, first four cloud assignments and independent reviews. It ran from 19:29:18 to 22:18:37 UTC, about 2 hours 49 minutes including breaks, waits and parallel work. Active candidate time for preparation, implementation and review is unknown. The record does not establish total autonomous execution time or any presentation work.
+
 ## Review guide
 
 | UTC | Decision | Result |
@@ -31,12 +33,22 @@ The third session ran from 14:12:38 to 18:41:47 UTC, about 4 hours 29 minutes in
 | 17:28 | The candidate chose British English and independent review for every PR. | [Glossary](../GLOSSARY.md) · [Review rounds](agents/review.md#review-rounds) |
 | 17:56 | The candidate explained that elapsed time includes breaks and requested manual log exports. | [Effort guidance](agents/session-logs.md#estimate-effort-honestly) |
 | 18:11 | The reviewer found that the acceptance checklist contradicted the direct-push exception. Codex clarified it and the reviewer verified the fix. | [Definition of done](agents/review.md#definition-of-done) · #8, PR #21, `b3e6ddc` |
+| 19:33 | The candidate limited planning to required submission work and excluded estimates. | [Architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25) |
+| 19:50 | The candidate ruled out a visible switch from balanced to personalised content. | [First visible render](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/26#issuecomment-7818805146) |
+| 20:02 | A versioned prompt guides collection from saved sources. The reviewer approves the structured content. | [Collection](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/27) · [Review](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/28) · [Live and offline verification](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/29) |
+| 20:19 | The candidate chose JSON Schema as the authority for TypeScript types and requested committed output in `pages/`. | [Generation contract](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/30) |
+| 20:32 | The candidate challenged the claim that a custom React pipeline gives more control and requested a comparison. | [First experiment](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/35#issuecomment-7820381682) |
+| 20:57 | Both approaches recovered from component exceptions. The candidate chose Astro. | [Prototype at dcccd09](https://github.com/Tobias-Belch/iu-internationale-hochschule/tree/dcccd098d03c55db00b65ba79210eef32b396104/docs/prototypes/rendering) · [Results](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/35#issuecomment-7820632273) · [Stack](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/31) |
+| 21:12 | The candidate changed the brochure demonstration to simulate a request with fictional details. | [Entry context](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/32) · [Validation](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/33) |
+| 21:45 | Codex verified 39 implementation issues and 93 dependencies. | [Plan](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/34#issuecomment-7822045647) · [Delivery tracker](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/36) |
+| 21:47 | The candidate requested four parallel cloud assignments. | [Cloud delivery](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/77) · [Tooling](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/78) · [Architecture](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/76) · [Interfaces](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/79) |
+| 22:01 | The candidate authorised stacking on reviewed revisions before merge. Candidate approval still controls merges. | [Review findings and hand-off](#fourth-session-review-notes) |
 
 The [review notes](#review-notes) summarise the third session. To keep personal account URLs out of this export, the guide uses repository identifiers. From a checkout, use `gh issue view 14`, `gh pr view 19 --comments` or `git show 62bf588` with the corresponding number or hash.
 
 ## Conversation
 
-Each transcript includes candidate messages, Codex replies and progress updates through its export request. The first two sessions overlap because the first export request came after the second session began. Messages stay in their original sessions so each reply follows its context.
+Each of the first three transcripts includes candidate messages, Codex replies and progress updates through its export request. The first two sessions overlap because the first export request came after the second session began. Messages stay in their original sessions so each reply follows its context.
 
 The transcripts exclude tool traces, internal instructions, separate agent sessions and environment metadata. Repository references replace local paths and account URLs. Earlier proposals remain visible so readers can follow the revisions. The third transcript retains the challenge discussion and summarises delegated work and review outcomes. It omits unrelated exchanges and replaces the attached screenshot with a description.
 
@@ -3043,3 +3055,2992 @@ Codex confirmed that PR #21 merged in `a9141b2`, closed #8 and updated the chall
 ### 18:41:47 · Candidate
 
 please update the session log with this session
+
+## Architecture planning and cloud delivery
+
+17 December 2026 · UTC · Candidate and Codex
+
+### Fourth session review notes
+
+This summary distinguishes the results available by the export request from proposals in the conversation. The transcript preserves the original wording, including changes of direction. Message times use UTC to the second. It omits browser status markers, private links, session identifiers and environment details. The questions from interactive prompts appear with their recorded wording. The hand-off prompt is historical material. It did not start a new coordinator.
+
+Codex used Git, the GitHub CLI and GraphQL to read decisions, publish the plan and verify the dependency graph. Separate agents examined earlier decisions, source examples and local tooling. Codex read the IU brief with PDFKit and consulted the linked documentation. After a GitHub agent request failed, Codex used the browser for the first cloud experiment. The initial CLI discovery missed `codex exec --cloud`. Codex later resumed the agent through the CLI and repeated all 14 recovery runs locally before the candidate specified cloud-only implementation and review.
+
+Four cloud agents opened PRs from [the same base](https://github.com/Tobias-Belch/iu-internationale-hochschule/commit/a10848f32817fac734646e769212b534734d6d9d). The coordinator observed four distinct sessions. Git history alone cannot prove workspace isolation. The CLI rejected the explicit effort override before launch. Codex selected GPT-6.3-Astra with its listed low default for the four reviewers. The effective effort in Cloud was unverified.
+
+Independent reviewers posted the following first-round findings on GitHub. The times below come from GitHub. No subsequent fixes, candidate approvals or merges appear in this session.
+
+| UTC | Reviewed change | Outcome |
+| --- | --- | --- |
+| 22:04:01 | [Architecture records](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/76) · [3c9b651](https://github.com/Tobias-Belch/iu-internationale-hochschule/commit/3c9b6510177bcdcbbb36ce4c492caac0d74e9b98) | [No findings](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/76#issuecomment-7822615909). Ready for candidate review. |
+| 22:04:03 | [Cloud delivery](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/77) · [61143ba](https://github.com/Tobias-Belch/iu-internationale-hochschule/commit/61143ba5eff504f455060f45a0d2de25a97513da) | [The instructions still required merged prerequisites](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/77#discussion_r4969860532). The reviewer requested alignment with the new stacking decision. IU access returned HTTP 403. |
+| 22:04:39 | [Shared interfaces](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/79) · [1b81601](https://github.com/Tobias-Belch/iu-internationale-hochschule/commit/1b81601906cd971367f6ca650180de5a0c3cd1a1) | [The result format could not demonstrate complete viewport coverage](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/79#pullrequestreview-6401124413). Correction and another review were required. |
+| 22:04:47 | [Tooling](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/78) · [c248726](https://github.com/Tobias-Belch/iu-internationale-hochschule/commit/c2487261f9c281a9cc6416b4f30cb05668a6c181) | [No code findings](https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/78#issuecomment-7822635221). Both setup attempts failed to download pinned Chromium with HTTP 403. The reviewer considered stacking possible, but candidate acceptance remained blocked. |
+
+### Conversation record
+
+### 19:29:18 · Candidate
+
+$wayfinder let's plan the architecture for the implemtation of this project and then plan the implementation.
+
+### 19:29:20 · Codex update
+
+I’ll use Wayfinder, Grilling, and Domain Modeling to review what’s already settled and define where architecture planning ends and implementation planning begins.
+
+### 19:29:41 · Codex prompt
+
+1. Shall we use one GitHub map with two stages, first agreeing the architecture and shared interfaces, then planning independently testable implementation issues?
+
+2. Shall the plan cover the complete reproducible submission, including the journey diagram, README and review evidence, while leaving slides and rehearsal for later?
+
+3. Shall we keep the agreed required scope, estimate effort before adding optional work and leave the time budget open?
+
+### 19:29:58 · Codex update
+
+The preparation map settled the five programmes and three page layouts. Two open questions affect the architecture directly. Reviewers need to validate links offline, and the nine-file limit per PR includes generated pages and tests. I’ll include both in the planning discussion.
+
+### 19:30:22 · Codex
+
+I recommend one Wayfinder map with two stages.
+
+1. Agree on the architecture, including the technology stack, content model, evidence tracking, generation pipeline, personalisation and validation.
+2. Plan independently testable implementation issues, with dependencies, acceptance criteria and effort estimates.
+
+The [preparation map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/1) gives us the starting requirements.
+
+I’m waiting for your answers to the three scope questions before creating the new GitHub map.
+
+### 19:33:16 · Candidate
+
+1. yes, one map
+2. only the submission
+3. no estimation. we will plan and deliver everything required now and add nice-to-haves only on demand later.
+
+### 19:33:18 · Codex update
+
+I’ll keep one map for the required submission, with no estimates. I’ll leave optional work and presentation planning out. The next round sets which architecture questions belong on the map.
+
+### 19:33:24 · Codex prompt
+
+1. Shall we leave the stack open and decide how reviewers run the pages first? I recommend comparing static files with a local server, especially for URL-driven layouts and keyboard navigation.
+
+2. Shall we treat source refresh, review and offline generation as separate decisions? I recommend deciding what the refresh script extracts, what a person approves and what the generator reads.
+
+3. Shall we include a decision about which links we can validate offline and which need live verification during refresh? An offline run cannot establish that IU still accepts a programme and format at a destination.
+
+4. Shall we plan to prove the design with BWL and Psychologie before extending it to the other three programmes? Together they exercise two formats, a single format and a mandatory qualification warning.
+
+5. Shall we use the existing review log to demonstrate one agent contribution and your review of it? This is the only proposed safeguard still awaiting confirmation in the requirements.
+
+### 19:34:27 · Codex
+
+The scope is settled. One map will cover architecture first, then implementation planning for the required submission. No estimates or optional work.
+
+I’ve drafted eight decision tickets and checked that GitHub supports the required labels and dependencies.
+
+I’m waiting for your answers to the five architecture questions before publishing the map.
+
+### 19:36:01 · Candidate
+
+1. yes, decide how to run pages first
+2. yes, cover all 3
+3. yes
+4. yes, both
+5. yes
+
+### 19:36:03 · Codex update
+
+I’ll publish the map and its decision tickets, then verify the dependencies on GitHub. I’ll put how reviewers open the pages first and use BWL and Psychologie as the first two examples.
+
+### 19:36:58 · Codex update
+
+The map and nine decision tickets are on GitHub. I split human review and offline generation into separate tickets so we can agree on what gets approved before defining what the generator reads. I’ll now connect the tickets and check which ones can start.
+
+### 19:38:45 · Codex
+
+Created and verified the [architecture and implementation map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25) with nine decision tickets and their dependencies.
+
+##### Stage 1 — Architecture
+
+| Decision | Status |
+|---|---|
+| [Choose how reviewers open personalised programme pages](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/26) | Ready |
+| [Define what a source refresh extracts for review](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/27) | Ready |
+| [Decide how people review refreshed content and assets](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/28) | Blocked |
+| [Separate live destination checks from offline validation](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/29) | Ready |
+| [Define the inputs and outputs of offline generation](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/30) | Blocked |
+| [Choose the implementation stack and reproducible commands](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/31) | Blocked |
+| [Define how page sections use entry context](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/32) | Blocked |
+| [Define validation coverage and failure reporting](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/33) | Blocked |
+
+##### Stage 2 — Implementation planning
+
+[Plan independently testable implementation issues](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/34) follows the architecture decisions. It covers parallel development, acceptance criteria, testing and the nine-file limit per PR.
+
+All required submission work is in scope. Estimates, optional features and presentation preparation are excluded.
+
+The next decision is [Choose how reviewers open personalised programme pages](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/26). No architecture decisions have been made yet.
+
+### 19:39:07 · Candidate
+
+go
+
+### 19:39:09 · Codex update
+
+I’ll use Wayfinder, Grilling and Domain Modeling to claim the first decision and compare opening files directly with running a local server.
+
+### 19:45:02 · Codex
+
+I’ve claimed [Choose how reviewers open personalised programme pages](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/26). This decision determines how much work happens during generation, on the local server and in the browser.
+
+##### 1. Should we require a local server?
+
+| | Opening HTML files directly | Local server |
+|---|---|---|
+| Reviewer experience | Double-click a file | Run one command |
+| URLs | `bwl.html?intent=apply` | `/bwl?intent=apply` |
+| Personalisation | Browser JavaScript | Server or browser |
+| Offline operation | Yes | Yes |
+| Deployment complexity | Lower | Depends on rendering |
+
+I recommend a local server. Reviewers already need the project prerequisites to regenerate and validate the submission. One additional command gives us consistent URLs and a predictable environment.
+
+##### 2. Should personalised pages work without JavaScript?
+
+I recommend yes. The initial HTML response should already contain the correct hierarchy, benefits, primary action and form defaults.
+
+For example, `/bwl?intent=apply&format=dual` should immediately present the conversion hierarchy with dual study selected. This avoids rearranging content after it becomes visible and simplifies keyboard navigation and fragment handling.
+
+This favours resolving personalisation before the browser renders the page.
+
+##### 3. Should generation produce complete, independently readable HTML pages?
+
+I recommend yes. Commit five complete, balanced HTML pages with their assets. A reviewer can inspect the generated output directly. The local server can provide personalised responses from the same reviewed inputs and rendering logic.
+
+The trade-off is that we must ensure the generated and served versions remain consistent.
+
+##### 4. Should navigation use ordinary links and full page loads?
+
+I recommend yes. Every programme and entry context gets a shareable URL. Browser history, refresh and section links retain their usual behaviour. JavaScript enhances individual interactions where necessary.
+
+This also fits our requirement that changing a brochure form field leaves the surrounding page unchanged.
+
+---
+
+You can answer **yes to all four**, or challenge any recommendation individually. The next round will determine how generation and serving share responsibility.
+
+### 19:48:39 · Candidate
+
+1. yes, local server, ideally as a static page generator, so we could deploy the deliverables as github pages
+2. yes. this probably won't work well with static pages, unless we can scope the personalitations to client-side JS
+3. yes. again, ideally we produce static pages, where no server-side rendering is necessary. so the local server might just be part of the development environment.
+4. yes
+
+### 19:48:42 · Codex update
+
+I’ll check GitHub Pages’ hosting limits and compare two ways to keep the output static. The key question is whether personalised links must work without JavaScript at their current URLs.
+
+### 19:49:01 · Codex
+
+I recommend a static site generator with progressive enhancement. That means every page works as ordinary HTML, and JavaScript adds personalisation.
+
+[GitHub Pages supports static site generators](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site). We can make the generated directory deployable there without a production server.
+
+There is one trade-off we need to settle.
+
+##### 1. Should we accept a balanced page when JavaScript is unavailable?
+
+We have two viable approaches.
+
+| | Client-side personalisation | Pre-generated variants |
+|---|---|---|
+| Generated HTML pages | 5 | Up to 45 |
+| Personalisation without JavaScript | No | Yes |
+| Existing query parameters | Preserved | Requires different paths for script-free access |
+| Content duplication | Low | Higher |
+| GitHub Pages compatible | Yes | Yes |
+
+I recommend client-side personalisation. Without JavaScript, visitors receive the complete balanced page, including all supported formats, essential information, qualification warnings and application links.
+
+This revises our earlier recommendation that personalisation itself must work without JavaScript. The underlying information and journey remain accessible.
+
+##### 2. Should JavaScript be limited to enhancing generated HTML?
+
+I recommend yes. Generate complete semantic HTML at build time. JavaScript can then:
+
+- Reorder existing sections and their navigation links.
+- Adjust hero copy and the primary action.
+- Prioritise the selected format and preselect editable fields.
+- Preserve compatible entry context in related programme links.
+
+Keep factual content and evidence in the generated output. Require no runtime API requests or external services.
+
+##### 3. Should avoiding visible layout changes be an acceptance criterion?
+
+I recommend yes. Resolve entry context as early as possible and test for visible rearrangement, incorrect fragment positions, focus disruption and reading-order inconsistencies.
+
+If JavaScript fails, the page must remain usable. We should avoid hiding the entire page while personalisation runs.
+
+##### 4. Should GitHub Pages compatibility be an architectural requirement?
+
+I recommend yes. Generate a self-contained directory with relative asset and navigation links that work under a repository subdirectory.
+
+The local server serves those same files during development and review. Actual GitHub Pages deployment remains outside the required submission.
+
+---
+
+My proposed architecture is therefore **static generation, client-side personalisation and a fully functional HTML fallback**. No production application server, database or runtime AI dependency.
+
+Do you agree with all four?
+
+### 19:50:59 · Candidate
+
+1. yes, client-side personalisation. but we have to make sure that there are no changes to the visible page, after client-side js is active. it is not acceptable to first render the static content and then the personalised one, relating in flashing.
+
+### 19:51:09 · Codex
+
+Agreed. The first visible render must already show the personalised page. A flash of the balanced page is an acceptance failure.
+
+This changes how we initialise personalisation.
+
+##### Proposed rendering sequence
+
+1. The browser receives the generated HTML.
+2. A small inline script in `<head>` resolves the entry context before the page body is visible.
+3. The page applies the appropriate hierarchy, content and defaults before revealing personalised content.
+4. The visitor sees the correct page immediately, without a transition.
+
+If JavaScript is disabled, the complete balanced page remains available.
+
+There are two decisions to make here.
+
+##### 1. Should we permit a short rendering delay to prevent flashing?
+
+I recommend yes. Allow the browser to defer the first visible render until personalisation is complete. Keep the initialisation synchronous, local and independent of network requests.
+
+We need a failure recovery mechanism so that an unexpected JavaScript error cannot leave visitors with a blank page. If recovery reveals the balanced page, personalisation must stop for that visit.
+
+##### 2. Should we require the personalised DOM order to match the visual order?
+
+I recommend yes. The DOM is the document structure that browsers and assistive technologies use.
+
+CSS alone can visually rearrange sections, but that can leave keyboard navigation and screen reader order inconsistent with the visible page. We should establish the correct document order before revealing the page.
+
+This gives us four explicit acceptance criteria.
+
+- No flash of unpersonalised content.
+- No visible layout shift caused by personalisation.
+- Consistent visual, reading and keyboard order.
+- A usable balanced page if JavaScript is disabled or fails.
+
+These criteria will also influence our choice of rendering technology and automated browser tests.
+
+Do you agree with both decisions, along with limiting JavaScript to enhancement and requiring GitHub Pages compatibility?
+
+### 19:52:02 · Candidate
+
+yes
+
+### 19:52:05 · Codex update
+
+I’ll record the approved decision on GitHub, including the first visible render and failure recovery rules. Then I’ll update the map and verify which tickets are ready.
+
+### 19:52:44 · Codex
+
+Recorded and closed [Choose how reviewers open personalised programme pages](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/26#issuecomment-7818805146) and updated the [architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25).
+
+The approved architecture requires static HTML, GitHub Pages compatibility, client-side personalisation before first display, no flashing, and a stable fallback if JavaScript fails.
+
+Eight decisions remain. The next is [Define what a source refresh extracts for review](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/27).
+
+### 19:52:58 · Candidate
+
+go
+
+### 19:53:00 · Codex update
+
+I’ll use Wayfinder, Grilling and Domain Modeling to claim the next decision and check which IU source examples can help us define the refresh script’s job.
+
+### 19:53:44 · Codex
+
+I’ve claimed [Define what a source refresh extracts for review](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/27).
+
+The existing [programme research](research/journey.md) gives us useful examples of why extraction needs careful design. Psychologie lists Duales Studium in the global navigation without offering it for that programme. Wirtschaftspsychologie contains contradictory campus information.
+
+##### 1. Should we use deterministic extraction?
+
+There are three approaches.
+
+| Approach | Advantage | Disadvantage |
+|---|---|---|
+| Rule-based extraction | Predictable, testable, no AI credentials | Sensitive to source structure changes |
+| AI extraction | Handles varied language and structure | Requires additional safeguards and potentially credentials |
+| Hybrid | Combines structural extraction with language interpretation | More implementation and review complexity |
+
+I recommend rule-based extraction. Use explicit rules to identify relevant sections, extract facts and preserve supporting passages. We can still use agents during development to investigate sources and improve extraction rules.
+
+##### 2. Should we explicitly configure which sources to retrieve?
+
+I recommend yes. Maintain a source catalogue containing the five programme URLs and relevant study format pages.
+
+Avoid unrestricted crawling. Identify each programme and programme offering explicitly so that navigation links cannot accidentally establish availability.
+
+##### 3. Should we retain raw source snapshots?
+
+I recommend capturing raw HTML locally during refresh while committing only the relevant extracted evidence and structured data.
+
+Each extracted fact retains:
+
+- Programme and study format, where applicable.
+- Structured value and relevant qualifiers.
+- Source URL and section.
+- Supporting passage.
+- Retrieval date.
+
+This keeps the repository manageable and avoids redistributing entire third-party pages.
+
+##### 4. Should extraction preserve conflicting facts independently?
+
+I recommend yes. For example, the Wirtschaftspsychologie campus conflict should produce two observations with separate evidence. The refresh script flags the disagreement and leaves resolution to human review.
+
+Similarly, “usually seven semesters” must retain the qualifier “usually”.
+
+##### 5. Should refreshing create a separate set of proposed changes?
+
+I recommend yes.
+
+```text
+Public IU pages
+       ↓
+Retrieve sources
+       ↓
+Extract facts and evidence
+       ↓
+Compare with reviewed inputs
+       ↓
+Proposed changes and conflicts
+       ↓
+Human review
+       ↓
+Approved inputs
+       ↓
+Offline generation
+```
+
+A failed refresh leaves the previous approved inputs untouched. The reviewer can inspect additions, changes, missing facts and conflicts before accepting anything.
+
+##### 6. Should image acquisition remain separate from content extraction?
+
+I recommend yes. The refresh script can identify relevant image references, but it must never assume that public availability grants redistribution rights. Approved images and their rights information belong to a separate asset collection.
+
+Do you agree with all six recommendations, or would you prefer a different extraction strategy?
+
+### 19:58:31 · Candidate
+
+1. The question is what should be demonstrated here. The pipeline is the core of the challenge. But it is mostly about the page generation, not so much the data collection, correct?
+2. yes
+3. yes. raw snapshots are committed to the repo as the source, so that the pipeline can always produce the same output.
+4. yes
+5. yes
+6. yes
+
+### 19:58:34 · Codex update
+
+I’ll check the original IU brief for what it asks us to demonstrate. I’ll also check how your proposal to commit raw snapshots fits the project’s privacy and reproducibility rules.
+
+### 19:58:49 · Codex
+
+Yes. After rereading the [original IU challenge](assets/IU-Programme-Page-Challenge.pdf), I think the emphasis is on trustworthy page generation.
+
+IU explicitly asks us to:
+
+> Build a pipeline that produces programme detail pages (text and images) for these five bachelor programmes.
+
+And their evaluation criteria say:
+
+> A plain page from a pipeline you trust beats a beautiful page you cannot explain.
+
+They require public IU sources and traceable claims. They do not explicitly require automated scraping, extraction or source monitoring.
+
+##### Where I would invest our effort
+
+| Capability | Priority |
+|---|---|
+| Source acquisition | Simple, repeatable |
+| Content extraction | Transparent, reviewable |
+| Structured content model | Core architecture |
+| Claim traceability | Core architecture |
+| Page generation | Core architecture |
+| Personalisation | Core architecture |
+| Automated validation | Core architecture |
+
+Our own requirements already commit us to a separate refresh command that transforms public sources into structured data. We can meet that requirement without building a general-purpose scraper.
+
+##### Revised recommendation
+
+```text
+Public IU pages
+       ↓
+Download source snapshots
+       ↓
+Committed source snapshots
+       ↓
+Extract relevant sections and evidence
+       ↓
+Curate structured programme content
+       ↓
+Human review
+       ↓
+Generate and validate pages
+```
+
+This also incorporates your decision to commit snapshots. We need to exclude any real personal data from committed snapshots, including testimonials or embedded metadata, to comply with IU's brief. That means we may need sanitised snapshots rather than byte-for-byte copies.
+
+##### 1. Should we limit automated extraction to relevant source sections?
+
+I recommend yes. Extract headings, paragraphs, lists, tables and relevant links into a structured representation. Avoid building specialised parsers that attempt to interpret every admission condition, pricing arrangement or career claim automatically.
+
+##### 2. Should agents curate the programme content from these snapshots?
+
+I recommend yes. Have agents transform the extracted material into structured, source-linked programme content using a defined schema. A human reviews the result.
+
+This gives us a meaningful demonstration of agent collaboration while keeping the generation pipeline deterministic and independent of AI credentials.
+
+##### 3. Should reproducibility begin with the approved structured content?
+
+I recommend yes. Commit both the source snapshots and approved structured content. The generation command uses the latter. The snapshots allow reviewers to independently audit the evidence and repeat the extraction process.
+
+This distinction is important. We can reproduce the submitted pages exactly without requiring an AI agent to make identical editorial decisions twice.
+
+Do you agree with these three recommendations?
+
+### 20:02:07 · Candidate
+
+1. Yes and we'll create an agent prompt for that, paired with deterministic snippets if relevant. The prompt will contain the core resource links, a reference to the target data model, where to store the data, how to deal with conflicts and how to build the data collection from the sources.
+2. yes, see 1.
+3. yes
+
+### 20:02:10 · Codex update
+
+I’ll capture the agent prompt as part of the refresh workflow. One boundary still needs to be explicit so reviewers can tell which steps they can repeat with a script and which require an agent.
+
+### 20:02:17 · Codex
+
+That gives us a clear separation between agent-assisted content preparation and deterministic page generation.
+
+I propose the following architecture.
+
+```text
+Public IU programme pages
+          ↓
+    Refresh command
+          ↓
+  Committed snapshots
+          ↓
+  Data collection agent
+  ├── Collection prompt
+  ├── Target data model
+  ├── Extraction helpers
+  └── Conflict handling rules
+          ↓
+ Proposed structured content
+          ↓
+ Validation and human review
+          ↓
+ Approved structured content
+          ↓
+ Deterministic page generation
+```
+
+The collection prompt becomes a version-controlled part of the project. It specifies the source catalogue, extraction procedure, target schema, storage locations, evidence requirements and conflict handling.
+
+Three remaining decisions will settle this ticket.
+
+##### 1. Should the refresh command stop after collecting and preparing snapshots?
+
+I recommend yes. The command downloads, sanitises and stores proposed snapshots, records retrieval metadata and runs deterministic extraction helpers where useful.
+
+The agent then follows the collection prompt explicitly. This keeps the project independent of a particular AI provider or agent runtime.
+
+##### 2. Should the agent work exclusively from saved snapshots?
+
+I recommend yes. If additional evidence is needed, the relevant source must first be added to the catalogue and captured. This makes the agent's inputs auditable and prevents unsupported information from entering the content.
+
+##### 3. Should we validate agent output before human review?
+
+I recommend yes. A deterministic validator checks the data structure, required fields, source references and whether quoted evidence exists in the corresponding snapshot.
+
+The human reviewer remains responsible for deciding whether the evidence actually supports the claim, whether qualifications are preserved and whether conflicts are resolved appropriately.
+
+This gives us a concrete demonstration of how we constrain, supervise and evaluate an agent's work.
+
+Do you agree with all three?
+
+### 20:03:12 · Candidate
+
+1. yes
+2. yes
+3. yes
+
+### 20:03:15 · Codex update
+
+I’ll record the approved refresh workflow, including the snapshot-only rule and validation before human review. Then I’ll close the ticket and verify that the review decision is ready.
+
+### 20:03:49 · Codex
+
+Recorded and closed [Define what a source refresh extracts for review](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/27#issuecomment-7819134759) and updated the [architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25).
+
+The approved workflow is:
+
+1. Download and commit sanitised source snapshots.
+2. Run the version-controlled collection prompt against those snapshots.
+3. Validate proposed structured content deterministically.
+4. Review and approve content manually.
+5. Generate pages offline from approved inputs.
+
+Seven decisions remain. The next is [Decide how people review refreshed content and assets](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/28).
+
+### 20:04:01 · Candidate
+
+go
+
+### 20:04:03 · Codex update
+
+I’ll use Wayfinder, Grilling and Domain Modeling to claim the review decision and check how content approval fits the existing pull request process.
+
+### 20:04:29 · Codex
+
+I’ve claimed [Decide how people review refreshed content and assets](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/28).
+
+We already have a review process through GitHub. I recommend using it for content approval too, keeping the pipeline small and the decisions auditable.
+
+##### 1. Should Git be the approval mechanism?
+
+The collection agent proposes changes on a branch. A pull request contains the updated snapshots, structured content and validation results. You review the changes before merging.
+
+The main branch represents the approved state.
+
+I recommend yes. This avoids building a separate approval system or maintaining approval flags that could become inconsistent with the actual content.
+
+##### 2. Should the pipeline generate a human-readable change report?
+
+A Git diff alone may make editorial changes difficult to assess, particularly when source HTML changes substantially.
+
+I recommend generating a Markdown report with entries like these illustrative examples.
+
+| Programme | Field | Previous | Proposed | Result |
+|---|---|---|---|---|
+| BWL | Duration | 36 months | 36–72 months | Changed |
+| Psychologie | Qualification warning | Present | Missing | Blocking |
+| Wirtschaftspsychologie | Campus | Virtual | Conflicting evidence | Review required |
+
+Each entry links to the relevant evidence. Include additions, removals, changes and conflicts. Put the report in the PR description or an attached review artifact.
+
+##### 3. Should reviewers accept or reject individual changes through PR feedback?
+
+I recommend yes. The reviewer comments on specific changes. The agent corrects or removes rejected proposals, reruns validation and updates the same PR.
+
+Avoid a separate interactive approval tool.
+
+##### 4. Should we distinguish blocking issues from optional omissions?
+
+I recommend applying the following rules.
+
+| Situation | Behaviour |
+|---|---|
+| Essential evidence missing | Block affected page |
+| Essential evidence contradictory | Block affected page |
+| Optional evidence missing | Omit detail and record reason |
+| Optional evidence contradictory | Omit disputed detail and flag for review |
+| Previously approved fact disappears | Flag for reassessment |
+| Unsupported new claim | Reject claim |
+
+A failed refresh preserves the previous approved submission. Unaffected programmes can still be processed.
+
+##### 5. Should images follow the same approval workflow?
+
+I recommend yes. Each asset has a record containing its origin, creator or generation method, usage rights, attribution requirements, intended usage and alternative text.
+
+The reviewer also assesses whether the image implies something unsupported, such as a particular campus or facility.
+
+Missing usage rights block inclusion of that asset.
+
+##### 6. Should every content PR include a rendered preview?
+
+I recommend yes. Reviewers need to see how changes affect the actual page, including personalised variants.
+
+The preview uses the same generator and validation pipeline as the final submission. It can run locally from the PR branch without a hosted preview service.
+
+This is also where we demonstrate how a human evaluates agent-generated content in context.
+
+Do you agree with all six recommendations?
+
+### 20:06:14 · Candidate
+
+1. yes
+2. yes, as part of the PR description
+3. yes
+4. yes
+5. yes
+6. yes
+
+### 20:06:16 · Codex update
+
+I’ll record all six decisions, including the Markdown report in the PR description and a local preview for every content PR. Then I’ll update the map and verify the next available ticket.
+
+### 20:06:48 · Codex
+
+Recorded all six decisions and closed [Decide how people review refreshed content and assets](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/28#issuecomment-7819214682).
+
+The approved workflow uses GitHub PRs, generated Markdown change reports in PR descriptions, individual review feedback, explicit conflict handling, asset rights review and local rendered previews.
+
+The [architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25) is updated. Three decisions are complete and six remain.
+
+Next is [Separate live destination checks from offline validation](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/29).
+
+### 20:06:52 · Candidate
+
+go
+
+### 20:06:54 · Codex update
+
+I’ll use Wayfinder, Grilling and Domain Modeling to claim the next decision and check what evidence a reviewer needs to trust an application link offline.
+
+### 20:07:16 · Codex
+
+I’ve claimed [Separate live destination checks from offline validation](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/29).
+
+The architectural challenge is that we require reproducible offline validation, but external destinations can change independently of our repository.
+
+I recommend separating live verification from offline validation.
+
+##### 1. Should we verify external links during source refresh?
+
+I recommend yes. Extend the refresh workflow with a deterministic link checker that verifies:
+
+- HTTP response status and redirects.
+- Final destination URLs.
+- Section fragments where applicable.
+- Availability of referenced public sources.
+- Application, brochure and advice destinations.
+
+Keep this separate from the offline generation and validation commands.
+
+##### 2. Should application links receive additional semantic verification?
+
+An application link can return HTTP 200 and still lead to the wrong programme or lose the selected study format.
+
+I recommend verifying the actual destination through browser inspection. An agent can perform this inspection and record evidence for human review.
+
+For example, a BWL Fernstudium application link must lead to the expected application journey with the correct programme and format. No forms are submitted.
+
+##### 3. Should we commit destination verification records?
+
+I recommend yes. Each record contains:
+
+- Intended destination and purpose.
+- Original and final URL.
+- Expected programme and study format, where applicable.
+- Verification date and result.
+- Supporting evidence for the observed behaviour.
+
+These records become inputs to offline validation and follow the existing content review workflow.
+
+##### 4. Should we enforce different rules for different link types?
+
+| Link type | Offline validation |
+|---|---|
+| Internal page | Generated destination exists |
+| Section fragment | Target exists in the relevant variant |
+| Related programme | Entry context is supported at the destination |
+| Image or stylesheet | Local resource exists |
+| Source reference | Corresponding evidence and verification record exist |
+| Application | Approved destination matches programme and format |
+| Brochure or advice | Approved destination matches its stated purpose |
+
+I recommend yes. Every generated link must satisfy the rules for its type.
+
+##### 5. Should an unverified application destination trigger a fallback?
+
+I recommend yes, consistent with our [student journey](student-journey.md).
+
+If we cannot verify the application destination, use “Zum Studienmodell” and direct the visitor to the relevant study format information. Never present an unverified destination as a direct application action.
+
+A failed live check should flag the proposed refresh for review while preserving the previous approved submission.
+
+##### 6. Should verification records expire automatically?
+
+I recommend no automatic expiry for this challenge. Otherwise, an unchanged checkout could pass validation today and fail next month.
+
+Instead, expose the verification date, require live verification before final submission and document how to repeat it. Scheduled revalidation remains outside scope.
+
+Do you agree with all six recommendations?
+
+### 20:08:42 · Candidate
+
+1. yes
+2. yes
+3. yes
+4. yes
+5. yes
+6. agreed
+
+### 20:08:45 · Codex update
+
+I’ll record all six decisions, including the final live check and the fallback for unverified application links. Then I’ll verify that the offline generation ticket is unblocked.
+
+### 20:09:19 · Codex
+
+Recorded all six decisions and closed [Separate live destination checks from offline validation](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/29#issuecomment-7819280487).
+
+External destinations require live verification during refresh and before submission. Offline validation uses committed, dated evidence without automatic expiry. Unverified application destinations receive a labelled fallback.
+
+The [architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25) is updated. Four decisions are complete and five remain.
+
+Next is [Define the inputs and outputs of offline generation](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/30).
+
+### 20:09:23 · Candidate
+
+go
+
+### 20:09:27 · Codex update
+
+I’ll use Wayfinder, Grilling and Domain Modeling to claim the offline generation decision and check how the approved content, evidence and assets fit together.
+
+### 20:10:01 · Codex
+
+I’ve claimed [Define the inputs and outputs of offline generation](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/30).
+
+This is the central architecture decision. The data model will define the contract between the collection agent, human reviewers, generator and validator.
+
+I suggest we settle the conceptual model first, then agree on its representation and file structure.
+
+#### Proposed domain model
+
+```mermaid
+flowchart TD
+    Programme --> Offering[Programme offering]
+    Offering --> Format[Study format]
+    Programme --> Content
+    Offering --> Content
+    Content --> Claim
+    Claim --> Evidence
+    Evidence --> Source
+    Content --> Asset
+    Asset --> Evidence
+    Programme --> Destination
+    Offering --> Destination
+    Destination --> Verification[Verification record]
+```
+
+##### 1. Should programme offerings be nested within programmes?
+
+I recommend yes. Each programme owns its shared information and supported offerings.
+
+| Programme | Programme offering |
+|---|---|
+| Name | Study format |
+| Degree | Duration |
+| Overview | Tuition arrangements |
+| Curriculum | Admission conditions specific to the format |
+| Career prospects | Format-specific benefits |
+| Qualification restrictions | Application destination |
+| Related programmes | Availability |
+
+This prevents us from duplicating programme information across formats while keeping offering-specific facts separate.
+
+##### 2. Should we separate factual data from editorial content?
+
+For example, consider the difference between a structured fact and the German copy that communicates it.
+
+```yaml
+duration:
+  options: [36, 48, 72]
+  unit: months
+  evidence: [bwl-distance-duration]
+```
+
+```yaml
+text: "Du entscheidest, ob Du in 36, 48 oder 72 Monaten studierst."
+claims: [bwl-distance-duration]
+```
+
+I recommend yes. Structured facts support validation and comparison. Editorial content allows the agent to produce natural German rather than assembling every sentence from templates.
+
+The trade-off is that we must review whether the editorial wording accurately represents the structured facts.
+
+##### 3. Should claims and evidence have stable identifiers?
+
+I recommend yes. Every factual claim references one or more evidence records. Multiple claims can share evidence, and one claim can require multiple supporting passages.
+
+For example, an illustrative structure:
+
+```yaml
+claims:
+  bwl-distance-duration:
+    value: [36, 48, 72]
+    unit: months
+    evidence:
+      - bwl-distance-study-options
+
+evidence:
+  bwl-distance-study-options:
+    source: bwl-distance
+    section: Studienzeit
+    excerpt: "<supporting passage>"
+```
+
+The generator resolves these references into visitor-facing source links. Changing the hierarchy or selected format preserves the relationship.
+
+##### 4. Should structured facts support qualifiers explicitly?
+
+I recommend yes. We need to distinguish exact values from minimums, ranges, alternatives and typical values.
+
+For example:
+
+```yaml
+duration:
+  value: 7
+  unit: semesters
+  qualifier: typical
+```
+
+This helps prevent the generator from turning a conditional statement into a guarantee.
+
+##### 5. Should personalisation rules live outside programme data?
+
+I recommend yes. Separate three responsibilities.
+
+| Responsibility | Owns |
+|---|---|
+| Programme data | Facts, content, assets, offerings and destinations |
+| Hierarchy definitions | Section order, hero emphasis and primary action strategy |
+| Entry context | Validated intent, format and section target |
+
+The same hierarchy definitions apply to all five programmes. Adding a programme requires new content and evidence without duplicating personalisation logic.
+
+##### 6. Should assets, sources and destinations be independently addressable records?
+
+I recommend yes. Programme content references them by identifier. Each record owns its respective metadata, such as image rights, retrieval dates or destination verification.
+
+This also enables reuse without duplicating evidence or verification information.
+
+---
+
+Do you agree with these six modelling decisions? I particularly want to challenge the second one because separating structured facts from editorial content introduces additional complexity but could substantially improve the trustworthiness of the pipeline.
+
+### 20:14:22 · Candidate
+
+1. What is destination? It's not part of our glossary.
+2. yes
+3. yes
+4. yes, but we need to create the allowed qualifiers that must be used consistently
+5. yes
+6. yes
+
+### 20:14:25 · Codex update
+
+I used “destination” for the place an onward link takes a visitor, such as an IU application form. I’ll check how the journey uses the term and propose a glossary definition alongside a controlled list of qualifiers.
+
+### 20:14:36 · Codex
+
+“Destination” appears throughout our [student journey](student-journey.md), but we never formally defined it in the glossary.
+
+I used it to describe where a visitor goes when following an onward link.
+
+#### 1. Should we introduce “Destination” into the glossary?
+
+I propose the following definition.
+
+> **Destination** (Ziel)
+>
+> A place a visitor can reach from a **programme page** to continue their journey, such as another **programme page**, an application form or a study advice service.
+
+We should distinguish three concepts.
+
+| Concept | Example |
+|---|---|
+| Destination | The application form for dual BWL |
+| Link | The URL pointing to that form |
+| Primary action | “Jetzt fürs duale Studium bewerben” |
+
+A destination can exist independently of how we link to it or present the action. Its verification establishes whether it fulfils its intended purpose.
+
+I recommend adding this definition to the glossary.
+
+#### 2. Should we adopt the following controlled vocabulary for qualifiers?
+
+I propose separating the meaning of a value from its mathematical representation.
+
+##### Qualifiers
+
+| Identifier | Meaning | German example |
+|---|---|---|
+| `exact` | Precisely specified | 7 Semester |
+| `typical` | Usually true, with possible exceptions | In der Regel 7 Semester |
+| `approximate` | Approximate value | Ca. 7 Semester |
+| `minimum` | Inclusive lower bound | Mindestens 7 Semester |
+| `maximum` | Inclusive upper bound | Höchstens 7 Semester |
+
+##### Value representations
+
+| Identifier | Meaning | Example |
+|---|---|---|
+| `single` | One value | 7 semesters |
+| `options` | Discrete alternatives | 36, 48 or 72 months |
+| `range` | Continuous interval | 36 to 72 months |
+
+This distinction matters. Offering 36, 48 or 72 months does not imply that a student can choose 42 months.
+
+An illustrative representation of our [programme research](research/journey.md):
+
+```yaml
+duration:
+  type: options
+  values: [36, 48, 72]
+  unit: months
+  qualifier: exact
+```
+
+```yaml
+duration:
+  type: single
+  value: 7
+  unit: semesters
+  qualifier: typical
+```
+
+I recommend enforcing these rules through the data schema.
+
+- Every quantitative fact requires an explicit qualifier.
+- Unknown qualifiers fail validation.
+- Qualifiers must reflect the supporting evidence.
+- Unsupported combinations of qualifiers and value representations fail validation.
+- New qualifiers require an explicit extension of the vocabulary.
+- Missing or contradictory evidence remains a review concern, never a qualifier.
+
+#### 3. Should programme offerings be nested within programmes?
+
+This remains open from the previous round. I recommend yes. Each offering belongs to exactly one programme and one study format. Shared programme facts remain at programme level.
+
+---
+
+Do you agree with these three decisions? After that, we can settle the physical data representation, directory structure and generation outputs.
+
+### 20:15:33 · Candidate
+
+1. yes
+2. yes
+3. yes
+
+### 20:15:47 · Codex
+
+Agreed. We have settled the conceptual data model, including the Destination glossary definition, nested programme offerings and controlled qualifiers.
+
+Let's define how we store and generate the data.
+
+#### 1. Should we use JSON with JSON Schema?
+
+| Format | Advantages | Disadvantages |
+|---|---|---|
+| JSON | Strict syntax, broad tooling support, straightforward validation | Verbose, no comments |
+| YAML | Readable, convenient for editorial content | More complex parsing and implicit types |
+| TypeScript | Strong typing and developer tooling | Couples content to the implementation stack |
+
+I recommend JSON with JSON Schema. The schema becomes the contract shared by the collection agent, generator and validator. We can also use it to constrain agent-generated structured output.
+
+#### 2. Should we organise content by programme?
+
+I propose this directory structure.
+
+```text
+data/
+├── schemas/
+│   ├── programme.schema.json
+│   ├── evidence.schema.json
+│   ├── asset.schema.json
+│   └── destination.schema.json
+├── programmes/
+│   ├── bwl/
+│   │   ├── programme.json
+│   │   ├── evidence.json
+│   │   └── destinations.json
+│   ├── psychologie/
+│   ├── soziale-arbeit/
+│   ├── gesundheitsmanagement/
+│   └── wirtschaftspsychologie/
+├── sources/
+│   ├── catalogue.json
+│   └── snapshots/
+└── assets/
+    ├── catalogue.json
+    └── images/
+```
+
+I recommend keeping claims and editorial content together in `programme.json`, with supporting evidence and destination verification records in separate files.
+
+This allows agents to work on individual programmes independently and keeps the scope of content reviews manageable.
+
+#### 3. Should we use stable, human-readable identifiers?
+
+For example:
+
+```json
+{
+  "id": "bwl",
+  "offerings": [
+    {
+      "id": "bwl-virtual",
+      "format": "virtual"
+    },
+    {
+      "id": "bwl-dual",
+      "format": "dual"
+    }
+  ]
+}
+```
+
+I recommend human-readable identifiers for programmes, offerings, claims, evidence, assets and destinations.
+
+Define their naming conventions and enforce uniqueness through validation. Keep identifiers stable when editorial wording changes.
+
+#### 4. Should generation produce a completely self-contained directory?
+
+```text
+dist/
+├── bwl/
+│   └── index.html
+├── psychologie/
+│   └── index.html
+├── soziale-arbeit/
+│   └── index.html
+├── gesundheitsmanagement/
+│   └── index.html
+├── wirtschaftspsychologie/
+│   └── index.html
+└── assets/
+    ├── styles/
+    ├── scripts/
+    └── images/
+```
+
+I recommend yes. Commit the entire generated directory. It contains everything required to serve the five pages.
+
+Keep source snapshots, internal review records and agent prompts outside the deployable directory. Embed the necessary personalisation data in each generated page so that initialisation requires no additional requests.
+
+#### 5. Should generation be deterministic at the byte level?
+
+I recommend yes. Identical reviewed inputs, generator code and pinned dependencies must produce identical output.
+
+This requires:
+
+- Stable ordering of generated content.
+- Consistent formatting and line endings.
+- No build timestamps in generated files.
+- No randomly generated identifiers.
+- No external requests during generation.
+
+A clean regeneration followed by a Git comparison provides straightforward evidence of reproducibility. Validation must also detect unexpected untracked files.
+
+#### 6. Should we generate into a temporary directory before publishing the result?
+
+I recommend yes.
+
+```text
+Reviewed inputs
+       ↓
+Validate inputs independently
+       ↓
+Generate into temporary directory
+       ↓
+Validate generated pages
+       ↓
+All five programmes pass?
+       ├── Yes → Replace dist/
+       └── No  → Preserve dist/ and report failures
+```
+
+Unaffected programmes still generate and undergo validation. A failed run returns a nonzero exit code and clearly identifies the previous `dist/` as the last successful output. The temporary results remain available for diagnosis.
+
+This prevents a partially successful run from replacing the last complete submission.
+
+---
+
+Do you agree with all six recommendations?
+
+### 20:19:41 · Candidate
+
+1. yes, json & json schema. TS types should be inferred from the json schema. It should be the single source of truth for the data model.
+2. yes
+3. yes
+4. yes, but call it pages/. dist is often gitignored and we will commit them.
+5. yes
+6. But they will be published via a PR. so if the validation fails no PR is created and git can be used for analysis and reverting a change, no?
+
+### 20:19:49 · Codex
+
+Yes. Since publication already happens through a reviewed PR, the temporary directory and replacement mechanism add unnecessary complexity.
+
+Git provides the previous successful state, the diff for analysis and the ability to restore generated files.
+
+I would simplify generation accordingly.
+
+```text
+Reviewed inputs
+       ↓
+Validate inputs independently
+       ↓
+Generate directly into pages/
+       ↓
+Validate generated pages
+       ↓
+All five programmes pass?
+       ├── Yes → Eligible for PR
+       └── No  → Report failures and exit nonzero
+```
+
+There is one remaining risk. If generation fails for a programme, its previously generated HTML could remain in `pages/` and incorrectly pass subsequent validation.
+
+##### 1. Should every generation start with a clean output directory?
+
+I recommend yes. Treat `pages/` as exclusively generator-owned. Clear its generated contents before rebuilding, with safeguards against deleting unrelated files or uncommitted manual changes.
+
+If a programme fails, its output is absent. Successfully generated pages remain available for inspection. Git shows exactly what changed or disappeared.
+
+##### 2. Should we enforce validation before creating a PR?
+
+I recommend yes. Require successful generation, validation and reproducibility checks before opening a PR containing generated pages. Repeat the automated checks in CI before merging.
+
+Manual review and candidate acceptance remain part of the PR workflow.
+
+##### 3. Should JSON Schema be the sole authority for the data model?
+
+I agree with your proposal. The dependency direction should be:
+
+```text
+JSON Schema
+    ├── Runtime validation
+    ├── Inferred TypeScript types
+    ├── Collection agent instructions
+    └── Test fixtures and validation tests
+```
+
+No independently maintained TypeScript interfaces that duplicate the schema. Cross-record constraints, such as whether an evidence reference resolves, still require additional validation logic.
+
+This establishes TypeScript as an implementation constraint for our upcoming technology decision.
+
+I have also incorporated `pages/` as the committed, deployable output directory.
+
+Do you agree with the first two decisions and this interpretation of the schema contract?
+
+### 20:20:33 · Candidate
+
+1. yes
+2. yes
+3. yes
+
+### 20:20:35 · Codex update
+
+I’ll record JSON Schema as the authority for the data model and `pages/` as the committed output. I’ll also capture how clean builds, Git and validation work together when a programme fails.
+
+### 20:21:02 · Codex update
+
+I’ve included the approved Destination definition in the decision for the planned glossary update. I’ll now publish the resolution and check whether both the technology and entry context decisions are ready.
+
+### 20:21:19 · Codex
+
+Recorded and closed [Define the inputs and outputs of offline generation](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/30#issuecomment-7819656597).
+
+The approved architecture includes:
+
+- JSON Schema as the single source of truth, with inferred TypeScript types.
+- Structured claims, evidence and controlled qualifiers.
+- Deterministic generation directly into `pages/`.
+- Clean builds with Git-based recovery and comparison.
+- Mandatory validation before PR creation and automated CI checks before merging.
+
+The Destination glossary addition is recorded for implementation.
+
+The [architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25) now has five completed decisions and four remaining.
+
+Two decisions are ready:
+
+1. [Choose the implementation stack and reproducible commands](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/31)
+2. [Define how page sections use entry context](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/32)
+
+I recommend tackling the technology stack next.
+
+### 20:21:32 · Candidate
+
+yes
+
+### 20:21:34 · Codex update
+
+I’ll claim the stack decision and use Wayfinder, Grilling and Domain Modeling to compare options against the approved generation and accessibility requirements. I’ll check the current tool documentation before recommending a stack.
+
+### 20:22:31 · Codex
+
+I’ve claimed [Choose the implementation stack and reproducible commands](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/31).
+
+Our previous decisions already constrain the technology significantly. We need static HTML generation, TypeScript, JSON Schema, minimal client-side JavaScript, deterministic output and offline validation.
+
+#### 1. Should we use Node.js and npm?
+
+I recommend Node.js 26 LTS, TypeScript in strict mode and npm.
+
+Your machine already has Node.js 26.13.1 and npm 12.2.3 installed. [Node.js lists version 26 as an LTS release](https://nodejs.org/en/about/previous-releases).
+
+Pin the runtime and package manager versions, commit `package-lock.json` and use `npm ci` for reproducible installation.
+
+One language across the generator, collection helpers, validation and browser behaviour reduces the number of prerequisites.
+
+#### 2. Should we implement our own generation pipeline using React for static rendering?
+
+I see three serious candidates.
+
+| | Astro | React static rendering | Handwritten HTML templates |
+|---|---|---|---|
+| Component composition | Excellent | Excellent | Manual |
+| TypeScript integration | Excellent | Excellent | Good |
+| Control over generation | Framework conventions | Direct | Direct |
+| Browser runtime required | No | No | No |
+| Accessibility linting | Available | Established JSX tooling | More manual |
+| Build infrastructure | Included | Assemble ourselves | Assemble ourselves |
+
+I recommend **React static rendering** through [`renderToStaticMarkup`](https://react.dev/reference/react-dom/server/renderToStaticMarkup).
+
+We would use React exclusively during generation to compose typed components and produce HTML strings. The browser receives ordinary HTML, CSS and our small personalisation script.
+
+The main advantage for this challenge is that we explicitly own the pipeline. We can demonstrate exactly how reviewed data becomes a programme page, how failures are isolated and where validation happens.
+
+Astro is a strong alternative if we prefer an established static site generator.
+
+#### 3. Should we use native HTML components and plain CSS?
+
+I recommend yes.
+
+- Semantic HTML and native form controls.
+- CSS custom properties for typography, colours and spacing.
+- Mobile-first responsive layouts.
+- Shared, typed React components.
+- Small, independent browser scripts for personalisation and interactions.
+
+Our reviewed BWL prototype already demonstrates that these interactions are achievable with native controls. I see little benefit in introducing a component library for the current scope.
+
+#### 4. Should we use Ajv and generated TypeScript types?
+
+I recommend the following combination.
+
+| Tool | Responsibility |
+|---|---|
+| JSON Schema | Authoritative data model |
+| [Ajv](https://ajv.js.org/json-schema.html) | Runtime schema validation |
+| [json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript) | Generate TypeScript declarations from schemas |
+| TypeScript | Compile-time type checking |
+| Custom validators | Cross-record references and domain rules |
+
+Generate declarations automatically from the schemas. Developers never maintain them manually.
+
+#### 5. Should we adopt this testing and validation stack?
+
+| Tool | Responsibility |
+|---|---|
+| Vitest | Unit and integration tests |
+| ESLint | Source code quality |
+| eslint-plugin-jsx-a11y | Accessibility rules for JSX |
+| [HTML-validate](https://html-validate.org/) | Offline validation of generated HTML |
+| Playwright | Browser interaction, navigation and responsive layout tests |
+| [axe-core with Playwright](https://playwright.dev/docs/accessibility-testing) | Automated accessibility checks |
+| GitHub Actions | Reproducibility and validation in CI |
+
+I recommend yes. Manual accessibility and editorial review remain mandatory.
+
+#### 6. Should we use esbuild for browser JavaScript?
+
+I recommend yes. Write browser behaviour in TypeScript and bundle it into small, deterministic JavaScript files.
+
+The initial personalisation script can be embedded directly in generated HTML. Additional interaction code can be served locally from `pages/assets/`.
+
+We need no client-side React runtime, hydration or application router.
+
+---
+
+#### Proposed stack
+
+```text
+JSON Schema
+    ├── Ajv
+    └── TypeScript declarations
+              ↓
+       Reviewed JSON data
+              ↓
+       TypeScript pipeline
+              ↓
+       React static rendering
+              ↓
+       HTML + CSS + JavaScript
+              ↓
+            pages/
+              ↓
+     HTML-validate + Playwright
+              + axe-core
+```
+
+The most consequential decision here is **React static rendering versus Astro**. Both satisfy our architecture, but they express different levels of ownership over the generation process.
+
+Do you agree with these six recommendations? We can settle the command interface, dependency management and CI workflow in the next round.
+
+### 20:32:01 · Candidate
+
+1. yes
+2. I agree with the perspective of owning the pipeline. But let's take a more detailed look at what the more control actually comes down to. please let a cloud agent create a small prototype that highlights that difference, before we decide.
+3. yes. an alternative would have been tailwind with a custom theme and agent instructions that enforce consistency. however, because UI isn't the core challenge, I'll leave the solution plain and pragmatic, e.g. following the prototype prove solution.
+4. yes
+5. yes. the alternative would have been to create an extensive harness, to replace validation in CI reliably by validation in agentic sessions. the complexity of that is much higher, which would set the wrong focus point for this challenge. Also, CI validation is a proven concept. Replacing it with a harness is still a fresh topic and needs more care and time.
+6. yes, if we choose a custom react pipeline. If we decide for astro, we'll use the default astro stack.
+
+### 20:32:04 · Codex update
+
+I’ll use the Prototype skill and check how to launch a cloud agent. I’ll ask it to build the same small example both ways so we can compare where each approach gives us control and what code we’d have to maintain.
+
+### 20:32:38 · Codex update
+
+GitHub rejected the cloud agent request with `403 Forbidden`. I’ve linked the prototype as a prerequisite for the stack decision. I’ll check whether Codex Cloud can run it through another route.
+
+### 20:32:41 · Codex prompt
+
+GitHub denied cloud agent access, and the installed Codex CLI has no cloud command. Can I use a separate Codex agent in an isolated local worktree for the same prototype?
+
+### 20:32:44 · Codex update
+
+I’ll use the Plugin Management skill to check for a Codex Cloud connector. I’ll also record the choices you’ve already made so the comparison stays focused on rendering and bundling.
+
+### 20:34:32 · Codex prompt
+
+I found the Codex Cloud default environment in your browser. May I send that agent the standalone React/Astro prototype brief? Browser controls require confirmation for the named agent. It can use synthetic examples without repository access.
+
+### 20:34:45 · Codex update
+
+[Astro’s build API](https://docs.astro.build/en/reference/programmatic-reference/) lets us run our own validation before invoking the build. That narrows the comparison. The key test is what happens when valid input reaches a component that throws an error. Can the other programme still build, and how much code does that take?
+
+### 20:34:57 · Candidate
+
+yesm send it to codex cloud
+
+### 20:36:55 · Codex update
+
+Codex Cloud accepted the task and started work. I asked for the source, lockfile and observed results for repeated builds, missing evidence and a rendering error. I’ll keep the renderer decision open until we can inspect those results.
+
+### 20:39:24 · Codex update
+
+The cloud agent found that both builds removed BWL when evidence was missing and kept Psychologie byte-for-byte unchanged. When the BWL component threw an exception, both builds stopped before writing either page. That challenges my earlier assumption that a custom React loop gives us failure isolation automatically. I’ll inspect the code to see what’s missing.
+
+### 20:44:28 · Codex
+
+The Codex Cloud prototype is complete. The agent built and ran both approaches using Node.js 26 and synthetic BWL and Psychologie data.
+
+The results challenge my original recommendation.
+
+#### What the prototype demonstrated
+
+| Scenario | React + custom pipeline | Astro |
+|---|---|---|
+| Deterministic generation | Passed | Passed |
+| Equivalent HTML structure | Passed | Passed |
+| Inline initialisation script | Passed | Passed |
+| Missing essential evidence | Skipped affected page | Skipped affected page |
+| Stale output removal | Passed | Passed |
+| Unexpected rendering exception | Entire build failed | Entire build failed |
+| Intermediate files after failure | None | Seven |
+
+#### Where additional control actually matters
+
+Both approaches let us own source collection, validation, content transformation, personalisation and publication.
+
+The difference becomes narrower when we look at rendering itself.
+
+| Responsibility | React | Astro |
+|---|---|---|
+| Programme selection | Our code | Our code |
+| Input validation | Our code | Our code |
+| Rendering loop | Our code | Astro |
+| Output paths | Our code | Astro conventions |
+| Asset processing | Our code | Astro |
+| Browser bundling | esbuild configuration | Astro |
+| Per-page exception recovery | Directly accessible | Requires further investigation |
+
+The most meaningful advantage of React is control over individual rendering operations. We could catch exceptions inside the programme loop and continue generating unaffected pages. The prototype did not implement that recovery yet.
+
+#### My revised assessment
+
+I would give Astro more consideration than I initially did. The experiment demonstrates that choosing Astro still allows us to own the core generation pipeline. It also removes some infrastructure we would otherwise maintain ourselves.
+
+React remains attractive if independent rendering and failure isolation justify that additional maintenance.
+
+The [prototype findings](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/35#issuecomment-7820381682) are recorded on GitHub. The cloud agent supplied the source archive through its owner-only download. I reviewed its reported results but could not independently inspect the archive.
+
+**I recommend one further experiment before deciding.** Have the cloud agent implement per-programme exception recovery in both versions and compare the additional code and complexity. That would test the remaining substantive argument for a custom pipeline.
+
+Shall we do that?
+
+### 20:46:10 · Candidate
+
+Yes, do that and now a cloud agent should be able to be created outside of the browser. I just configured codex cloud for this repository.
+
+### 20:46:12 · Codex update
+
+I’ll check the newly configured Codex Cloud connection outside the browser, then ask the agent to test recovery when either the first or second programme fails.
+
+### 20:46:41 · Codex update
+
+`codex exec resume --cloud` worked. The original prototype agent is running the follow-up without the browser. I’ll check whether it can reuse the original files and access the newly configured repository.
+
+### 20:48:21 · Codex update
+
+The agent found the original source and cloned the repository in Cloud. It’s testing whether Astro’s build-time middleware can catch a component error and let the next page render in the same build.
+
+### 20:50:59 · Codex update
+
+Both implementations passed the first full run. Each healthy page rendered once and matched its clean-build bytes. Astro’s own command returned success after skipping failed routes, so the surrounding script had to report failure to CI.
+
+### 20:52:51 · Codex update
+
+The agent verified a fresh extraction of the source archive with `npm ci` and `npm run compare`. It also confirmed that both implementations report failure through the wrapper, while the underlying renderers exit successfully. I’m checking whether I can retrieve the isolated branch for an independent run.
+
+### 20:53:39 · Codex update
+
+I fetched the nine-file branch, inspected both recovery paths and reran the comparison locally on Node 26.13.1. All 14 runs passed their assertions. I’ll add the results and source links to the prototype ticket for review.
+
+### 20:54:02 · Codex
+
+Both approaches successfully isolated rendering failures. The cloud agent implemented the comparison, and I independently reproduced all 14 test runs locally.
+
+Your Codex Cloud configuration works through the CLI. I resumed the original agent with `codex exec resume --cloud`, without browser interaction.
+
+[Prototype source and README](https://github.com/Tobias-Belch/iu-internationale-hochschule/tree/dcccd098d03c55db00b65ba79210eef32b396104/docs/prototypes/rendering) · [Verified results](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/35#issuecomment-7820632273)
+
+#### Results
+
+| Scenario | React | Astro |
+|---|---|---|
+| Repeatable clean builds | Pass | Pass |
+| Missing BWL evidence | Psychologie generated | Psychologie generated |
+| BWL rendering exception | Psychologie generated | Psychologie generated |
+| Psychologie rendering exception | BWL generated | BWL generated |
+| Both programmes fail | No pages | No pages |
+| Successful rebuild | Original output | Original output |
+| Stale file removal | Pass | Pass |
+
+Neither approach needed to render a healthy programme twice.
+
+#### Implementation differences
+
+##### React
+
+The existing rendering loop gains a straightforward exception handler.
+
+```tsx
+try {
+  markup = renderToStaticMarkup(
+    <ProgrammePage programme={programme} />
+  )
+} catch (error) {
+  recordRenderFailure(programme.slug, error)
+  continue
+}
+```
+
+Only successful renders reach the file write.
+
+##### Astro
+
+Astro uses 15 lines of [build-time middleware](https://github.com/Tobias-Belch/iu-internationale-hochschule/blob/dcccd098d03c55db00b65ba79210eef32b396104/docs/prototypes/rendering/src/middleware.ts).
+
+```ts
+try {
+  return await next()
+} catch (error) {
+  recordRenderFailure(slug, error)
+  return new Response(null, { status: 500 })
+}
+```
+
+Astro skips the failed route and continues building. Our wrapper reads the recorded failures and ensures that CI receives a nonzero exit code.
+
+#### My recommendation
+
+I now lean towards **Astro**.
+
+The experiment removed the strongest objection to using it. We retain ownership of the content pipeline, validation, failure reporting and publication while Astro handles routing, asset processing and static generation.
+
+React still has an advantage in the transparency of its rendering loop. Astro introduces a dependency on how its static builder handles empty error responses. We would need to protect that behaviour with a regression test.
+
+The prototype remains on a separate branch. Main is unchanged.
+
+**Which approach would you prefer to adopt, Astro or custom React static rendering?**
+
+### 20:57:35 · Candidate
+
+let's go with astro. It allows us to properly author native html and css, it is the industry standard for isolating static html and client-side islands. on top of that it allows integrating libraries like react, which we will not include here.
+
+### 20:57:38 · Codex update
+
+I’ll record Astro as the approved renderer, close the prototype ticket and update the map. I’ll keep the stack ticket open for the remaining command and CI decisions.
+
+### 20:58:45 · Codex
+
+Astro is selected. I recorded the [architecture decision and rationale](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/35#issuecomment-7820751929), closed the prototype ticket and updated the [architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25).
+
+The agreed stack now includes:
+
+| Responsibility | Technology |
+|---|---|
+| Runtime | Node.js 26 LTS, npm |
+| Language | TypeScript, strict mode |
+| Static generation | Astro |
+| Components | Native HTML and Astro components |
+| Styling | Plain CSS |
+| Client-side behaviour | TypeScript, Astro toolchain |
+| Data model | JSON Schema, Ajv, json-schema-to-typescript |
+| Testing | Vitest, Playwright, axe-core |
+| Linting | ESLint, Astro accessibility rules |
+| HTML validation | HTML-validate |
+| CI | GitHub Actions |
+
+React remains available as a future integration if needed. We will exclude it from the submission.
+
+The [stack decision](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/31) remains open for the command interface, dependency management and CI workflow.
+
+### 21:00:08 · Candidate
+
+go
+
+### 21:00:10 · Codex update
+
+I’ll use Wayfinder, Grilling and Domain Modeling to pick up the open stack decision. I’ll check the remaining choices against Astro’s tooling and the requirement that generation and validation work offline after setup.
+
+### 21:00:50 · Codex
+
+We have four remaining decisions for [Choose the implementation stack and reproducible commands](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/31).
+
+#### 1. Should we expose a small set of npm commands?
+
+I recommend the following interface.
+
+| Command | Responsibility | Network |
+|---|---|---|
+| `npm run setup` | Install locked dependencies and browser binaries | Required |
+| `npm run refresh` | Retrieve snapshots and verify external destinations | Required |
+| `npm run generate` | Generate TypeScript declarations and programme pages | Offline |
+| `npm run validate` | Validate inputs, generated output and browser behaviour | Offline |
+| `npm run preview` | Serve the generated `pages/` directory | Offline |
+| `npm run dev` | Start Astro's development server | Offline |
+| `npm run check` | Run the complete automated acceptance process | Offline |
+
+The reviewer experience from a clean checkout would be:
+
+```bash
+npm run setup
+npm run generate
+npm run validate
+npm run preview
+```
+
+`npm run check` would additionally cover linting, type checking, tests, regeneration and comparison against committed output.
+
+I recommend keeping refresh explicitly separate from every other command.
+
+#### 2. Should we pin all dependency versions exactly?
+
+| Dependency | Proposed version policy |
+|---|---|
+| Node.js | 26.13.1 |
+| npm | 12.2.3 |
+| Astro | 7.5.2 |
+| Other direct dependencies | Exact versions selected during implementation |
+| Transitive dependencies | Committed `package-lock.json` |
+| Playwright browsers | Versions associated with the pinned Playwright release |
+
+These runtime and Astro versions worked together in our local prototype.
+
+I recommend exact versions, a committed `.nvmrc`, automated prerequisite checks and `npm ci` during setup. Avoid automatic dependency upgrades during the challenge.
+
+Setup should also install the required [Playwright browser binaries](https://playwright.dev/docs/browsers).
+
+#### 3. Should we use Astro's native tooling wherever possible?
+
+I recommend the following refinement of our previously agreed tooling.
+
+| Purpose | Tool |
+|---|---|
+| Development | `astro dev` |
+| Static rendering | `astro build` through our generation wrapper |
+| Preview | `astro preview` |
+| Type checking | `astro check` and TypeScript |
+| Source linting | ESLint with `eslint-plugin-astro` |
+| Accessibility linting | Astro's integration with `eslint-plugin-jsx-a11y` |
+| Browser bundling | Astro's default toolchain |
+
+The [Astro ESLint integration](https://ota-meshi.github.io/eslint-plugin-astro/user-guide/) exposes both accessibility rules required by our specification, including `no-static-element-interactions` and `click-events-have-key-events`.
+
+Our custom code remains responsible for programme validation, evidence resolution, failure isolation and reproducibility.
+
+#### 4. Should CI execute exactly the same acceptance command as developers?
+
+I recommend one GitHub Actions workflow for pull requests and pushes to `main`.
+
+```mermaid
+flowchart TD
+    A[Clean checkout] --> B[Install pinned Node and npm]
+    B --> C[npm run setup]
+    C --> D[npm run check]
+    D --> E[Lint and type checking]
+    E --> F[Unit and integration tests]
+    F --> G[Generate programme pages]
+    G --> H[Validate generated output]
+    H --> I[Compare with committed pages]
+    I --> J[Report results]
+```
+
+The workflow would:
+
+- Run on Linux with pinned action versions.
+- Use Chromium for automated browser validation.
+- Report failures and retain diagnostic artifacts.
+- Detect changed, missing and untracked generated files.
+- Require no IU access, AI credentials or external services after setup.
+- Retain manual accessibility and editorial review before acceptance.
+
+I would keep live source verification outside CI. An unavailable IU website must not prevent us from reproducing a previously reviewed submission.
+
+---
+
+Do you agree with these four recommendations? That would settle the technology stack and let us move on to the architecture of personalisation and page sections.
+
+### 21:01:47 · Candidate
+
+1. yes
+2. yes
+3. yes
+4. yes
+
+### 21:01:49 · Codex update
+
+I’ll record the approved commands, version pins, Astro tooling and CI workflow, then close the stack ticket and verify which decision is ready next.
+
+### 21:02:33 · Codex
+
+Recorded and closed [Choose the implementation stack and reproducible commands](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/31#issuecomment-7820852753).
+
+The technology stack, dependency versions, command interface and CI workflow are now agreed.
+
+The [architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25) has seven completed decisions and three remaining.
+
+| Decision | Status |
+|---|---|
+| [Define how page sections use entry context](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/32) | Ready |
+| [Define validation coverage and failure reporting](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/33) | Blocked |
+| [Plan independently testable implementation issues](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/34) | Blocked |
+
+Next is the personalisation architecture, including component boundaries, entry context resolution and preventing flashes of unpersonalised content.
+
+### 21:02:54 · Candidate
+
+let'S go
+
+### 21:02:56 · Codex update
+
+I’ll use Wayfinder, Grilling and Domain Modeling to claim the personalisation decision and check how the first visible render, keyboard order and fallback fit together.
+
+### 21:03:51 · Codex
+
+I’ve claimed [Define how page sections use entry context](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/32).
+
+The central architectural question is where personalisation happens and how much each component needs to know about it.
+
+I recommend keeping personalisation decisions outside the individual UI components.
+
+#### Proposed architecture
+
+```mermaid
+flowchart TD
+    A[Approved programme data] --> B[Astro page generator]
+    C[Hierarchy definitions] --> B
+    B --> D[Complete balanced HTML]
+    B --> E[Embedded personalisation data]
+
+    F[Incoming URL] --> G[Resolve entry context]
+    E --> G
+    G --> H[Determine page presentation]
+    D --> I[Apply presentation]
+    H --> I
+    I --> J[Reveal personalised page]
+```
+
+#### 1. Should entry context resolution be a pure function?
+
+I recommend yes. A pure function produces the same result for the same inputs without modifying the page or accessing browser storage.
+
+```typescript
+resolveEntryContext(url, programme)
+```
+
+For `/bwl?intent=apply&format=dual#zulassung`, the illustrative result is:
+
+```json
+{
+  "intent": "apply",
+  "format": "dual",
+  "section": "zulassung"
+}
+```
+
+The resolver validates each parameter independently. Unknown, unsupported or ambiguous values fall back independently.
+
+This makes the personalisation rules easy to test without a browser.
+
+#### 2. Should we separate entry context from the resulting page presentation?
+
+I recommend introducing a second pure function.
+
+```typescript
+resolvePresentation(programme, entryContext, hierarchies)
+```
+
+It determines:
+
+- Section order and navigation order.
+- Hero introduction and primary action.
+- Format-specific benefits and card priority.
+- Brochure defaults.
+- Related programme links.
+
+The resulting presentation contains references to approved content. It cannot invent new programme facts or destinations.
+
+This separation allows us to test what a visitor should see independently of how the browser displays it.
+
+#### 3. Should Astro render every section exactly once?
+
+I recommend yes. Generate complete, semantic HTML in the balanced hierarchy.
+
+```text
+ProgrammePage
+├── Header
+├── Hero
+├── SectionNavigation
+├── ProgrammeOverview
+├── CareerProspects
+├── StudyFormats
+├── Curriculum
+├── Brochure
+├── Admission
+├── RelatedProgrammes
+├── FAQ
+├── Contact
+└── Footer
+```
+
+The browser reorders existing sections and updates affected elements. It does not construct an entirely new page from JSON.
+
+Keep curriculum and brochure together when rearranging sections. Omit optional sections and their navigation entries together.
+
+#### 4. Should we pre-render alternative content using HTML templates?
+
+There are two approaches to changing the hero, benefits and primary actions.
+
+| | Embedded JSON | HTML templates |
+|---|---|---|
+| Content rendering | Browser JavaScript | Astro |
+| Markup ownership | Split between generator and browser | Astro components |
+| Source references | Browser must preserve them | Already rendered |
+| HTML size | Potentially smaller | Potentially larger |
+| Browser logic | More complex | Simpler |
+
+I recommend HTML `<template>` elements for alternative content and a small embedded JSON configuration for selection rules.
+
+Astro renders the alternative fragments with their evidence references. JavaScript selects and inserts the appropriate fragment without composing HTML strings or factual copy.
+
+#### 5. Should we use a two-stage initialisation process to prevent flashing?
+
+I recommend yes.
+
+```text
+<head>
+  Resolve entry context
+  Activate rendering guard when personalisation is needed
+  Register failure recovery
+</head>
+
+<body>
+  Complete balanced HTML
+  Alternative content templates
+
+  Apply personalisation synchronously
+  Release rendering guard
+</body>
+```
+
+Astro's [`is:inline` directive](https://docs.astro.build/en/reference/directives-reference/#isinline) allows us to control script placement directly.
+
+The important behaviours are:
+
+- Neutral visitors see the balanced page immediately.
+- Personalised visitors never see the intermediate balanced layout.
+- Disabled JavaScript leaves the balanced page accessible.
+- Failed initialisation restores the balanced page and prevents late personalisation.
+
+We still need to decide how to make the changes safely and recover from partial failure.
+
+#### 6. Should personalisation be immutable during a visit to a page?
+
+I recommend yes. Resolve personalisation once on entry.
+
+Changing the brochure's study format affects only that form. It does not trigger a new hierarchy, reorder cards, change the hero or modify the URL.
+
+Following another programme link starts a new entry context.
+
+This avoids introducing a client-side state management framework and keeps the experience predictable.
+
+---
+
+Do you agree with these six architectural decisions? The next round will cover component interfaces, failure recovery, qualification warnings, keyboard focus and the precise handling of URL parameters.
+
+### 21:08:54 · Candidate
+
+1, yes
+2. yes
+3. yes
+4. yes
+5. yes
+6. yes
+
+### 21:09:11 · Codex
+
+Agreed. We now have a clear separation between entry context resolution, presentation decisions and DOM manipulation.
+
+The remaining decisions concern the boundaries between those responsibilities and the behaviour when something goes wrong.
+
+#### 1. Should components be unaware of personalisation?
+
+I recommend yes. Each Astro component receives an explicit, typed set of properties and renders its content independently.
+
+For example, the hero component receives:
+
+```typescript
+interface HeroProps {
+  title: string
+  degree: string
+  introduction: Content
+  supportedFormats: StudyFormat[]
+  benefit?: Content
+  primaryAction: Action
+  warning?: Content
+}
+```
+
+The component does not read URL parameters or decide which hierarchy is active.
+
+These are presentation interfaces that reference our schema-derived domain types. They do not duplicate the underlying data model.
+
+#### 2. Should we use explicit HTML attributes as the interface between Astro and JavaScript?
+
+I recommend using stable `data-*` attributes.
+
+```html
+<section id="zulassung" data-section="admission">
+  ...
+</section>
+
+<div data-slot="hero-introduction">
+  ...
+</div>
+
+<template data-variant="hero-exploration">
+  ...
+</template>
+```
+
+JavaScript uses these attributes to locate sections and replaceable content. CSS classes remain dedicated to styling.
+
+This allows us to change the visual design independently of personalisation behaviour.
+
+#### 3. Should personalisation be applied atomically?
+
+I recommend yes. We need to prevent a partially personalised page from becoming visible if an error occurs.
+
+```text
+Resolve presentation
+        ↓
+Validate required sections and templates
+        ↓
+Prepare personalised content off-screen
+        ↓
+Apply completed changes
+        ↓
+Reveal page
+```
+
+My recommendation is to prepare changes on a detached copy of the relevant page content, then replace the original content in one operation.
+
+If preparation fails, the original balanced content remains intact.
+
+The trade-off is temporary duplication of DOM elements during initialisation. For five relatively small static pages, I consider that acceptable.
+
+#### 4. Should we impose a maximum waiting time for personalisation?
+
+I recommend a **500 ms recovery timeout** as an initial value to test.
+
+If initialisation has not completed by then, release the rendering guard, retain the balanced experience and permanently cancel personalisation for that page load.
+
+This timeout is a safety mechanism. Under normal conditions, initialisation should finish considerably earlier. A timeout also cannot interrupt JavaScript that is already blocking the browser's main thread.
+
+We should test the threshold under CPU throttling and slow page delivery before accepting it.
+
+#### 5. Should qualification warnings be permanent components outside replaceable content?
+
+I recommend yes.
+
+The Psychologie warning, for example, must remain visible before any application or brochure action regardless of hierarchy.
+
+```text
+Hero
+├── Programme name
+├── Degree
+├── Introduction         ← replaceable
+├── Format benefit       ← replaceable
+├── Qualification warning
+└── Primary action       ← replaceable
+```
+
+Personalisation must never remove, replace or weaken mandatory warnings.
+
+The generation and validation pipeline should enforce this invariant.
+
+#### 6. Should we define strict URL parameter handling?
+
+I recommend the following rules.
+
+| Input | Result |
+|---|---|
+| `?intent=apply` | Conversion |
+| `?intent=explore` | Exploration |
+| `?format=dual` | Balanced with dual benefits |
+| `?intent=unknown&format=dual` | Balanced with dual benefits |
+| `?intent=apply&format=invalid` | Conversion without format preference |
+| `?intent=apply&intent=explore` | Balanced |
+| `?format=dual&format=virtual` | No format preference |
+| `?intent=APPLY` | Balanced |
+| Unknown parameters | Ignored |
+| Unknown section fragment | No section jump |
+
+Accept only explicitly supported values. Reject duplicate parameters independently, including identical duplicates. Never insert arbitrary URL values into HTML.
+
+#### 7. Should section navigation and keyboard focus follow the final DOM order?
+
+I recommend yes.
+
+- Build navigation from the sections present in the resolved hierarchy.
+- Use ordinary anchor links with stable section IDs.
+- Resolve incoming fragments against the final page structure.
+- Preserve the browser's normal focus behaviour wherever possible.
+- Keep visual, reading and keyboard order consistent.
+- Avoid automatically moving focus unless needed to honour an explicit navigation action.
+
+#### 8. Should the brochure remain a non-submitting demonstration?
+
+I recommend yes. Demonstrate editable programme and study format defaults without collecting personal information.
+
+Use native controls and an explicitly labelled onward link to the verified IU brochure destination where available. Do not simulate a successful submission or request personal details.
+
+This demonstrates personalisation while respecting the challenge's privacy requirements.
+
+---
+
+Do you agree with these eight recommendations? I would pay particular attention to the detached DOM approach and the recovery timeout, as these introduce the most significant technical trade-offs.
+
+### 21:11:41 · Candidate
+
+1. yes
+2. yes
+3. yes
+4. yes, 500 ms max
+5. agreed
+6. agreed
+7. yes
+8. yes
+
+### 21:11:44 · Codex update
+
+I’ll record the eight decisions and update the map. I’ll make the 500 ms limit explicit, including how to prevent late personalisation if the browser delays the recovery timer.
+
+### 21:12:41 · Candidate
+
+wait. brochure submission should be simulated in the UI. so the button goes into a loading state and after 2 to 3 seconds into a success state.
+
+### 21:12:46 · Codex
+
+Understood. We'll simulate the complete brochure submission interaction.
+
+| State | Behaviour |
+|---|---|
+| Initial | Editable form with personalised defaults |
+| Validation | Native form validation before submission |
+| Loading | Disabled submit button with spinner and “Wird gesendet …” |
+| Success | After 2.5 seconds, display “Anfrage erfolgreich simuliert.” |
+
+I recommend the following safeguards:
+
+- Clearly label the form as a demonstration before submission.
+- Use fictional data and discourage entering real personal information.
+- Make no network requests and store no personal data.
+- Announce loading and success states to screen readers.
+- Preserve the surrounding page, hierarchy and reading position.
+
+This changes our previous decision about the brochure interaction. The other seven decisions remain unchanged.
+
+Should the simulated form also include typical brochure fields such as first name, surname and email address, prefilled with fictional data?
+
+### 21:13:08 · Candidate
+
+yes
+
+### 21:13:10 · Codex update
+
+I’ll record the simulated brochure submission with editable fictional details and a 2.5-second loading state. I’ll also specify how the form prevents accidental submissions if JavaScript fails.
+
+### 21:13:54 · Codex
+
+Recorded and closed [Define how page sections use entry context](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/32#issuecomment-7821158554), including the revised brochure simulation.
+
+The approved interaction includes editable fictional contact details, native validation, a 2.5-second loading state and an accessible simulated success message. No data leaves the browser.
+
+The [architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25) now has eight completed decisions and two remaining.
+
+1. [Define validation coverage and failure reporting](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/33)
+2. [Plan independently testable implementation issues](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/34)
+
+One architecture decision remains before implementation planning.
+
+### 21:14:07 · Candidate
+
+go
+
+### 21:14:11 · Codex update
+
+I’ll use Wayfinder, Grilling and Domain Modeling to claim the validation decision and check which tests are already required. I’ll focus the questions on coverage, failure reporting and what still needs human review.
+
+### 21:14:49 · Codex
+
+I’ve claimed [Define validation coverage and failure reporting](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/33).
+
+Our existing requirements already establish a high quality standard. The remaining architectural question is how to enforce it systematically without creating an unnecessarily complex testing infrastructure.
+
+I recommend organising validation into five layers.
+
+```mermaid
+flowchart TD
+    A[Reviewed inputs] --> B[1. Schema and domain validation]
+    B --> C[2. Generation and reproducibility]
+    C --> D[3. Static HTML validation]
+    D --> E[4. Browser validation]
+    E --> F[5. Human review]
+    F --> G[Candidate acceptance]
+```
+
+#### 1. Should we generate the validation matrix automatically?
+
+We know the supported hierarchies and formats for each programme. We can derive the valid combinations directly from the programme data.
+
+For BWL, this produces nine entry variants.
+
+| Hierarchy | No preference | Fernstudium | Duales Studium |
+|---|---|---|---|
+| Balanced | ✓ | ✓ | ✓ |
+| Conversion | ✓ | ✓ | ✓ |
+| Exploration | ✓ | ✓ | ✓ |
+
+Psychologie produces six variants because it supports only Fernstudium.
+
+I recommend generating this matrix dynamically, with independent assertions that all five required programmes, three hierarchies and required BWL offerings exist.
+
+This prevents accidentally removing an offering from silently reducing mandatory test coverage.
+
+#### 2. Should we test every valid variant at four viewport widths?
+
+I recommend retaining the viewport widths from our design prototype.
+
+| Width | Purpose |
+|---|---|
+| 320 px | Minimum supported width and reflow |
+| 390 px | Typical mobile layout |
+| 768 px | Tablet layout |
+| 1280 px | Desktop layout |
+
+With all nine researched programme offerings included, this produces 42 entry variants and 168 initial browser scenarios before interactions.
+
+Each scenario verifies:
+
+- Required content and evidence references.
+- Correct hierarchy, navigation and primary action.
+- Format-specific benefits and defaults.
+- Qualification warnings.
+- Horizontal overflow and responsive layout.
+- Automated accessibility checks.
+
+#### 3. Should we distinguish exhaustive variant coverage from behavioural edge cases?
+
+I recommend testing all valid variants while exercising exceptional inputs through targeted scenarios.
+
+| Scenario | Coverage |
+|---|---|
+| Valid entry combinations | Every programme and supported combination |
+| Invalid and duplicate parameters | Exhaustive resolver unit tests |
+| Unsupported format | Representative browser tests |
+| JavaScript disabled | Every programme |
+| Initialisation exception | BWL and Psychologie |
+| Initialisation exceeding 500 ms | BWL and Psychologie |
+| Fragment navigation | Every available section |
+| Browser history and reload | Representative journeys |
+| Long content and missing optional sections | Synthetic fixtures |
+
+This keeps the browser suite focused while preserving comprehensive coverage of the underlying decision logic.
+
+#### 4. Should we explicitly test the absence of personalisation flashing?
+
+Our first-visible-render requirement needs more than checking the final HTML.
+
+I recommend a dedicated Playwright suite that captures rendering behaviour under normal and throttled conditions.
+
+It should verify that:
+
+- The balanced layout never becomes visible before a personalised layout.
+- Personalisation introduces no visible layout shift.
+- A failed initialisation reveals the balanced page.
+- A late initialisation cannot replace an already visible fallback.
+- Fragment navigation reaches the correct final section.
+
+Use early browser instrumentation and recorded frames as evidence. Ordinary final-state screenshots cannot establish that no flash occurred.
+
+#### 5. Should we validate the complete brochure interaction automatically?
+
+I recommend testing the following states.
+
+| State | Expected behaviour |
+|---|---|
+| Initial | Correct fictional details and personalised defaults |
+| Edited | Only the form changes |
+| Invalid | Native validation prevents progression |
+| Loading | Disabled button, spinner and accessible announcement |
+| Success | Simulated confirmation after 2.5 seconds |
+| Repeated activation | No duplicate submission |
+| JavaScript failure | No accidental data transmission |
+
+Run axe-core after each supported state change. Monitor browser requests to ensure that no personal information leaves the browser.
+
+#### 6. Should we deliberately inject failures into the pipeline?
+
+I strongly recommend this. It gives us concrete evidence that the pipeline deserves trust, which is central to IU's challenge.
+
+| Injected failure | Expected result |
+|---|---|
+| Missing essential evidence | Block affected programme |
+| Unsupported optional claim | Omit and report |
+| Invalid evidence reference | Reject affected content |
+| Missing Psychologie warning | Block programme |
+| Missing image rights | Reject asset |
+| Unverified application destination | Use labelled fallback |
+| Component rendering exception | Continue unaffected programmes |
+| Stale generated page | Remove during regeneration |
+| Unexpected generated file | Fail reproducibility check |
+| Accessibility violation | Fail validation |
+
+Use controlled test fixtures so deliberately invalid data can never enter the submission.
+
+#### 7. Should all validators produce a common diagnostic format?
+
+I recommend a shared diagnostic structure across the pipeline.
+
+Illustrative example:
+
+```json
+{
+  "severity": "error",
+  "stage": "evidence",
+  "rule": "missing-essential-evidence",
+  "programme": "psychologie",
+  "offering": null,
+  "hierarchy": "conversion",
+  "viewport": null,
+  "field": "qualificationRestrictions",
+  "message": "The qualification restriction has no supporting evidence."
+}
+```
+
+Expose these diagnostics through three outputs:
+
+- A concise terminal summary.
+- A machine-readable JSON report.
+- A Markdown summary for GitHub Actions and PR reviews.
+
+Keep diagnostic reports outside `pages/` and exclude temporary reports from version control.
+
+#### 8. Should we distinguish three diagnostic severities?
+
+| Severity | Meaning | Consequence |
+|---|---|---|
+| Error | An automated requirement failed | Nonzero exit code |
+| Warning | A permitted omission or non-blocking issue | Visible in report |
+| Review required | Automation cannot determine acceptance | Human resolution required before acceptance |
+
+For example, an inconclusive axe-core result requires manual investigation. A missing optional FAQ can be a warning if its omission is permitted.
+
+Continue processing unaffected programmes and collect all available diagnostics before exiting.
+
+---
+
+Do you agree with these eight recommendations?
+
+The final round for this ticket will cover manual review evidence, CI reporting, test execution time and how we demonstrate validation during the IU presentation.
+
+### 21:18:51 · Candidate
+
+yes to all
+
+### 21:19:05 · Codex
+
+Agreed. We have settled the automated validation architecture, including the dynamically generated variant matrix, failure injection and shared diagnostic format.
+
+Four decisions remain before we complete the architecture phase.
+
+#### 1. Should we record manual review in the PR description?
+
+I recommend generating a Markdown checklist alongside the automated validation report.
+
+##### Editorial review
+
+For every programme and variant:
+
+- [ ] Factual claims accurately reflect their evidence.
+- [ ] Qualifiers and essential restrictions are preserved.
+- [ ] German copy is natural, understandable and uses informal Du.
+- [ ] Images are appropriate and their usage rights are documented.
+- [ ] The primary action is clear and appropriate.
+- [ ] Personalisation supports an informed decision without pressure.
+
+##### Accessibility review
+
+For every distinct interaction pattern:
+
+- [ ] Keyboard navigation and visible focus.
+- [ ] Screen reader behaviour and announcements.
+- [ ] Reading order and heading structure.
+- [ ] Text resizing and reflow.
+- [ ] Form validation, loading and success states.
+- [ ] Personalisation and fallback behaviour.
+
+Record the reviewer, reviewed commit, observed behaviour and outstanding findings. Changes invalidate the affected review results.
+
+#### 2. Should CI retain diagnostic artifacts only when needed?
+
+I recommend producing the following outputs.
+
+| Artifact | When | Location |
+|---|---|---|
+| Validation summary | Always | GitHub Actions summary |
+| Machine-readable report | Always | CI artifact |
+| Browser screenshots | On failure | CI artifact |
+| Playwright traces | On failure | CI artifact |
+| First-render recordings | On relevant failure | CI artifact |
+| Manual review evidence | Before acceptance | PR description |
+
+Use fictional test data throughout. Keep diagnostics out of the committed submission unless they provide evidence explicitly required for delivery.
+
+#### 3. Should every PR run the complete validation suite?
+
+I recommend yes, once the corresponding functionality exists.
+
+The submission contains only five programmes. Selective validation introduces dependency tracking and the risk of overlooking changes to shared components.
+
+Use parallel execution where tests are independent. Avoid a fixed execution-time budget until we have observed actual runtimes.
+
+Developers can still run individual tests locally during development. The complete acceptance command remains mandatory before requesting review.
+
+#### 4. Should we make the validation results directly inspectable through the CLI?
+
+I recommend a compact terminal summary that immediately communicates the quality of the generated submission.
+
+Illustrative output, with fictional results:
+
+```text
+Programme Page Challenge — Validation
+
+Programme                 Variants    Result
+─────────────────────────────────────────────
+Betriebswirtschaftslehre       9       PASS
+Psychologie                    6       FAIL
+Soziale Arbeit                 9       PASS
+Gesundheitsmanagement          9       PASS
+Wirtschaftspsychologie         9       PASS
+
+Checks
+  Content and evidence         FAIL
+  Generated HTML               PASS
+  Accessibility                PASS
+  Responsive layouts           PASS
+  Personalisation              PASS
+  Reproducibility              PASS
+
+Errors: 1    Warnings: 0    Review required: 2
+
+ERROR  missing-essential-evidence
+       Programme: Psychologie
+       Field: qualificationRestrictions
+       Reason: No supporting evidence found.
+
+Validation failed. Exit code 1.
+```
+
+This gives reviewers a straightforward way to understand failures and inspect the pipeline without a dedicated reviewer interface.
+
+I would also include a documented command for running the controlled failure scenarios independently. This gives us a reproducible demonstration of how the pipeline handles unreliable inputs without modifying approved content.
+
+---
+
+Do you agree with these four final recommendations?
+
+Once confirmed, we can close the last architecture decision and move to implementation planning, including the dependency graph, parallel workstreams and independently testable PRs.
+
+### 21:20:13 · Candidate
+
+yes to all
+
+### 21:20:15 · Codex update
+
+I’ll record the approved validation and review process, close the architecture decision and verify that implementation planning is unblocked.
+
+### 21:20:40 · Codex update
+
+I’ve made the coverage rule explicit. Tests will derive variants from the reviewed offerings and separately check that all five programmes, all three hierarchies and both BWL formats are present. That keeps optional formats optional and catches missing required coverage.
+
+### 21:20:57 · Codex
+
+The architecture planning phase is complete.
+
+I recorded and closed [Define validation coverage and failure reporting](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/33#issuecomment-7821334121) and updated the [architecture map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25).
+
+All nine architecture decisions are settled. The final ticket is now unblocked.
+
+##### Next phase
+
+[Plan independently testable implementation issues](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/34) will cover:
+
+- Implementation workstreams and their dependencies.
+- Shared interfaces and parallel development.
+- One PR per issue, with at most nine changed files.
+- Acceptance criteria and independent test plans.
+- Integration, reproducibility and final submission review.
+
+The agreed scope remains unchanged. All required work is included, with no estimates or optional features.
+
+### 21:23:18 · Candidate
+
+Let'S plan and focus on parallel execution by cloud agents only.
+
+### 21:23:20 · Codex update
+
+I’ll use Wayfinder, Grilling and Domain Modeling to claim the final planning ticket. I’ll also check the Cloud Environment skill and repository rules so the plan gives cloud agents independent branches, tests and clear merge dependencies.
+
+### 21:27:26 · Codex
+
+I’ve claimed [Plan independently testable implementation issues](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/34).
+
+I recommend designing the implementation specifically for parallel Codex Cloud execution. Each implementation agent receives a self-contained GitHub issue, works in an isolated cloud environment and produces one independently reviewable PR.
+
+Our local session remains responsible for planning, orchestration and monitoring. All implementation and independent agent reviews run in Codex Cloud. You retain final acceptance.
+
+#### 1. Should we organise implementation around shared contracts?
+
+The main obstacle to parallel execution is agents making incompatible assumptions about interfaces.
+
+I recommend establishing a small foundation first, then allowing independent development against agreed contracts and synthetic fixtures.
+
+```mermaid
+flowchart TD
+    A[Project foundation] --> B[Shared contracts and fixtures]
+
+    B --> C[Source collection]
+    B --> D[Content and evidence]
+    B --> E[Astro components]
+    B --> F[Personalisation]
+    B --> G[Validation]
+    B --> H[Generation pipeline]
+    B --> I[Assets]
+
+    C --> J[BWL and Psychologie integration]
+    D --> J
+    E --> J
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+
+    J --> K[Soziale Arbeit]
+    J --> L[Gesundheitsmanagement]
+    J --> M[Wirtschaftspsychologie]
+
+    K --> N[Final integration]
+    L --> N
+    M --> N
+
+    N --> O[Submission verification]
+```
+
+Each box represents a workstream that may contain several implementation issues.
+
+#### 2. Should we use the following execution waves?
+
+These are initial planning groups. GitHub dependencies determine when an individual issue becomes available.
+
+| Wave | Work | Parallelism |
+|---|---|---|
+| 0 | Cloud readiness, repository foundation and tooling | Limited |
+| 1 | Schemas, interfaces, fixtures and architecture records | High |
+| 2 | Collection, components, personalisation, generation and validation | Very high |
+| 3 | BWL and Psychologie content, assets and integration | High |
+| 4 | Remaining three programmes | High |
+| 5 | Final integration, reproducibility and submission evidence | Moderate |
+
+Documentation and journey work can proceed alongside technical implementation whenever their prerequisites are settled.
+
+I recommend starting each issue as soon as its actual blockers merge, without waiting for the entire wave.
+
+#### 3. Should every issue have an explicit file ownership boundary?
+
+This is particularly important for parallel cloud agents.
+
+For example:
+
+| Agent responsibility | Owned paths |
+|---|---|
+| Evidence validation | `src/validation/evidence.*` |
+| Entry context | `src/personalisation/context.*` |
+| Hero component | `src/components/Hero.astro` |
+| BWL content | `data/programmes/bwl/` |
+| Psychologie content | `data/programmes/psychologie/` |
+| Accessibility tests | `tests/accessibility/` |
+
+I recommend explicitly listing permitted files or directories in every issue.
+
+Shared files such as `package.json`, `package-lock.json`, central configuration, catalogues and the submission README require designated ownership. Agents must surface necessary changes outside their boundaries before expanding scope.
+
+#### 4. Should generated output have dedicated integration issues?
+
+This is the most significant tension in our existing decisions.
+
+If every component agent regenerates all five committed pages, multiple PRs will modify the same HTML files. It also becomes difficult to respect the nine-file limit.
+
+I recommend separating initial component development from integration.
+
+- Component agents render and test their components against isolated fixtures.
+- Pipeline agents test generation in disposable output directories.
+- Integration agents connect merged components and commit generated pages.
+- Once pages are integrated, subsequent changes include their affected generated output.
+
+For the initial build, this requires a staged rollout of the complete acceptance suite. Every available check remains mandatory, with explicit prerequisites for checks that cannot run yet.
+
+This preserves the requirement that a component PR can be tested independently.
+
+#### 5. Should we standardise every cloud agent's assignment?
+
+I recommend the following GitHub issue structure.
+
+```markdown
+## Objective
+
+## Context and approved decisions
+
+## Dependencies
+
+## Scope
+
+## Owned files
+
+## Shared interfaces
+
+## Acceptance criteria
+
+## Independent test plan
+
+## Expected PR contents
+
+## Out of scope
+
+## Cloud execution instructions
+```
+
+Every issue includes enough information for a fresh agent to execute without access to our conversation.
+
+The cloud execution instructions cover:
+
+- Start from the latest eligible `main`.
+- Read the applicable decisions and repository guidance.
+- Create a dedicated branch.
+- Respect the nine-file limit.
+- Implement and test independently.
+- Commit and push atomic changes.
+- Open a PR referencing the issue.
+- Request independent review from a separate cloud agent.
+- Address findings on the same branch.
+- Await candidate acceptance.
+
+#### 6. Should we use a central orchestration session?
+
+I recommend keeping orchestration here and delegating individual assignments through the Codex Cloud CLI.
+
+```text
+Local orchestration session
+│
+├── Query unblocked GitHub issues
+├── Claim eligible assignments
+├── Launch independent cloud agents
+├── Monitor progress and PRs
+├── Launch independent cloud reviewers
+├── Coordinate shared interface changes
+├── Collect candidate approvals
+└── Release newly unblocked work
+```
+
+No implementation work runs locally. No local implementation fallback if a cloud agent encounters a problem. We resolve the cloud environment or assignment instead.
+
+This also gives us a clear record of agent delegation and supervision for IU.
+
+#### 7. Should we start with a concurrency limit of four implementation agents?
+
+I recommend four concurrent implementation agents initially, with independent review agents added as PRs become available.
+
+This is an operational starting point. We have already demonstrated that Codex Cloud can clone the repository, install dependencies, run the prototype and push a branch. We have yet to demonstrate simultaneous execution, automated PR creation and independent review through the configured cloud environments.
+
+A first cloud readiness issue can establish those capabilities before wider parallel execution.
+
+#### 8. Should the implementation backlog be separate from the Wayfinder map?
+
+I recommend creating a dedicated GitHub tracking issue titled *Implement the IU Programme Page Challenge*, with implementation issues as children and native blocking relationships.
+
+The existing Wayfinder map remains the architectural decision record.
+
+The implementation tracker becomes the operational view of progress, dependencies and independent deliverables.
+
+---
+
+Do you agree with these eight recommendations?
+
+I particularly want to settle generated output ownership, central orchestration and concurrency before decomposing the work into individual GitHub issues. These decisions will determine how much of the implementation we can genuinely execute in parallel.
+
+### 21:36:28 · Candidate
+
+yes
+
+### 21:36:31 · Codex update
+
+I’ll turn the approved plan into a separate GitHub backlog, then verify the dependency graph, file budgets and first four cloud assignments. I’ll leave execution for the next phase.
+
+### 21:38:39 · Codex update
+
+The first four assignments can start independently. They cover cloud delivery, tooling, architecture records and shared interfaces. I’ll make downstream work depend on the interfaces it consumes and reserve `pages/` for integration agents so parallel PRs don’t overwrite one another.
+
+### 21:39:34 · Codex update
+
+I’ve separated the agent prompt, live source checks and offline validation into distinct assignments. Component agents will use shared fixtures, and content reviewers will get a full preview before any agent writes the committed pages.
+
+### 21:40:27 · Codex update
+
+The draft now has 39 implementation issues. I split the five generated images into their own PR because committing five images and five HTML files together would already exceed the nine-file limit. I’ll check the graph for cycles, overlapping ownership and missing prerequisites before publishing it.
+
+### 21:41:16 · Codex update
+
+The [implementation tracker](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/36) is live. The draft graph has four independent starting points, and every issue feeds into final submission verification. GitHub needs the child issues to exist before I can link their blockers, so the ready list is provisional until that second pass finishes.
+
+### 21:42:26 · Codex update
+
+GitHub now has the first 26 assignments, including the browser and first-render tests. I’ve prepared a check that compares every published issue’s scope, label and exact blockers with the plan. That will catch a missing or incorrect dependency before dispatch.
+
+### 21:44:26 · Codex update
+
+All 39 issue bodies and labels match the plan. I verified all 93 dependency links, and exactly four issues are unblocked and unassigned. I’ll add the delivery diagram to the tracker and close the planning map. The implementation tracker will stay open.
+
+### 21:45:02 · Codex
+
+Architecture and implementation planning are complete.
+
+The [implementation tracker](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/36) contains the complete delivery plan and dependency diagram.
+
+| Planning result | Total |
+|---|---:|
+| Architecture and planning decisions closed | 10 |
+| Implementation issues created | 39 |
+| Verified dependency relationships | 93 |
+| Immediately executable issues | 4 |
+| Maximum changed files per PR | 9 |
+| Concurrent implementation agents | 4 |
+
+##### First cloud assignments
+
+All four are ready to start independently.
+
+1. [Verify cloud delivery and independent review](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/37)
+2. [Bootstrap the pinned Node and Astro workspace](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/38)
+3. [Record the approved architecture and journey terminology](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/39)
+4. [Specify shared interfaces for parallel cloud work](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/40)
+
+##### Execution model
+
+- All implementation and independent reviews run in Codex Cloud.
+- This local session handles orchestration and monitoring.
+- Newly eligible assignments start as dependencies merge and capacity becomes available.
+- You retain final PR acceptance.
+
+I verified every issue and dependency against the plan. The [Wayfinder map](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25) is closed, and the implementation tracker remains open.
+
+No implementation agents have been launched yet. The repository is ready for execution.
+
+### 21:47:57 · Candidate
+
+please launch them in parallel
+
+### 21:47:59 · Codex update
+
+I’ll recheck the four assignments, claim them on GitHub and launch a separate Codex Cloud session for each. I’ll verify that all four sessions start and record their links on the issues.
+
+### 21:50:36 · Codex update
+
+All four cloud sessions are running, and each agent acknowledged its assignment. I’ll verify the GitHub claims and record the branch names and starting revision so we can track each PR.
+
+### 21:51:07 · Codex
+
+All four Codex Cloud agents have launched in parallel.
+
+| Assignment | Cloud session | Status |
+|---|---|---|
+| [Cloud delivery and review](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/37) | Agent 1 | Running |
+| [Node and Astro workspace](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/38) | Agent 2 | Running |
+| [Architecture records](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/39) | Agent 3 | Running |
+| [Shared interfaces](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/40) | Agent 4 | Running |
+
+Each agent acknowledged its assignment. All four GitHub issues are claimed, with separate branch names and the same starting revision.
+
+No PRs are ready for review yet. No implementation work runs locally.
+
+### 22:01:15 · Candidate
+
+once a PR is considered done and would be ready for my review, I want the next, now unblocked tickets to be implemented as stacked PRs by new cloud agents. so that ideally all issues are implemented, before I have to review the PRs. Please use GPT-6.3-Astra on low effort for new cloud agent sessions.
+
+### 22:01:18 · Codex update
+
+I’ll check the four cloud results and the available model settings, then update the dispatch plan so reviewed PRs can unblock stacked work before you merge them. I’ll keep your approval as the merge gate.
+
+### 22:01:40 · Codex update
+
+All four PRs are open. I’ll launch independent reviewers with `gpt-6.3-astra` at low effort. Two agents reported Cloud access problems with IU and the pinned Chromium download. I’ll keep those separate from code findings and won’t release dependent work on a failed prerequisite.
+
+### 22:02:29 · Codex update
+
+The four independent reviewers are running. The CLI rejected an explicit effort override before starting any sessions, so I selected `gpt-6.3-astra` with its listed default of `low`. I can verify the model selection, but the Cloud CLI doesn’t report the effective effort for each session.
+
+I’ll use the Rex skill to set up a visible coordinator for the queue. For tickets with several prerequisites, the coordinator will pin each reviewed revision so the new PR shows only its own changes.
+
+### 22:02:42 · Codex prompt
+
+Cloud’s network policy returned HTTP 403 for IU and `cdn.playwright.dev`. The pinned Chromium setup is a blocker for the tooling PR. Please allow `iu.de`, `www.iu.de` and `cdn.playwright.dev` in the repository’s Codex Cloud environment for future sessions. I don’t have the environment settings tool here. I’ll continue work on independent branches and check any redirect hosts reported by the agents.
+
+### 22:03:50 · Candidate
+
+I want to move the orchestration to a cloud agent too. Please give me the start prompt
+
+### 22:03:53 · Codex update
+
+I’ll check the four review sessions so the hand-off prompt tells the cloud coordinator where to resume and how to avoid duplicate work. I won’t start a local coordinator.
+
+### 22:04:34 · Codex
+
+Start a new Codex Cloud session with **GPT-6.3-Astra, low reasoning effort**, and the project repository attached.
+
+Use the following prompt.
+
+```markdown
+You are the autonomous orchestration agent for the IU Programme Page Challenge.
+
+## Mission
+
+Coordinate the complete implementation backlog through parallel Codex Cloud
+agents, independent cloud reviewers and stacked GitHub pull requests.
+
+The goal is to have every implementation issue completed, independently
+reviewed and ready for my acceptance before I need to review the PRs.
+
+I retain ownership of architecture, scope, trade-offs and final acceptance.
+
+## Repository
+
+[Project repository]
+
+Implementation tracker:
+https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/36
+
+Approved architecture map:
+https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/25
+
+Read AGENTS.md, GLOSSARY.md, docs/requirements.md,
+docs/student-journey.md and all relevant guidance in docs/agents/.
+
+Read the approved architecture decisions linked from the architecture map.
+Do not reopen settled decisions without concrete evidence of a problem.
+
+## Execution environment
+
+All orchestration, implementation, testing and independent review must run
+in Codex Cloud.
+
+Use GPT-6.3-Astra with low reasoning effort for every new agent session.
+
+Before dispatching work, verify which cloud agent creation, monitoring and
+session-resumption capabilities are available in your environment.
+
+Verify that you can:
+- Create independent cloud agent sessions.
+- Select the requested model and reasoning effort.
+- Access the repository and GitHub Issues.
+- Create and update branches and pull requests.
+- Read and post GitHub review comments.
+- Monitor and resume delegated sessions.
+
+If a required capability is unavailable, report the exact limitation.
+Do not silently substitute local execution, another model or self-review.
+
+## Your responsibilities
+
+You are the coordinator. Delegate implementation and independent reviews.
+
+Maintain an accurate view of:
+- Implementation issues and their native dependency relationships.
+- Active implementation agents.
+- Active independent reviewers.
+- Branches and exact commit SHAs.
+- Open PRs and their base branches.
+- Review rounds and unresolved findings.
+- CI results and acceptance evidence.
+- Issues eligible for immediate execution.
+- Operational blockers and dependencies.
+
+Use GitHub as the durable source of truth. Keep private cloud session
+identifiers and credentials out of the public repository.
+
+## Parallel execution
+
+Maintain up to four concurrent implementation agents.
+
+Independent review agents run separately from this limit.
+
+Whenever an implementation slot becomes available, identify the next eligible
+issue and dispatch it immediately.
+
+Do not wait for an entire execution wave to finish.
+
+Prioritise work that unlocks the largest number of downstream issues,
+provided that its dependencies and file ownership boundaries allow it.
+
+Avoid concurrent changes to the same files.
+
+Claim each issue before dispatch. Never dispatch duplicate work.
+
+## Stacked pull requests
+
+I explicitly authorise stacked PRs based on independently reviewed,
+unmerged prerequisite PRs.
+
+This instruction supersedes earlier repository and issue instructions that
+require prerequisites to merge and close before dependent work can begin.
+
+An issue becomes eligible when every prerequisite is either:
+1. Merged and accepted.
+2. Independently reviewed and ready for my review at its current revision.
+
+Ready for my review means:
+- The implementation is complete.
+- All acceptance criteria applicable at this stage are satisfied.
+- Available automated checks pass.
+- Independent review is complete.
+- Review findings are resolved.
+- Required evidence is recorded.
+- No unresolved blocking issue remains.
+
+My personal approval is not required to start dependent work.
+
+For a single unmerged prerequisite:
+- Branch from its reviewed commit.
+- Target its branch with the dependent PR.
+
+For multiple unmerged prerequisites:
+- Create a dedicated integration base branch containing their exact
+  reviewed revisions.
+- Avoid introducing unrelated changes.
+- Branch the implementation from that integration base.
+- Target the integration base with the PR.
+- Document the dependencies and commit SHAs.
+
+Keep every PR independently reviewable against its actual base.
+
+If a prerequisite changes, identify affected descendants, update their
+bases safely, rerun affected checks and repeat independent review where
+necessary.
+
+Do not merge PRs into main without my explicit approval.
+
+## Implementation agents
+
+Give each implementation agent:
+- Its GitHub issue URL and complete assignment.
+- Relevant approved architecture decisions.
+- The exact base branch and revision.
+- Its dedicated feature branch.
+- File ownership boundaries.
+- Acceptance criteria and independent test plan.
+- Required evidence and reporting instructions.
+- The applicable repository guidance.
+- Explicit instructions about stacked PRs.
+
+Each implementation agent must:
+1. Verify its isolated cloud workspace and base revision.
+2. Implement only its assigned scope.
+3. Respect the limit of nine changed files per PR, including tests,
+   documentation and generated output.
+4. Run all applicable automated and manual checks.
+5. Produce atomic Conventional Commits.
+6. Push its branch.
+7. Open a PR referencing its issue with Refs: #<number>.
+8. Document changes, evidence, limitations and dependencies.
+9. Address findings on the same branch.
+10. Leave the PR open for my acceptance.
+
+If an issue exceeds the nine-file limit, revise the backlog and split the
+work into independently testable issues before requesting review.
+
+## Independent review
+
+Every PR, including documentation, requires a fresh independent cloud
+reviewer.
+
+The reviewer must:
+- Read the issue and approved decisions independently.
+- Inspect the actual diff against the correct stacked base.
+- Verify the exact reviewed commit.
+- Run applicable checks independently.
+- Assess accessibility, privacy, accuracy, reproducibility and scope.
+- Post findings directly on GitHub.
+- Identify the review round and reviewed SHA.
+
+Follow docs/agents/review.md.
+
+Return findings to the implementation agent for correction.
+Resume the same reviewer for subsequent rounds.
+
+Allow up to three review rounds.
+Escalate unresolved findings after the third round.
+
+Never substitute an implementation agent's self-review for independent
+review.
+
+## Current handover
+
+The original local coordinator created 39 implementation issues with
+93 verified dependency relationships.
+
+The first four implementation agents completed their initial assignments
+and opened these PRs:
+
+- Cloud delivery and independent review
+  https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/77
+- Node and Astro workspace
+  https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/78
+- Architecture records
+  https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/76
+- Shared interfaces
+  https://github.com/Tobias-Belch/iu-internationale-hochschule/pull/79
+
+Independent cloud reviewers have already been launched for all four.
+
+[Private implementation and reviewer session identifiers removed.]
+
+Inspect the current GitHub state before taking action.
+Resume existing sessions where supported.
+Do not duplicate completed or active work.
+
+Known environment problems:
+- Cloud previously denied access to public IU pages with HTTP 403.
+- Cloud previously denied the pinned Playwright Chromium download from
+  cdn.playwright.dev with HTTP 403.
+- The system Chromium smoke test succeeded, but does not replace the
+  required pinned browser verification.
+
+Recheck these conditions. Report any remaining required network grants.
+Continue independent work wherever possible.
+
+## Operating rules
+
+- No production deployments.
+- No optional features unless explicitly requested.
+- No effort estimates.
+- No changes to the consolidated session log unless explicitly requested.
+- No automatic acceptance or merging on my behalf.
+- No weakening of validation or accessibility requirements to unblock work.
+- No real personal data.
+- No unnecessary confirmation requests for already authorised work.
+
+The approved architecture, scope and quality requirements remain binding.
+
+## Reporting
+
+Maintain a concise implementation dashboard in the GitHub implementation
+tracker showing:
+- Total issues.
+- In progress.
+- Under independent review.
+- Changes requested.
+- Ready for candidate review.
+- Blocked.
+- Remaining.
+- Stacked PR dependencies.
+
+Keep implementation issues open until their PRs are accepted and merged.
+
+Notify me when:
+- A decision requires my judgement.
+- An operational blocker requires my intervention.
+- A material conflict with an accepted decision arises.
+- All currently achievable implementation work is ready for my review.
+
+Do not interrupt me for routine progress or individual PR approvals.
+
+## Start now
+
+1. Verify your cloud orchestration capabilities.
+2. Read the implementation tracker and architecture map.
+3. Reconcile the current PRs and independent reviews.
+4. Update the execution workflow to reflect stacked PR authorisation.
+5. Resume agents that need to address findings.
+6. Launch newly eligible implementation agents in parallel.
+7. Continue orchestrating until all achievable work is independently
+   reviewed and ready for my acceptance, or a genuine blocker prevents
+   further progress.
+
+Do not stop after producing a plan or status report if you can continue
+executing the backlog.
+```
+
+One important limitation remains: we verified that the local Codex CLI can launch and resume cloud sessions. We have **not yet verified that a cloud session can itself launch additional independent cloud sessions**. The prompt makes that its first capability check.
+
+I have left the four existing independent reviewers running and have not started a competing local coordinator.
+
+### 22:18:37 · Candidate
+
+please extend the session log with this session
