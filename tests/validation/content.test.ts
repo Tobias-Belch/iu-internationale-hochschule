@@ -105,3 +105,27 @@ it('removes a cross-format application reference and blocks a cross-format claim
   await save(programme, bwl.programme)
   expect((await validateContent(root, 'bwl')).bundle).toBeNull()
 })
+
+it.each(['name', 'degree', 'intro', 'overview', 'curriculum', 'careers', 'admission', 'contact'] as const)(
+  'requires primary support for %s even with a valid unrelated citation', async field => {
+    const item = bwl.programme[field]
+    const statement = Array.isArray(item) ? item[0] : item
+    const other = field === 'name' ? bwl.programme.degree : bwl.programme.name
+    bwl.programme.claims = bwl.programme.claims.filter(claim => !statement.claimIds.includes(claim.id))
+    statement.claimIds = other.claimIds
+    await save(programme, bwl.programme)
+    const result = await validateContent(root, 'bwl')
+    expect(result.bundle).toBeNull()
+    expect(result.diagnostics).toContainEqual(expect.objectContaining({ field, severity: 'error' }))
+  })
+
+it('keeps supplemental citations alongside primary claims and checks admission additions', async () => {
+  const dual = bwl.programme.offerings[1]
+  bwl.programme.degree.claimIds.unshift(...bwl.programme.name.claimIds)
+  dual.tuition.claimIds.push(...dual.admissionAdditions[0].claimIds)
+  await save(programme, bwl.programme)
+  expect((await validateContent(root, 'bwl')).bundle).toEqual(bwl)
+  dual.admissionAdditions[0].claimIds = dual.duration.claimIds
+  await save(programme, bwl.programme)
+  expect((await validateContent(root, 'bwl')).bundle).toBeNull()
+})

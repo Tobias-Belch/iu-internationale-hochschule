@@ -100,11 +100,17 @@ export async function validateContent(inputRoot: string, slug: Slug) {
   }
 
   function check(statement: Statement, field: string, optional = false, offering?: string) {
-    const valid = statement.claimIds.every(id => {
-      const claim = bundle.programme.claims.find(item => item.id === id)
-      if (!claim || !supported.has(id) || claim.offeringId !== offering) return false
-      return !['warning', 'duration', 'tuition', 'availability'].includes(field) || claim.field === field
-    })
+    const claims = statement.claimIds.map(id => bundle.programme.claims.find(item => item.id === id))
+    // Additional citations can explain the primary fact but cannot replace it.
+    // Sections may contain several distinct facts, e.g. curriculum-methods.
+    const section = ['overview', 'curriculum', 'careers', 'admission', 'contact'].includes(field)
+    const primary = claims.some(claim => claim && (
+      claim.field === field || (section && claim.field.startsWith(field + '-')) ||
+      (field === 'admissionAdditions' && (claim.field === 'contract' ||
+        claim.field === 'admission' || claim.field.startsWith('admission-')))
+    ))
+    const valid = (optional || primary) && claims.every(claim =>
+      claim && supported.has(claim.id) && claim.offeringId === offering)
     if (!valid) report(field === 'warning' ? 'required-warning' : 'support', field,
       (optional ? 'Omitted' : 'Blocked') + ' due to missing, disputed or incorrectly scoped support',
       optional ? 'warning' : 'error', offering)
