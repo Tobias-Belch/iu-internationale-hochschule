@@ -12,4 +12,5 @@ The candidate owns scope, architecture, trade-offs and final acceptance. Challen
 
 - Keep code, tests, documentation and terminology consistent. Follow the [reproducibility rules](docs/agents/reproducibility.md) and make [atomic Conventional Commits](docs/agents/git-commits.md).
 - Apply [independent review and the definition of done](docs/agents/review.md) to every PR, including documentation. Follow the [delivery workflow](docs/agents/issue-tracker.md#issue-review-and-delivery).
+- Implementers monitor PRs regularly through merge. Follow the [candidate label workflow](docs/agents/issue-tracker.md#issue-review-and-delivery) for `changes-requested`, `ready-for-review` and candidate `approved`. Coordinate [stack updates and cleanup](docs/agents/cloud-delivery.md#recover-and-finish) before closing issues.
 - Follow the [session log and effort guidance](docs/agents/session-logs.md). Update the log only on explicit request.
