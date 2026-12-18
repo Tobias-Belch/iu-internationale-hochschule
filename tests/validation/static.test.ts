@@ -64,6 +64,7 @@ it('accepts a sourced German document including decorative images', () => {
 it.each([
   [restriction, '', 'warning'],
   [restriction, '<a href="#brochure">Broschüre</a>' + restriction, 'warning'],
+  [restriction, '<a href="./#brochure">Broschüre</a>' + restriction, 'warning'],
   ['href="#evidence-', 'href="#wrong-', 'marker'],
   ['Mehr', '', 'name'],
   ['alt=""', '', 'wcag/h37'],
@@ -95,4 +96,17 @@ it('checks active personalised fragments in context and keeps private text out o
   const errors = checkHtml(broken, entries[12], bundle)
   expect(errors).toContainEqual(expect.objectContaining({ rule: 'html.primary', hierarchy: 'conversion', offering: 'psychologie-virtual' }))
   expect(JSON.stringify(errors)).not.toContain('private')
+})
+
+it('rejects a personalised entry after every alternative has been removed', () => {
+  expect(checkHtml(page, entries[12], bundle)).toContainEqual(expect.objectContaining({
+    rule: 'html.fragment', hierarchy: 'conversion', offering: 'psychologie-virtual',
+  }))
+})
+
+it.each(['hidden', 'inert', 'aria-hidden="true"'])('ignores wording inside %s even with visible markers', attribute => {
+  const obscure = (text: string) => page.replace(text, '<span ' + attribute + '>' + text + '</span>')
+  expect(checkHtml(obscure(warning.text), variant, bundle)).toContainEqual(expect.objectContaining({ rule: 'html.warning' }))
+  expect(checkHtml(obscure(bundle.programme.overview[0].text), variant, bundle))
+    .toContainEqual(expect.objectContaining({ rule: 'html.statement' }))
 })

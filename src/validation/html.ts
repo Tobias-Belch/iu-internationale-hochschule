@@ -52,7 +52,7 @@ export function checkHtml(html: string, variant: Variant, bundle: Bundle): Diagn
   const key = variant.hierarchy + '-' + (variant.format ?? 'none')
   const templates = $('template[data-variant]').remove()
   $('template').remove()
-  if (templates.length && key !== 'balanced-none') {
+  if (key !== 'balanced-none') {
     for (const slot of ['intro', 'benefit', 'primary', 'cards', ...($('[data-slot=related-links]').length ? ['related-links'] : [])]) {
       const selector = '[data-slot=' + slot + ']'
       const fragment = templates.filter(selector).filter((_, el) => $(el).attr('data-variant') === key)
@@ -66,7 +66,7 @@ export function checkHtml(html: string, variant: Variant, bundle: Bundle): Diagn
   if (!/<html\b/i.test(html) || !/^de(-|$)/i.test($('html').attr('lang') ?? '')) {
     fail('language', 'html', 'Set the document language to German.')
   }
-  const hidden = '[hidden],[inert],[aria-hidden=true]'
+  const hidden = '[hidden],[inert],[aria-hidden=true i],script,style'
   if ($('main,[role=main]').length !== 1 || $('main#programme').length !== 1 || $('main').closest(hidden).length) {
     fail('main', 'main', 'Provide one exposed programme main landmark.')
   }
@@ -112,10 +112,14 @@ export function checkHtml(html: string, variant: Variant, bundle: Bundle): Diagn
   if (variant.slug !== p.slug || (variant.format && !p.offerings.some(o => o.format === variant.format))) {
     fail('variant', 'main', 'Select a supported programme and format.')
   }
+  const page = new URL(variant.path, 'https://example.invalid/')
+  const brochureLinks = new Set<object>()
   $('a[href]').each((_, el) => {
     let url: URL
-    try { url = new URL(el.attribs.href, 'https://example.invalid/' + p.slug + '/') }
+    try { url = new URL(el.attribs.href, page) }
     catch { return fail('link', 'a', 'Repair malformed link.') }
+    if (url.origin === page.origin && url.pathname.replace(/index\.html$/, '') === page.pathname &&
+        url.hash === '#brochure') brochureLinks.add(el)
     if (url.protocol === 'javascript:' || !el.attribs.href.trim()) fail('link', 'a', 'Supply a usable destination.')
     const slug = url.pathname.replace(/\/index\.html$/, '/').split('/').filter(Boolean).at(-1)
     const target = bundle.destinations.find(d => d.purpose === 'related' && d.programme === slug)
@@ -130,13 +134,18 @@ export function checkHtml(html: string, variant: Variant, bundle: Bundle): Diagn
   })
 
   const claims = $('[data-claim]').filter((_, el) => !$(el).closest(hidden).length)
+  const exposed = new Map(claims.toArray().map(el => {
+    const copy = $(el).clone()
+    copy.find(hidden).remove()
+    return [el, normalise(copy.text())] as const
+  }))
   const required = [p.name, p.degree, ...p.overview, ...p.careers, ...p.curriculum, ...p.admission, ...p.contact,
     variant.hierarchy === 'conversion' ? p.applyIntro ?? p.intro :
       variant.hierarchy === 'exploration' ? p.exploreIntro ?? p.intro : p.intro,
     ...p.offerings.flatMap(o => [o.duration, o.tuition, o.availability, ...o.admissionAdditions])]
   for (const statement of required) {
     for (const id of statement.claimIds) {
-      if (!claims.toArray().some(el => el.attribs['data-claim'] === id && normalise($(el).text()).includes(normalise(statement.text)))) {
+      if (!claims.toArray().some(el => el.attribs['data-claim'] === id && exposed.get(el)?.includes(normalise(statement.text)))) {
         fail('statement', '[data-claim="' + id + '"]', 'Include the reviewed statement with its claim.')
       }
     }
@@ -158,10 +167,11 @@ export function checkHtml(html: string, variant: Variant, bundle: Bundle): Diagn
   if (p.slug === 'psychologie' || p.warning) {
     const warning = p.warning
     const order = $('body *').toArray()
-    const first = $('[data-primary],a[href="#brochure"],[data-destination],#brochure').first()
+    const first = order.findIndex(el =>
+      brochureLinks.has(el) || $(el).is('[data-primary],[data-destination],#brochure'))
     if (!warning || !warning.claimIds.every(id => claims.toArray().some(el =>
       el.attribs['data-claim'] === id && $(el).closest('#hero').length && !$(el).closest('[data-slot]').length &&
-      normalise($(el).text()).includes(normalise(warning.text)) && order.indexOf(el) < order.indexOf(first[0])))) {
+      exposed.get(el)?.includes(normalise(warning.text)) && order.indexOf(el) < first))) {
       fail('warning', '#hero', 'Keep the reviewed restriction before all application and brochure actions.')
     }
   }
