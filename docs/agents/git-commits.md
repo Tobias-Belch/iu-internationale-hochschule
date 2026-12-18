@@ -60,12 +60,14 @@ git -C .worktrees/issue-42 push -u origin issue-42
 
 ## After a PR merges
 
-The implementation agent has standing permission to remove the merged PR’s local worktree and delete its local issue branch without asking the candidate again. This applies whether the candidate or the agent merged the PR. Leave remote branches and the primary checkout intact.
+The implementation agent has standing permission to remove the merged PR’s local worktree and delete its local issue branch without asking the candidate again. This applies whether the candidate or the agent merged the PR. Leave the primary checkout intact.
 
 1. From the primary checkout, confirm GitHub reports the PR as merged. Match its repository, head branch and head commit to the local issue branch. Fetch the base branch and verify that it contains the PR’s merge commit. Check for another open PR using the same branch.
 2. Use `git worktree list --porcelain` to identify the matching worktree under `.worktrees/`. Check for staged, unstaged, untracked and ignored files with `git -C .worktrees/issue-42 status --porcelain --untracked-files=all --ignored`. Preserve the worktree and branch if there is local work, a lock, another active user or PR, a mismatched tip or any uncertainty.
 3. Remove only the verified worktree, then delete only the matching local branch. For example, run `git worktree remove .worktrees/issue-42` followed by `git branch -d -- issue-42`. If the worktree is already gone, check the branch independently. Treat an absent branch as already cleaned up.
 4. Verify the result with `git worktree list` and `git branch --list`. Report anything retained and why. If Git refuses removal or deletion, preserve the remaining state. Never force cleanup.
+
+After candidate approval and confirmed merge into main, the coordinator deletes only the merged PR’s remote issue branch. Verify the repository, merge commit on main and unchanged remote tip against the merged head SHA. Check open PR heads and bases, the delivery queue and [stacked descendants](cloud-delivery.md#recover-and-finish) first. Wait until all dependants have moved safely. If already absent, record that outcome. Otherwise use deletion guarded by the expected SHA, verify absence and report any failure or uncertainty without forcing cleanup. This permission excludes shared integration branches.
 
 ## Workflow
 
