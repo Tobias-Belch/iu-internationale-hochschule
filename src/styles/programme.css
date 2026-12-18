@@ -14,50 +14,15 @@ a, summary { color: inherit; font-weight: bold; text-underline-offset: .2em; cur
 a:hover { text-decoration-thickness: 3px }
 :focus-visible { outline: 3px solid #7820ec; outline-offset: 3px; box-shadow: 0 0 0 3px white }
 :is(main, section):focus-visible { outline-offset: -4px }
-.skip {
-  position: fixed;
-  inset: .5rem auto auto .5rem;
-  z-index: 10;
-  background: white;
-  padding: .5rem;
-  max-width: calc(100% - 1rem);
-}
-.skip:not(:focus) { transform: translateY(calc(-100% - 1rem)) }
-
-.wrap { width: var(--width); margin-inline: auto }
-main > section {
-  padding: clamp(24px, 3vw, 40px) calc((100% - var(--width)) / 2);
-}
-main > section:nth-of-type(even) { background: var(--grey) }
-section > :last-child { margin-bottom: 0 }
 h1 {
   font-size: clamp(1.6rem, 3.8vw, 3rem);
   line-height: 1.45;
   letter-spacing: -.045em;
   margin: 10px 0 26px;
 }
-h1 span {
-  padding: .14em .24em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  text-transform: uppercase;
-  background: var(--blue);
-}
 h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -.04em }
 h3 { font-size: 1.35rem; line-height: 1.2 }
 p { max-width: 66ch; margin: 16px 0 22px }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
-.jobs { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-.grid > :only-child { grid-column: 1 / -1 }
-.grid > :is(article, a) {
-  background: var(--wash);
-  padding: clamp(18px, 2.4vw, 36px);
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-}
-.jobs > article { border-top: 6px solid var(--blue); background: #f3f4f5 }
 @media (max-width: 850px) {
-  .grid { grid-template-columns: minmax(0, 1fr) }
   h1 { font-size: clamp(1.55rem, 6.6vw, 2.4rem) }
 }
