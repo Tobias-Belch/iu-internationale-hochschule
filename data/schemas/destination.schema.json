@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Tobias-Belch/iu-internationale-hochschule/data/schemas/destination.schema.json",
+  "title": "DestinationRecords",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Destination"
+  },
+  "minItems": 0,
+  "definitions": {
+    "Destination": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-destination-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "purpose": {
+              "enum": ["application", "information", "brochure", "advice", "source"]
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://[^/?#@\\s]+(?:[/?#]|$)"
+            },
+            "expectedProgramme": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "expectedFormat": {
+              "enum": ["dual", "virtual"]
+            },
+            "verification": {
+              "$ref": "#/definitions/Verification"
+            }
+          },
+          "required": ["id", "purpose", "url"],
+          "if": {
+            "properties": {
+              "purpose": {
+                "enum": ["application"]
+              }
+            }
+          },
+          "then": {
+            "required": ["expectedProgramme", "expectedFormat"]
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-destination-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "purpose": {
+              "enum": ["related"]
+            },
+            "programme": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "formats": {
+              "type": "array",
+              "items": {
+                "enum": ["dual", "virtual"]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": ["id", "purpose", "programme", "formats"]
+        }
+      ]
+    },
+    "Verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "redirects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^/?#@\\s]+(?:[/?#]|$)"
+          },
+          "minItems": 0
+        },
+        "finalUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://[^/?#@\\s]+(?:[/?#]|$)"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fragment": {
+          "enum": ["none", "present", "missing", "unknown"]
+        },
+        "observedPurpose": {
+          "enum": ["application", "information", "brochure", "advice", "source", "other", null]
+        },
+        "observedProgramme": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observedFormat": {
+          "anyOf": [
+            {
+              "enum": ["dual", "virtual"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "enum": ["verified", "failed", "inconclusive"]
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "date",
+        "status",
+        "redirects",
+        "finalUrl",
+        "fragment",
+        "observedPurpose",
+        "observedProgramme",
+        "observedFormat",
+        "result",
+        "evidence"
+      ]
+    }
+  }
+}
