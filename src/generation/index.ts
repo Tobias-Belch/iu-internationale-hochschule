@@ -64,15 +64,18 @@ export async function generate(selection: Selection) {
       else if (!html || !/<\/html>\s*$/i.test(html)) error(slug, 'generation.missing', 'Missing or incomplete HTML.')
       else expected.add(page)
     }
+    // Only Astro can supply scripts and styles. Snapshot its output before copying images.
+    if (stage !== 'fixtures') {
+      for (const file of inventory(outputRoot, '', true)) {
+        if (/^assets\/[\w.-]+\.(css|js)$/.test(file)) expected.add(file)
+      }
+    }
   }
   if (stage !== 'fixtures') {
     const { copyImages } = await import(resolve('src/generation/images.ts'))
     for (const file of await copyImages(inputRoot, outputRoot)) {
       if (!/^assets\/images\/[\w.-]+\.(?:webp|png|jpe?g|avif|svg)$/.test(file)) throw Error('Unexpected image')
       expected.add(file)
-    }
-    for (const file of inventory(outputRoot, '', true)) {
-      if (/^assets\/[\w.-]+\.(css|js)$/.test(file)) expected.add(file)
     }
   }
   const written: string[] = []

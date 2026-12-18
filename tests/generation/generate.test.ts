@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { generate, type Selection } from '../../src/generation/index.ts'
 import { writeFixtures } from '../fixtures/index.ts'
@@ -12,10 +12,10 @@ const inputRoot = join(work, 'input')
 const pair: Selection = { inputRoot, outputRoot, slugs: ['bwl', 'psychologie'], stage: 'fixtures' }
 afterEach(() => rmSync(work, { recursive: true, force: true }))
 
-function failure(selection: Selection): Awaited<ReturnType<typeof generate>> {
+function failure(selection: Selection, cwd = process.cwd()): Awaited<ReturnType<typeof generate>> {
   const child = spawnSync(process.execPath, ['--input-type=module', '-e',
     "import { run } from './scripts/generate.ts'; await run(JSON.parse(process.argv[1]))",
-    JSON.stringify(selection)], { encoding: 'utf8' })
+    JSON.stringify(selection)], { cwd, encoding: 'utf8' })
   expect(child.status).toBe(1)
   return JSON.parse(child.stdout)
 }
@@ -75,3 +75,25 @@ it('recovers byte-for-byte after evidence and renderer failures, then protects e
     await expect(generate({ ...pair, outputRoot: target })).rejects.toThrow()
   expect(readFileSync(evidence)).toEqual(original)
 }, 360000)
+
+it('rejects undeclared scripts and styles in an images-only build', () => {
+  const project = join(work, 'images-stage')
+  cpSync('src/generation', join(project, 'src/generation'), { recursive: true })
+  symlinkSync(resolve('src/validation'), join(project, 'src/validation'), 'dir')
+  mkdirSync(join(project, 'scripts'))
+  cpSync('scripts/generate.ts', join(project, 'scripts/generate.ts'))
+  writeFileSync(join(project, 'scripts/coverage-stage.json'), '{"stage":"images"}')
+  writeFileSync(join(project, 'src/generation/images.ts'), `
+    import { mkdirSync, writeFileSync } from 'node:fs'
+    export function copyImages() {
+      mkdirSync('pages/assets/images', { recursive: true })
+      const images = [1,2,3,4,5].map(n => 'assets/images/' + n + '.png')
+      for (const file of [...images, 'assets/extra.js', 'assets/extra.css']) writeFileSync('pages/' + file, 'stub')
+      return images
+    }
+  `)
+  const result = failure({ inputRoot: project, outputRoot: join(project, 'pages'), slugs: [], stage: 'images' }, project)
+  expect(result.diagnostics.map(item => item.rule)).toEqual(['generation.unexpected', 'generation.unexpected'])
+  expect(result.written).toEqual([1,2,3,4,5].map(n => 'assets/images/' + n + '.png'))
+  expect(readdirSync(join(project, 'pages/assets'))).toEqual(['images'])
+}, 30000)
