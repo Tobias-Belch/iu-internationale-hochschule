@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Tobias-Belch/iu-internationale-hochschule/data/schemas/asset.schema.json",
+  "title": "AssetRecords",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Asset"
+  },
+  "minItems": 0,
+  "definitions": {
+    "Asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^data/assets/images/[a-z0-9]+(?:-[a-z0-9]+)*[.](svg|webp|png|jpe?g|avif)$"
+        },
+        "origin": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "creatorOrMethod": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "rights": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "attribution": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "relevance": { "type": "string", "pattern": "\\S" },
+        "intendedUse": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "claimIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-claim-[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "origin",
+        "creatorOrMethod",
+        "rights",
+        "attribution",
+        "relevance",
+        "intendedUse",
+        "alt",
+        "claimIds"
+      ]
+    }
+  }
+}
