@@ -60,6 +60,17 @@ export function auditLinks(outputRoot: string, bundles: Bundle[], slug: Slug, ur
   if (hierarchy === 'conversion' && active && !resolveApplication(active, destinations) && !$('a[data-primary]').length)
     fail('destination.unverified', '[data-primary]', 'Missing labelled study format fallback.')
 
+  // A working fragment is not necessarily a citation. Nested claims own their own markers.
+  $('[data-claim]').each((_, node) => {
+    const owner = $(node)
+    const claim = bundle.programme.claims.find(c => c.id === owner.attr('data-claim'))
+    const markers = owner.find('a').add(owner.filter('a')).toArray()
+      .filter(anchor => $(anchor).closest('[data-claim]')[0] === node)
+    const targets = new Set(markers.map(anchor => anchor.attribs.href))
+    if (!claim || claim.evidenceIds.some(key => !targets.has('#evidence-' + key)))
+      fail('link.citation', '[data-claim]', 'Each claim must link to all its own supporting evidence.')
+  })
+
   $('a, [href], [src], [srcset], [poster]').each((_, node) => {
     const el = $(node)
     const primary = el.is('[data-primary]')

@@ -70,3 +70,18 @@ test('follows claim through evidence to the exact verified public URL', () => {
   b.destinations = b.destinations.filter(d => d.purpose !== 'source')
   expect(audit(html)).toMatchObject([{ rule: 'destination.unverified' }])
 })
+
+test.each(['/', '/project/'])('checks each nested claim independently under %s', prefix => {
+  const { audit, b } = fixture(prefix)
+  const [first, second] = b.programme.claims
+  const entries = b.evidence.slice(0, 2).map(e =>
+    `<p id="evidence-${e.id}"><a href="${e.url}">Nachweis</a></p>`).join('')
+  const marker = `<a href="#evidence-${first.evidenceIds[0]}">Quelle 1</a>`
+  const html = direct + `<section id="curriculum"></section>
+    <span data-claim="${first.id}">${marker}
+      <span data-claim="${second.id}"><a href="#evidence-${second.evidenceIds[0]}">Quelle 2</a></span>
+    </span>` + entries
+  expect(audit(html)).toEqual([])
+  for (const replacement of ['', '<a href="#curriculum">Quelle 1</a>', `<span data-claim="${first.id}">${marker}</span>`])
+    expect(audit(html.replace(marker, replacement))).toMatchObject([{ rule: 'link.citation' }])
+})
