@@ -5,7 +5,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 <nav aria-label="Abschnitte">
-  <section-links class="wrap">
+  <section-links>
     <button hidden type="button" aria-label="Nach links scrollen">‹</button>
     <div class="links">
       {items.map(item => <a href={'#' + item.id}>{item.label}</a>)}
@@ -47,7 +47,13 @@ const { items } = Astro.props;
 </script>
 <style>
   nav { background: var(--grey); border-top: 1px solid #d6d6dc; box-shadow: 0 3px 6px #0003 }
-  section-links { container-type: inline-size; display: flex; align-items: center }
+  section-links {
+    width: var(--width);
+    margin-inline: auto;
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+  }
   .links { display: flex; flex: 1; overflow-x: auto; justify-content: space-between }
   a {
     flex: none;
