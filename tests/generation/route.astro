@@ -1,0 +1,25 @@
+---
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+
+export function getStaticPaths() {
+  const bundles: { programme: { slug: string } }[] =
+    JSON.parse(readFileSync(process.env.IU_GENERATION_INPUT!, 'utf8'))
+  return bundles.map(({ programme: { slug } }) => ({
+    params: { programme: slug },
+    props: { slug },
+  }))
+}
+
+const { slug } = Astro.props
+if (JSON.parse(process.env.IU_THROW_FOR ?? '[]').includes(slug)) {
+  const directory = process.env.IU_FIXTURE_OUTPUT + '/' + slug
+  mkdirSync(directory, { recursive: true })
+  writeFileSync(directory + '/index.html', '<html>partial')
+  throw Error('Synthetic component failure')
+}
+---
+<!doctype html>
+<html lang="de">
+  <head><meta charset="utf-8" /><title>Testseite {slug}</title></head>
+  <body><main><h1>Testseite {slug}</h1></main></body>
+</html>
