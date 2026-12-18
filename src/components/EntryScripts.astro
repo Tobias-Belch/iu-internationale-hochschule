@@ -1,0 +1,24 @@
+---
+import { stripTypeScriptTypes } from 'node:module'
+import type { PageRules } from '../client/initialise.ts'
+import context from '../personalisation/context.ts?raw'
+import start from '../client/initialise.ts?raw'
+import finish from '../client/apply.ts?raw'
+
+interface Props {
+  phase: 'head' | 'end'
+  rules: PageRules
+}
+
+// Classic scripts must run during parsing. Inline the one runtime import
+// (the shared resolver) alongside its caller in the same private scope.
+const head = Astro.props.phase === 'head'
+const source = head ? context + '\n' + start : finish
+const code = stripTypeScriptTypes(source)
+  .replace(/^import .* from '\.\.\/personalisation\/context\.ts'/m, '')
+  .replace(/^export function /gm, 'function ')
+const call = head ? 'initialise(document, new URL(location.href))' : 'apply(document)'
+const json = JSON.stringify(Astro.props.rules).replaceAll('<', '\\u003c')
+---
+{head && <script is:inline type="application/json" id="entry-rules" set:html={json}></script>}
+<script is:inline set:html={`(() => {\n${code}\n${call}\n})()`}></script>
