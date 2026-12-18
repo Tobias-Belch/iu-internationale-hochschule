@@ -1,0 +1,26 @@
+---
+import type { Statement } from '../data/schema.ts';
+import type { Citations } from '../client/navigation.ts';
+import Claim from './Claim.astro';
+
+interface Props {
+  items: { label: Statement; href: string }[];
+  citations: Citations;
+  fragment?: 'related-links';
+}
+
+const { items, citations, fragment } = Astro.props;
+---
+{fragment === 'related-links' ? items.map(({ label, href }) => (
+  <li>
+    <h3><Claim statement={label} {citations} /></h3>
+    <a href={href} aria-label={'Studiengang entdecken: ' + label.text}>Studiengang entdecken</a>
+  </li>
+)) : items.length > 0 && (
+  <section id="related" data-section="related">
+    <h2>Ähnliche Studiengänge</h2>
+    <ul data-slot="related-links">
+      <Astro.self {items} {citations} fragment="related-links" />
+    </ul>
+  </section>
+)}

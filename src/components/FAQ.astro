@@ -1,0 +1,18 @@
+---
+import type { Statement } from '../data/schema.ts';
+import type { Citations } from '../client/navigation.ts';
+import Claim from './Claim.astro';
+
+interface Props {
+  statements: Statement[];
+  citations: Citations;
+}
+
+const { statements, citations } = Astro.props;
+---
+{statements.length > 0 && (
+  <section id="faq" data-section="faq">
+    <h2>Häufige Fragen</h2>
+    {statements.map(statement => <p><Claim {statement} {citations} /></p>)}
+  </section>
+)}
