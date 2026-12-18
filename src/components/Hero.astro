@@ -23,7 +23,7 @@ const { programme, citations, warning, intro, benefit, primary, fragment } = Ast
 {!fragment && (
   <section id="hero" data-section="hero">
     <strong><Claim statement={programme.degree} citations={citations} /></strong>
-    <h1><Claim statement={programme.name} citations={citations} /></h1>
+    <h1><span class="highlight"><Claim statement={programme.name} citations={citations} /></span></h1>
     <strong>{programme.offerings.map(({ format }) =>
       format === 'dual' ? 'Duales Studium' : 'Fernstudium').join(' · ')}</strong>
     <p data-slot="intro"><Astro.self {...Astro.props} fragment="intro" /></p>
@@ -36,5 +36,12 @@ const { programme, citations, warning, intro, benefit, primary, fragment } = Ast
   </section>
 )}
 <style>
+  .highlight {
+    padding: .14em .24em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    text-transform: uppercase;
+    background: var(--blue);
+  }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center }
 </style>

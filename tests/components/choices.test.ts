@@ -85,11 +85,24 @@ test('preserves long copy, alternatives and cited facts through fragment renderi
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ javaScriptEnabled: false });
-    for (const markup of [html, live.html()]) {
+    const original = live.html();
+    live('[data-slot="cards"]').html(replacement('main').html()!);
+    for (const markup of [html, original, live.html()]) {
       await page.setContent(markup);
       for (const width of [320, 390, 768, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        if (markup === html) {
+          const [highlight, claim] = await page.locator('h1 span').evaluateAll(nodes =>
+            nodes.map(node => getComputedStyle(node).paddingLeft));
+          expect(parseFloat(highlight)).toBeGreaterThan(0);
+          expect(claim).toBe('0px');
+        } else {
+          const [first, second] = await page.locator('article').evaluateAll(nodes =>
+            nodes.map(node => node.getBoundingClientRect().top));
+          if (width <= 850) expect(second).toBeGreaterThan(first);
+          else expect(second).toBe(first);
+        }
       }
     }
   } finally {
