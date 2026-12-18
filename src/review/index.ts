@@ -7,6 +7,14 @@ function canonical(value: unknown): string {
     ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item)
 }
 
+function publicUrl(value: string) {
+  if (!/^https:\/\/[a-z0-9.-]+\/[a-z0-9./_~-]*(?:\?[a-z=&]+)?(?:#[a-z0-9._~-]+)?$/i.test(value)
+    || /\d{7,}/.test(value)) return false
+  const query = value.split('#')[0].split('?')[1]
+  return !query || query.split('&').every(part =>
+    /^(?:format=(?:dual|virtual|online)|intent=(?:explore|apply))$/.test(part))
+}
+
 function clean(value: string) {
   if (/@|%40|[?&][^\s]*=|\b(?:token|password|email|phone)\s*[:=]|\d{7,}/i.test(value)
     && !/^[a-f0-9]{40}$/.test(value)) return '[redacted]'
@@ -14,11 +22,15 @@ function clean(value: string) {
 }
 
 function code(value: unknown) {
-  return '`' + JSON.stringify(JSON.parse(canonical(value)), (_, v) => typeof v === 'string' ? clean(v) : v) + '`'
+  return '`' + JSON.stringify(JSON.parse(canonical(value)), (key, v) => {
+    if (typeof v !== 'string') return v
+    if ((key === 'url' || key === 'finalUrl') && publicUrl(v)) return v
+    return clean(v)
+  }) + '`'
 }
 
 function source(url: string) {
-  return /^https:\/\/[a-z0-9.-]+\/[a-z0-9./_#~-]*$/i.test(url) && clean(url) === url
+  return publicUrl(url)
     ? ' [source](' + url + ')' : ''
 }
 

@@ -61,3 +61,24 @@ test('includes verification changes and contains hostile text', () => {
   expect(report).toContain('Removed (reassess) `"destinations/psychologie-destination-related"')
   expect(report).not.toMatch(/private@|\n- \[x\]/)
 })
+
+test('shows public destination parameters and masks sensitive or unknown queries', () => {
+  const base = makeBundle('bwl')
+  const proposal = structuredClone(base)
+  const before = base.destinations[0]
+  const after = proposal.destinations[0]
+  if (!('url' in before && 'url' in after)) throw new Error('Expected external destinations')
+  before.url = 'https://example.invalid/course?format=dual'
+  after.url = 'https://example.invalid/course?format=online'
+  const report = renderReview([base], [proposal], [], 'abc')
+  for (const url of [before.url, after.url]) {
+    expect(report).toContain('"url":"' + url + '"')
+    expect(report).toContain('[source](' + url + ')')
+  }
+  for (const query of ['format=dual&token=secret', 'format=secret', 'other=secret']) {
+    after.url = 'https://example.invalid/course?' + query
+    const masked = renderReview([base], [proposal], [], 'abc')
+    expect(masked).toContain('"url":"[redacted]"')
+    expect(masked).not.toContain('secret')
+  }
+})
