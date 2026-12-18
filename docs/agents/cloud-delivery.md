@@ -1,6 +1,6 @@
 # Deliver an issue in Codex Cloud
 
-The local coordinator manages the [delivery queue](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/36).
+The coordinator can run locally or in Codex Cloud to manage the [delivery queue](https://github.com/Tobias-Belch/iu-internationale-hochschule/issues/36).
 Run implementation, checks and review in Codex Cloud only. Allow **four concurrent
 implementation workers** at most, one isolated workspace per issue. Fresh reviewers
 use separate workspaces outside that limit.
