@@ -7,8 +7,8 @@ import { renderFixture } from './render.ts';
 test('places the critical styles and trusted slots in document order', async () => {
   const title = 'Studium & Beruf <Beispiel>';
   const html = await renderFixture('src/layouts/Programme.astro', { title }, {
-    head: '<meta name="description" content="Test">',
-    default: '<h1>Studium</h1>',
+    head: '<meta name="description" content="Test"><style>.custom { background: white; padding: 2px }</style>',
+    default: '<h1><span>Studium</span></h1><section>Inhalt</section><section>Mehr</section><section class="custom">Ende</section>',
     end: '<script type="application/json">{}</script>',
   });
   const $ = load(html);
@@ -20,6 +20,22 @@ test('places the critical styles and trusted slots in document order', async () 
   expect($('body > a:first-child + main#programme > h1').text()).toBe('Studium');
   expect($('main + script:last-child')).toHaveLength(1);
   expect($('link, base, [src], button, .switcher')).toHaveLength(0);
+
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    await page.setContent(html);
+    expect(await page.locator('h1 span').evaluate(element =>
+      getComputedStyle(element).textTransform)).toBe('none');
+    const second = page.locator('section').nth(1);
+    expect(await second.evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(243, 243, 245)');
+    expect(await page.locator('.custom').evaluate(element => {
+      const style = getComputedStyle(element);
+      return [style.backgroundColor, style.padding];
+    })).toEqual(['rgb(255, 255, 255)', '2px']);
+  } finally {
+    await browser.close();
+  }
 }, 30000);
 
 test('rejects paths outside the repository and malformed slot names', async () => {
@@ -30,7 +46,8 @@ test('rejects paths outside the repository and malformed slot names', async () =
 test('keeps focus and reading order across widths with long content and local images', async () => {
   const heading = 'Wirtschaftspsychologie'.repeat(3);
   const html = await renderFixture('tests/layout/Sample.astro', { heading }, {
-    default: '<a href="../weiter/">Weitere Informationen</a>',
+    default: `<a href="../weiter/">Weitere Informationen</a>
+      <div class="skip grid jobs wrap" data-independent><article>Vorschau</article></div>`,
     cards: ['wide', 'tall'].map(shape =>
       `<article><h2>Beispiel</h2><img src="../${shape}.svg" alt=""></article>`).join(''),
   });
@@ -55,6 +72,19 @@ test('keeps focus and reading order across widths with long content and local im
       await page.setViewportSize({ width, height: 900 });
       await page.goto('https://example.invalid/projekt/test/');
       expect(await page.locator('h1').textContent()).toBe(heading);
+      // Raw slot markup has no Astro scope. Names reused by another owner must stay inert.
+      expect(await page.locator('[data-independent]').evaluate(element => {
+        const style = getComputedStyle(element);
+        const article = getComputedStyle(element.querySelector('article')!);
+        return [style.position, style.display, style.transform, style.marginLeft,
+          article.paddingTop, article.borderTopWidth];
+      })).toEqual(['static', 'block', 'none', '0px', '0px', '0px']);
+      const gutter = await page.locator('section').evaluate(element =>
+        parseFloat(getComputedStyle(element).paddingInlineStart));
+      // Chromium rounds fractional CSS pixels to layout units.
+      expect(gutter).toBeCloseTo(Math.max(width * .05, (width - 1120) / 2), 1);
+      expect(await page.locator('section > .grid:last-child').evaluate(element =>
+        getComputedStyle(element).gridTemplateColumns.split(' ').length)).toBe(width > 850 ? 2 : 1);
       expect(await page.locator('img').count()).toBe(2);
       expect(await page.locator('img').evaluateAll(images => images.every(image =>
         image instanceof HTMLImageElement && image.naturalWidth && Math.abs(image.width / image.height - image.naturalWidth / image.naturalHeight) < .1))).toBe(true);
