@@ -1,0 +1,23 @@
+---
+import { references, type Citations } from '../client/navigation.ts';
+
+interface Props {
+  citations: Citations;
+}
+
+const entries = references(Astro.props.citations);
+---
+<section id="sources" aria-labelledby="sources-heading">
+  <h2 id="sources-heading">Quellen</h2>
+  <ol>
+    {entries.map(entry => (
+      <li id={'evidence-' + entry.id} tabindex="-1">
+        <a href={entry.url}>{entry.location}</a>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  li { padding: .4rem }
+  li:target { background: var(--wash) }
+</style>

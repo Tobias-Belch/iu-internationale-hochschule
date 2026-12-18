@@ -1,0 +1,68 @@
+---
+interface Props {
+  items: { id: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+<nav aria-label="Abschnitte">
+  <section-links>
+    <button hidden type="button" aria-label="Nach links scrollen">‹</button>
+    <div class="links">
+      {items.map(item => <a href={'#' + item.id}>{item.label}</a>)}
+    </div>
+    <button hidden type="button" aria-label="Nach rechts scrollen">›</button>
+  </section-links>
+</nav>
+<script>
+  // Reconnect automatically when the personalised main replaces the original.
+  customElements.define('section-links', class extends HTMLElement {
+    observer?: ResizeObserver;
+
+    connectedCallback() {
+      const row = this.querySelector('div')!;
+      const [back, next] = this.querySelectorAll('button');
+      const update = () => {
+        back.hidden = next.hidden = row.scrollWidth <= this.clientWidth;
+        back.setAttribute('aria-disabled', String(row.scrollLeft <= 0));
+        next.setAttribute('aria-disabled', String(row.scrollLeft + row.clientWidth >= row.scrollWidth - 1));
+      };
+      back.onclick = () => row.scrollBy(-row.clientWidth * .8, 0);
+      next.onclick = () => row.scrollBy(row.clientWidth * .8, 0);
+      row.onscroll = update;
+      row.addEventListener('focusin', event => {
+        if (event.target instanceof HTMLAnchorElement) {
+          event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      });
+      this.observer = new ResizeObserver(update);
+      this.observer.observe(this);
+      row.querySelectorAll('a').forEach(link => this.observer?.observe(link));
+      update();
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+  });
+</script>
+<style>
+  nav { background: var(--grey); border-top: 1px solid #d6d6dc; box-shadow: 0 3px 6px #0003 }
+  section-links {
+    width: var(--width);
+    margin-inline: auto;
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+  }
+  .links { display: flex; flex: 1; overflow-x: auto; justify-content: space-between }
+  a {
+    flex: none;
+    max-width: calc(100cqi - 80px);
+    padding: 13px 12px;
+    font-weight: normal;
+    align-content: center;
+  }
+  a:focus-visible { outline-offset: -4px }
+  button { flex: 0 0 40px; height: 48px; font-size: 2rem; line-height: 1; border: 0; background: none; cursor: pointer }
+  button[aria-disabled=true] { color: #666; cursor: default }
+</style>
